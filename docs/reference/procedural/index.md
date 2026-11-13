@@ -1,14 +1,9 @@
 ---
-title: Procedural
+title: Procedural Constructs
 description: PSSv3.0/22.7 Procedural constructs
 ---
 
-# Procedural
-
-## `void` Function Calls {#void}
-Declare a function that no return value.
-
-*WIP*
+# Procedural Constructs
 
 ## `return` Statement {#return}
 Returns a value to the caller from a function or `exec` block.
@@ -18,7 +13,7 @@ Syntax:
 - *expression* : An **optional** value need for returned to the caller.
 
 ## `repeat` Statement {#repeat}
-<span class="mdx-badge"><span class="mdx-badge__icon">[:material-tag-check-outline:{.green}](../index.md#symbol 'PSSGen: Minimum version')</span><span class="mdx-badge__text">v1.0.0</span></span>
+<!-- md:pssgen 1.0.0 -->
 
 Executes *procedural_stmt* repeatedly by specified the number of *iteration*.
 Syntax:
@@ -37,7 +32,7 @@ repeat (i : 3) {
 ```
 
 ## `repeat`-`while` Statement {#repeat_while}
-<span class="mdx-badge"><span class="mdx-badge__icon">[:material-tag-check-outline:{.green}](../index.md#symbol 'PSSGen: Minimum version')</span><span class="mdx-badge__text">v2.2.0</span></span>
+<!-- md:pssgen 2.2.0 -->
 
 Executes *procedural_stmt* repeatedly as long as the *expression* is **true**.
 Syntax:
@@ -55,7 +50,7 @@ repeat {
 ```
 
 ## `while` Statement {#while}
-<span class="mdx-badge"><span class="mdx-badge__icon">[:material-tag-check-outline:{.green}](../index.md#symbol 'PSSGen: Minimum version')</span><span class="mdx-badge__text">v2.2.0</span></span>
+<!-- md:pssgen 2.2.0 -->
 
 Executes *procedural_stmt* repeatedly as long as the *expression* is **true**.
 Syntax:
@@ -73,7 +68,7 @@ while (intVal < 3) {
 ```
 
 ## `foreach` Statement {#foreach}
-<span class="mdx-badge"><span class="mdx-badge__icon">[:material-tag-check-outline:{.green}](../index.md#symbol 'PSSGen: Minimum version')</span><span class="mdx-badge__text">v2.2.0</span></span>
+<!-- md:pssgen 2.2.0 -->
 
 Executes *procedural_stmt* for each *element* of the *expression*.
 Syntax:
@@ -105,37 +100,10 @@ foreach (i : nibbleArray[j]) {
 }
 ```
 
-!!! Tip "Usage: iterating over a sequence without declare collection"
-    When needing to iterate over a sequence of *element*s, the sequence can defined inside `foreach` directly.
-    Even defined a collection inside `foreach` also acceptable.
-
-    === ":fontawesome-regular-face-frown:{.red} Defined outside"
-        ```sv linenums="1"
-        array<int, 4> sequenceArray = {2, 4, 6, 8};
-        foreach (i : sequenceArray[j]) {
-            (void) printf(i);   //  i: 2 -> 4 -> 6 -> 8
-        }
-        ```
-
-    === ":fontawesome-regular-face-smile:{.green} Defined inside"
-        ```sv linenums="1"
-
-        foreach (i : {2, 4, 6, 8}[j]) {
-            (void) printf(i);   //  i: 2 -> 4 -> 6 -> 8
-            (void) printf(j);   //  j: 0 -> 1 -> 2 -> 3
-        }
-        ```
-
-    === ":cloud_tornado: Defined a collection inside"
-        ```sv linenums="1"
-        foreach (i : {"A":10, "B":11, "C":12, "D":13, "E":14, "F":15}[j]) {
-            (void) printf(i);   //  i: 10  -> 11  -> 12  -> 13  -> 14  -> 15
-            (void) printf(j);   //  j: "A" -> "B" -> "C" -> "D" -> "E" -> "F"
-        }
-        ```
+!!! tip "Recipe: [Iterate over a literal sequence](../../recipes/iterate-literal-sequence.md)"
 
 ## `if`-`else` Statement {#if_else}
-<span class="mdx-badge"><span class="mdx-badge__icon">[:material-tag-check-outline:{.green}](../index.md#symbol 'PSSGen: Minimum version')</span><span class="mdx-badge__text">v1.0.0</span></span>
+<!-- md:pssgen 1.0.0 -->
 
 Executes *procedural_stmt_for_true* when *expression* is **true**.
 Syntax:
@@ -158,10 +126,10 @@ else {
 ```
 
 ## `match` Statement {#match}
-<span class="mdx-badge"><span class="mdx-badge__icon">[:material-tag-check-outline:{.green}](../index.md#symbol 'PSSGen: Minimum version')</span><span class="mdx-badge__text">v2.2.0</span></span>
+<!-- md:pssgen 2.2.0 -->
 
-!!! Failure "<span class="mdx-badge"><span class="mdx-badge__icon">[:material-tag-remove-outline:{.red}](../index.md#symbol 'PSSGen: Not support yet')</span><span class="mdx-badge__text">Not support yet</span></span>"
-    PSSGen: Not support used in `constraint` block.
+!!! Failure "<!-- md:pssgen-unsupported -->"
+    PSSGen: Not supported in `constraint` block.
 
 Executes *procedural_stmt* when corresponding *range* is match to the *expression*.
 Syntax:
@@ -195,10 +163,10 @@ match (intVal) {
 ```
 
 ## `break` Statement {#break}
-<span class="mdx-badge"><span class="mdx-badge__icon">[:material-tag-check-outline:{.green}](../index.md#symbol 'PSSGen: Minimum version')</span><span class="mdx-badge__text">v2.2.0</span></span>
+<!-- md:pssgen 2.2.0 -->
 
-!!! Failure "<span class="mdx-badge"><span class="mdx-badge__icon">[:material-tag-remove-outline:{.red}](../index.md#symbol 'PSSGen: Not support yet')</span><span class="mdx-badge__text">Not support yet</span></span>"
-    PSSGen: Not support used in `constraint` and `activity` block.
+!!! Failure "<!-- md:pssgen-unsupported -->"
+    PSSGen: Not supported in `constraint` and `activity` block.
 
 Continues execution after enclosing innermost loop construct.
 Syntax:
@@ -217,10 +185,10 @@ while (intVal > 0) {
 ```
 
 ## `continue` Statement {#continue}
-<span class="mdx-badge"><span class="mdx-badge__icon">[:material-tag-check-outline:{.green}](../index.md#symbol 'PSSGen: Minimum version')</span><span class="mdx-badge__text">v2.2.0</span></span>
+<!-- md:pssgen 2.2.0 -->
 
-!!! Failure "<span class="mdx-badge"><span class="mdx-badge__icon">[:material-tag-remove-outline:{.red}](../index.md#symbol 'PSSGen: Not support yet')</span><span class="mdx-badge__text">Not support yet</span></span>"
-    PSSGen: Not support used in `constraint` and `activity` block.
+!!! Failure "<!-- md:pssgen-unsupported -->"
+    PSSGen: Not supported in `constraint` and `activity` block.
 
 Continues next loop iteration.
 Syntax:
@@ -239,8 +207,8 @@ repeat (i : 3) {
 ```
 
 ## `randomize` Statement {#randomize}
-<span class="mdx-badge"><span class="mdx-badge__icon">[:material-tag-remove-outline:{.red}](../index.md#symbol 'PSSGen: Not support yet')</span><span class="mdx-badge__text">Not support yet</span></span>
-<span class="mdx-badge"><span class="mdx-badge__icon">[:material-book-check-outline:{.green}](../index.md#symbol 'LRM: Minimum version')</span><span class="mdx-badge__text">v2.1</span></span>
+<!-- md:pssgen-unsupported -->
+<!-- md:lrm 2.1 -->
 
 Randomize the specified data attributes or variables.
 
@@ -260,7 +228,7 @@ exec post_solve {
 ```
 
 ## `exec` Block {#exec}
-<span class="mdx-badge"><span class="mdx-badge__icon">[:material-tag-check-outline:{.green}](../index.md#symbol 'PSSGen: Minimum version')</span><span class="mdx-badge__text">v1.0.0</span></span>
+<!-- md:pssgen 1.0.0 -->
 
 ```sv linenums="1"
 int intVal = 0;

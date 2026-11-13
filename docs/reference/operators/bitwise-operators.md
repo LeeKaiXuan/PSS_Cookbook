@@ -9,7 +9,7 @@ PSS supports 3 basic bitwise operators:
 2. Bitwise OR `|`
 3. Bitwise XOR `^`
 
-## CONSTANT **op** CONSTANT
+## CONSTANT **op** CONSTANT {#constant-op-constant}
 ```sv linenums="1"
 bit [8] byteAND = 8'b0110_1001 & 8'b0000_1111;  //  byteAND: 0 -> 8'b0000_1001
 bit [8] byteOR  = 8'b0110_1001 | 8'b0000_1111;  //  byteOR : 0 -> 8'b0110_1111

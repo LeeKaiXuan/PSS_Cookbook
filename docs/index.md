@@ -5,23 +5,34 @@ description: PSS Cookbook
 
 # Portable Test and Stimulus Standard (PSS) Cookbook
 
-In this document, we summarize the LRM of PSS, and give you extra examples and tips.
-Besides that, [AndesTech](https://github.com/andestech "Andes Technology") has build a simple DSL generator called PSSGen, which is open-source and free to use.
-So most of the examples in this document are tested in PSSGen.
+This cookbook summarizes the PSS Language Reference Manual (LRM) and adds examples and
+tips that the LRM does not cover. [AndesTech](https://github.com/andestech "Andes Technology")
+develops PSSGen, an open-source and free PSS generator, and most examples in this
+cookbook are tested with PSSGen.
+
+## How this cookbook is organized
+
+| Section | Use it when you want to |
+| :------ | :---------------------- |
+| [Reference](reference/index.md) | Look up what a construct is, its syntax, and its semantics, ordered by LRM chapter |
+| [Recipes](recipes/index.md) | Solve a concrete modeling problem with a tested pattern |
+| [Support Matrix](support-matrix.md) | Check which features PSSGen supports, and since which version |
 
 ## Symbols {#symbol}
 
-### <span class="mdx-badge"><span class="mdx-badge__icon">[:material-book-check-outline:{.green}](index.md#symbol 'LRM: Minimum version')</span><span class="mdx-badge__text">v*x*.*y*</span></span> - LRM: Minimum version v*x*.*y*
-There are multiple revision of PSS, but we only cover version 2.0 (denoted as PSSv2.0) and later.
-For some features are supported after PSSv2.0, we will mark it by this icon with the version number.
+### <!-- md:lrm *x*.*y* --> - LRM: Minimum version v*x*.*y*
+PSS has several revisions; this cookbook covers version 2.0 (PSSv2.0) and later.
+A feature introduced after PSSv2.0 is marked with this badge and the LRM version that
+introduced it.
 
-### <span class="mdx-badge"><span class="mdx-badge__icon">[:material-tag-check-outline:{.green}](index.md#symbol 'PSSGen: Minimum version')</span><span class="mdx-badge__text">v*x*.*y*.*z*</span></span> - PSSGen: Minimum version v*x*.*y*.*z*
-For feature is supported by PSSGen, we will mark it by this icon with the version number.
+### <!-- md:pssgen *x*.*y*.*z* --> - PSSGen: Minimum version v*x*.*y*.*z*
+A feature supported by PSSGen is marked with this badge and the first PSSGen version
+that supports it.
 
-### <span class="mdx-badge"><span class="mdx-badge__icon">[:material-tag-remove-outline:{.red}](index.md#symbol 'PSSGen: Not support yet')</span><span class="mdx-badge__text">Not support yet</span></span> - PSSGen: Not supported yet
-For feature is **NOT** supported yet in PSSGen, we will mark it by this icon.
+### <!-- md:pssgen-unsupported --> - PSSGen: Not supported yet
+A feature that PSSGen does **not** support yet is marked with this badge.
 
-## Reference {#reference}
+## External references {#reference}
 - LRM: [PSS 2.0 Language Reference Manual](https://www.accellera.org/images/downloads/standards/Portable_Test_Stimulus_Standard_v20.pdf)
 - LRM: [PSS 2.1 Language Reference Manual](https://www.accellera.org/images/downloads/standards/pss/Portable_Test_Stimulus_Standard_v2.1.pdf)
 - LRM: [PSS 3.0 Language Reference Manual](https://www.accellera.org/images/downloads/standards/pss/Portable_Test_Stimulus_Standard_v3.0.pdf)

@@ -1,32 +1,68 @@
-## PSS_Cookbook
-Documentation for introducing the usage of PSS language.
+# PSS Cookbook
 
-## Setup (Local Builder)
-If you need to generate the website locally, please install MkDocs first. (Reference: https://squidfunk.github.io/mkdocs-material/getting-started/)<br>
-I recommend using docker if you develop on Microsoft Windows (e.g., win10/win11).
+A reference and recipe collection for the Accellera Portable Test and Stimulus Standard
+(PSS) language, with notes on what the [PSSGen](https://github.com/andestech/pss-gen)
+generator supports.
 
-Steps of setup docker:
-1. Download and install [Docker Desktop](https://www.docker.com/products/docker-desktop/).
-2. In Docker Desktop, search `squidfunk/mkdocs-material` on the top console then pull it.
-3. Clone this repo to a local directory.
-4. Go to the directory, and create a text file named `Dockerfile` without any extension.
-5. Paste the following context into `Dockerfile`:
-```Dockerfile
-FROM squidfunk/mkdocs-material
-RUN pip install mkdocs-macros-plugin
-RUN pip install mkdocs-glightbox
-RUN pip install mkdocs-git-revision-date-localized-plugin
+Published site: <https://leekaixuan.github.io/PSS_Cookbook/>
+
+## Project layout
+
 ```
-6. Run PowerShell at the current path and enter following command:
+docs/
+  index.md               Home: how the cookbook is organized, badge legend, external references
+  support-matrix.md      Generated from the badges in every page (see hooks/badges.py)
+  reference/             What a construct is: syntax and semantics, ordered by LRM chapter
+  recipes/               How to solve a concrete modeling problem (Problem / Solution / See also)
+  includes/              Stylesheet, scripts and abbreviations; not pages
+hooks/badges.py          Renders the support badges and builds the support matrix
+mkdocs.yml               Site configuration and navigation
+requirements.txt         Pinned build dependencies (used by CI, Docker and local builds)
+```
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for how to write a page.
+
+## Building locally
+
+Python 3.9 or later is required.
+
 ```bash
-docker build -t squidfunk/mkdocs-material .
+python3 -m venv .venv
+. .venv/bin/activate
+pip install -r requirements.txt
+mkdocs serve                  # live preview at http://127.0.0.1:8000/
+mkdocs build --strict         # the same check CI runs before deploying
 ```
-7. The older docker image can be deleted.
 
-## Previewing on Docker
-Run a PowerShell inside the local repo with following command:
+Behind a TLS-intercepting proxy, pass the corporate CA bundle to pip, for example
+`pip install --cert /etc/pki/tls/certs/ca-bundle.crt -r requirements.txt`.
+
+When the build host is remote, keep `mkdocs serve` bound to localhost and forward the
+port over ssh instead of exposing it:
+
 ```bash
-docker run --rm -it -p 8000:8000 -v .:/docs squidfunk/mkdocs-material
+ssh -L 8000:127.0.0.1:8000 <build-host>
 ```
-Once the local MkDocs' server is ready, you can preview it on [```http://localhost:8000/```](http://localhost:8000/).<br>
-The server will auto-build the website every time any files under [docs/](docs) are updated.
+
+Page creation and revision dates come from git history, so the date plugin only runs
+when the `CI` environment variable is set. Run `CI=true mkdocs build` to see them locally.
+
+## Building with Docker
+
+The repository `Dockerfile` extends the Material for MkDocs image with the same pinned
+plugins:
+
+```bash
+docker build -t pss-cookbook-docs .
+docker run --rm -it -p 8000:8000 -v "$PWD":/docs pss-cookbook-docs
+```
+
+On Windows PowerShell, use `-v ${PWD}:/docs`. The server rebuilds the site whenever a
+file under `docs/` changes.
+
+## Deployment
+
+Every push to `main` runs [.github/workflows/ci.yml](.github/workflows/ci.yml), which
+installs `requirements.txt` and publishes the site to GitHub Pages with
+`mkdocs gh-deploy --strict`. A warning (broken link, missing anchor, unknown badge)
+fails the deployment.

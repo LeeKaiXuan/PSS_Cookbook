@@ -6,18 +6,16 @@ description: PSSv3.0/7.2 Integer types
 # Integer Types
 
 ## Bit {#datatypes_integertypes_bit}
-<span class="mdx-badge">
-<span class="mdx-badge__icon">[:material-tag-check-outline:{.green}](../index.md#symbol 'PSSGen: Minimum version')</span><span class="mdx-badge__text">v1.0.0</span>
-</span>
+<!-- md:pssgen 1.0.0 -->
 
 `bit` is a integer data type with default properties: **unsigned**, **1-bit** width, **{0, 1}** domain.
 
-### Declare a bit
+### Declare a bit {#declare-a-bit}
 ```sv linenums="1"
 bit singleBit;
 ```
 
-### Declare **8-bits** wide `bit` type
+### Declare **8-bits** wide `bit` type {#declare-8-bits-wide-bit-type}
 Possible values specified by bit width are **{0..(2^width^-1)}**
 === "single bound"
     ```sv linenums="1"
@@ -33,10 +31,8 @@ Possible values specified by bit width are **{0..(2^width^-1)}**
 
 !!! warning "**dual bounds** may be removed in future version"
 
-### Declared with specified value domain
-<span class="mdx-badge">
-<span class="mdx-badge__icon">[:material-tag-check-outline:{.green}](../index.md#symbol 'PSSGen: Minimum version')</span><span class="mdx-badge__text">v2.4.0</span>
-</span>
+### Declared with specified value domain {#declared-with-specified-value-domain}
+<!-- md:pssgen 2.4.0 -->
 
 Values of variable are within intersection of possible values by width and value domain.
 ```sv linenums="1"
@@ -47,10 +43,10 @@ bit [8] in [254..]               singleByte;    //  value domain: {254, 255}
 bit [8] in [5, ..2, 6..8, 254..] singleByte;    //  value domain: {0, 1, 2, 5, 6, 7, 8, 254, 255}
 ```
 
-!!! warning "Single value (e.g., `[0, 1, 5]` or `[5, ..2, 6..8, 254..]`) is not support yet"
+!!! warning "Single value (e.g., `[0, 1, 5]` or `[5, ..2, 6..8, 254..]`) is not supported yet"
 
 !!! tip
-    Specify value domain is useful for random variable. Following examples are equalize:
+    Specifying a value domain is useful for random variables. The following examples are equivalent:
     === "value domain within declaration"
         ```sv linenums="1"
         rand bit [8] in [5, ..2, 6..8, 253..] singleByte;
@@ -65,18 +61,16 @@ bit [8] in [5, ..2, 6..8, 254..] singleByte;    //  value domain: {0, 1, 2, 5, 6
         ```
 
 ## Integer {#datatypes_integertypes_integer}
-<span class="mdx-badge">
-<span class="mdx-badge__icon">[:material-tag-check-outline:{.green}](../index.md#symbol 'PSSGen: Minimum version')</span><span class="mdx-badge__text">v1.0.0</span>
-</span>
+<!-- md:pssgen 1.0.0 -->
 
 `int` is a integer data type with default properties: **signed**, **32-bits** width, **{-2^31^..(2^31^-1)}** domain.
 
-### Declare an integer:
+### Declare an integer: {#declare-an-integer}
 ```sv linenums="1"
 int int32;
 ```
 
-### Declare **8-bits** wide `int` type
+### Declare **8-bits** wide `int` type {#declare-8-bits-wide-int-type}
 Possible values specified by bit width are **{-2^width-1^..(2^width-1^-1)}**
 === "single bound"
     ```sv linenums="1"
@@ -92,10 +86,8 @@ Possible values specified by bit width are **{-2^width-1^..(2^width-1^-1)}**
 
 !!! warning "**dual bounds** may be removed in future version"
 
-### Declared with specified value domain
-<span class="mdx-badge">
-<span class="mdx-badge__icon">[:material-tag-check-outline:{.green}](../index.md#symbol 'PSSGen: Minimum version')</span><span class="mdx-badge__text">v2.4.0</span>
-</span>
+### Declared with specified value domain {#declared-with-specified-value-domain_1}
+<!-- md:pssgen 2.4.0 -->
 
 Values of variable are within intersection of possible values by width and value domain.
 ```sv linenums="1"
@@ -106,10 +98,10 @@ int [8] in [126..]                    int8; //  value domain: {126, 127}
 int [8] in [5, ..(-127), 6..8, 126..] int8; //  value domain: {-128, -127, 5, 6, 7, 8, 126, 127}
 ```
 
-!!! warning "Single value (e.g., `[0, 1, 5]` or `[5, ..2, 6..8, 254..]`) is not support yet"
+!!! warning "Single value (e.g., `[0, 1, 5]` or `[5, ..2, 6..8, 254..]`) is not supported yet"
 
 !!! tip
-    Specify value domain is useful for random variable. Following examples are equalize:
+    Specifying a value domain is useful for random variables. The following examples are equivalent:
     === "value domain within declaration"
         ```sv linenums="1"
         rand int [8] in [5, ..(-127), 6..8, 126..] int8;

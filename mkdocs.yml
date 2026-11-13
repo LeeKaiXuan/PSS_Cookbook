@@ -15,7 +15,7 @@ theme:
 
   features:
     - content.action.view
-    - content.code.annotate 
+    - content.code.annotate
     - content.code.copy
     - content.tabs.link
     - navigation.expand
@@ -23,6 +23,7 @@ theme:
     - navigation.indexes
     - navigation.instant
     - navigation.instant.progress
+    - navigation.sections
     - navigation.top
     - navigation.tracking
     - search.highlight
@@ -32,9 +33,7 @@ theme:
 
 extra:
   status:
-    New: New
-    Stable: Stable
-    WIP: Work-In-Progress
+    new: Recently added
 
 extra_css:
   - includes/extra.css
@@ -70,30 +69,66 @@ markdown_extensions:
       alternate_style: true
   - pymdownx.tilde
 
+hooks:
+  - hooks/badges.py
+
 plugins:
+  - search
   - git-revision-date-localized:
+      # page dates come from committed history, so they are only computed in CI;
+      # a missing or odd date is cosmetic and must not fail a --strict build
+      enabled: !ENV [CI, false]
+      strict: false
       enable_creation_date: true
       type: timeago
-  - search
+  - redirects:
+      redirect_maps:
+        'DataTypes/index.md': 'reference/data-types/index.md'
+        'DataTypes/IntegerTypes.md': 'reference/data-types/integer-types.md'
+        'Collections/Arrays.md': 'reference/data-types/collections/arrays.md'
+        'Collections/Lists.md': 'reference/data-types/collections/lists.md'
+        'Collections/Maps.md': 'reference/data-types/collections/maps.md'
+        'Collections/Sets.md': 'reference/data-types/collections/sets.md'
+        'Operator/index.md': 'reference/operators/index.md'
+        'Operator/BinaryBitwise.md': 'reference/operators/bitwise-operators.md'
+        'Operator/Expressions.md': 'reference/operators/primary-expressions.md'
+        'Procedural/index.md': 'reference/procedural/index.md'
+        'Traversal/index.md': 'reference/activities/action-handle-array-traversal.md'
+
+validation:
+  omitted_files: warn
+  absolute_links: warn
+  unrecognized_links: warn
+  anchors: warn
 
 nav:
-  - Home: 'index.md'
-  - Data Types:
-    - DataTypes/index.md
-    - Integer Types: 'DataTypes/IntegerTypes.md'
-  - Operator:
-    - Operator/index.md
-    - Binary Bitwise: 'Operator/BinaryBitwise.md'
-    - Primary Expressions: 'Operator/Expressions.md'
-  - Collections:
-    - Array: 'Collections/Arrays.md'
-    - List: 'Collections/Lists.md'
-    - Map: 'Collections/Maps.md'
-    - Set: 'Collections/Sets.md'
-  - Procedural:
-    - Procedural/index.md
-  - Traversal:
-    - Traversal/index.md
+  - Home: index.md
+  - Support Matrix: support-matrix.md
+  - Reference:
+    - reference/index.md
+    - Data Types:
+      - reference/data-types/index.md
+      - Integer Types: reference/data-types/integer-types.md
+      - Collections:
+        - reference/data-types/collections/index.md
+        - Arrays: reference/data-types/collections/arrays.md
+        - Lists: reference/data-types/collections/lists.md
+        - Maps: reference/data-types/collections/maps.md
+        - Sets: reference/data-types/collections/sets.md
+    - Operators and Expressions:
+      - reference/operators/index.md
+      - Bitwise Operators: reference/operators/bitwise-operators.md
+      - Primary Expressions: reference/operators/primary-expressions.md
+    - Activities:
+      - Action Handle Array Traversal: reference/activities/action-handle-array-traversal.md
+    - Procedural Constructs: reference/procedural/index.md
+  - Recipes:
+    - recipes/index.md
+    - Constrain Every Array Element: recipes/constrain-array-elements.md
+    - Constrain the Sum of an Array: recipes/constrain-array-sum.md
+    - Unique Random Values with shuffle(): recipes/unique-random-values.md
+    - Iterate over a Literal Sequence: recipes/iterate-literal-sequence.md
+    - Avoid Overflow when Left-Shifting: recipes/avoid-shift-overflow.md
 
-not_in_nav:
+not_in_nav: |
   includes/

@@ -6,9 +6,7 @@ description: PSSv3.0/8.6 Primary expressions
 # Primary Expressions
 
 ## Bit-selects {#primary_expressions_bit-selects}
-<span class="mdx-badge">
-<span class="mdx-badge__icon">[:material-tag-check-outline:{.green}](../index.md#symbol 'PSSGen: Minimum version')</span><span class="mdx-badge__text">v2.2.0</span>
-</span>
+<!-- md:pssgen 2.2.0 -->
 
 Used to select a particular bit from integer variable or constant by specified an *index*.
 
@@ -59,9 +57,7 @@ nibbleVal[2] |= nibbleVal[1];   //  nibbleVal: 0b0011 -> 0b0111
 ---
 
 ## Part-selects {#primary_expressions_part-selects}
-<span class="mdx-badge">
-<span class="mdx-badge__icon">[:material-tag-check-outline:{.green}](../index.md#symbol 'PSSGen: Minimum version')</span><span class="mdx-badge__text">v2.4.0</span>
-</span>
+<!-- md:pssgen 2.4.0 -->
 
 Used to select a fixed range of contiguous bits of variable by specified dual-bounds *index*.
 
@@ -109,9 +105,7 @@ nibbleVal[3:2] |= nibbleVal[1:0];   //  nibbleVal: 0b0011 -> 0b1111
 ---
 
 ## Selecting an element from a collection (indexing) {#primary_expressions_indexing}
-<span class="mdx-badge">
-<span class="mdx-badge__icon">[:material-tag-check-outline:{.green}](../index.md#symbol 'PSSGen: Minimum version')</span><span class="mdx-badge__text">v2.2.0</span>
-</span>
+<!-- md:pssgen 2.2.0 -->
 
 Used as index operator `[]` of `array`, `list`, and `map` collections.
 
@@ -168,7 +162,7 @@ nibbleMap["ONE"] |= nibbleMap["TWO"];  //  nibbleMap["ONE"]: 0b1100 -> 0b1110
 
 ---
 
-## Usage
+## Usage {#usage}
 
 ???+ Example "Access bit of an array"
     ```sv linenums="1"
