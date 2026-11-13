@@ -3,7 +3,7 @@ title: Binary Bitwise Operators
 description: PSSv3.0/8.5.5 Bitwise operators
 ---
 
-# Binary Bitwise Operators {#operator_binarybiwise_binary_bitwise_operators}
+# Binary Bitwise Operators {#operator_binarybitwise_binary_bitwise_operators}
 PSS supports 3 basic bitwise operators:
 1. Bitwise AND `&`
 2. Bitwise OR `|`

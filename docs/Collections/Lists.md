@@ -91,7 +91,7 @@ list<string > stringList = {"1"  , "2"  };  //  stringList: {"1"  , "2"  }
 | [&lt;data_type&gt; `pop_front()`](Lists.md#pop_front "function &lt;data_type&gt; `pop_front()`")                  | Moves out the first *element* from the list. Same as `delete(0)`.                                             |
 | [`push_front(data_type element)`](Lists.md#push_front "function void `push_front(data_type element)`")            | Adds the *element* to the beginning of the list. Same as `insert(0, element)`.                                |
 | [&lt;data_type&gt; `pop_back()`](Lists.md#pop_back "function &lt;data_type&gt; `pop_back()`")                     | Moves out the last *element* from the list. Same as `delete(size()-1)`.                                       |
-| [`push_back(data_type element)`](Lists.md#push_back "function void `push_back(data_type element)`")               | Adds the *element* to the end of the list. Same as `insert(size()-1, element)`.                               |
+| [`push_back(data_type element)`](Lists.md#push_back "function void `push_back(data_type element)`")               | Adds the *element* to the end of the list. Same as `insert(size(), element)`.                               |
 | [set&lt;data_type&gt; `to_set()`](Lists.md#to_set "function set&lt;data_type&gt; `to_set()`")                     | Returns all *element*s to a `set`-type.                                                                       |
 | [`shuffle()`](Lists.md#shuffle "function void `shuffle()`")<br><span class="mdx-badge"><span class="mdx-badge__icon">[:material-tag-check-outline:{.green}](../index.md#symbol 'PSSGen: Minimum version')</span><span class="mdx-badge__text">v2.3.0</span></span> <span class="mdx-badge"><span class="mdx-badge__icon">[:material-book-check-outline:{.green}](../index.md#symbol 'LRM: Minimum version')</span><span class="mdx-badge__text">v2.1</span></span>    | Randomizes orders of *element*s.                                                                              |
 
@@ -326,7 +326,7 @@ int intVal = intList.pop_back();    //  intVal: 0 -> 3; intList: {1, 2, 3} -> {1
 ```
 
 ???+ Note
-    Method that modify contents can be used within `exec` block or native `function`.
+    Method that modify contents can only be used within `exec` block or native `function`.
 
 ## function void `push_back(element)` {#push_back}
 !!! Success "<span class="mdx-badge"><span class="mdx-badge__icon">[:material-tag-check-outline:{.green}](../index.md#symbol 'PSSGen: Minimum version')</span><span class="mdx-badge__text">v2.2.0</span></span>"
@@ -335,7 +335,7 @@ int intVal = intList.pop_back();    //  intVal: 0 -> 3; intList: {1, 2, 3} -> {1
 !!! Failure "<span class="mdx-badge"><span class="mdx-badge__icon">[:material-tag-remove-outline:{.red}](../index.md#symbol 'PSSGen: Not support yet')</span><span class="mdx-badge__text">Not support yet</span></span>"
     PSSGen: Not support `bool`, `enum`, `float32`, `float64`, `chandle`, and `struct` as *element* of `push_back()`.
 
-Adds the *element* to the end of the list. Same as `insert(size()-1, element)`.
+Adds the *element* to the end of the list. Same as `insert(size(), element)`.
 ```sv linenums="1"
 list<int> intList = {1, 2, 3};
 

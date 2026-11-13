@@ -21,12 +21,12 @@ bit singleBit;
 Possible values specified by bit width are **{0..(2^width^-1)}**
 === "single bound"
     ```sv linenums="1"
-    bit [8] singleByte;     //  possible values: {0..127};
+    bit [8] singleByte;     //  possible values: {0..255};
     ```
 
 === "dual bound"
     ```sv linenums="1"
-    bit [7:0] singleByte;   //  possible values: {0..127};
+    bit [7:0] singleByte;   //  possible values: {0..255};
     ```
 
     !!! note "lower bound must be `0`"
@@ -103,7 +103,7 @@ int [8] in [0, 1, 5]                  int8; //  value domain: {0, 1, 5}
 int [8] in [..(-127)]                 int8; //  value domain: {-128, -127}
 int [8] in [6..8]                     int8; //  value domain: {6, 7, 8}
 int [8] in [126..]                    int8; //  value domain: {126, 127}
-int [8] in [5, ..(-127), 6..8, 253..] int8; //  value domain: {-128, -127, 5, 6, 7, 8, 126, 127}
+int [8] in [5, ..(-127), 6..8, 126..] int8; //  value domain: {-128, -127, 5, 6, 7, 8, 126, 127}
 ```
 
 !!! warning "Single value (e.g., `[0, 1, 5]` or `[5, ..2, 6..8, 254..]`) is not support yet"
@@ -112,13 +112,13 @@ int [8] in [5, ..(-127), 6..8, 253..] int8; //  value domain: {-128, -127, 5, 6,
     Specify value domain is useful for random variable. Following examples are equalize:
     === "value domain within declaration"
         ```sv linenums="1"
-        rand int [8] in [5, ..(-127), 6..8, 253..] int8;
+        rand int [8] in [5, ..(-127), 6..8, 126..] int8;
         ```
 
     === "value domain within `constraint`"
         ```sv linenums="1"
         rand int [8] int8;
         constraint {
-            int8 in [5, ..(-127), 6..8, 253..];
+            int8 in [5, ..(-127), 6..8, 126..];
         }
         ```

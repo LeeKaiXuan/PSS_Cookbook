@@ -286,7 +286,7 @@ Look at [Procedural/`foreach`](../Procedural/index.md#foreach) for more informat
 
 === "Square"
     ```sv linenums="1"
-    int intArray [3] = {1, 2, 3};
+    int intArray [3] = {4, 5, 6};
     int intVal_0 = 0;
     int intVal_1 = 0;
     int intVal_2 = 0;
@@ -411,12 +411,12 @@ Returns the sum of all *element*s in the array, when *data_type* of *element* is
 === "Template"
     ```sv linenums="1"
     array<float32, 2> float32Array = {1.0, 2.0};
-    array<flaot64, 2> float64Array = {1.0, 2.0};
+    array<float64, 2> float64Array = {1.0, 2.0};
     array<string , 2> stringArray  = {"1", "2"};
 
-    flaot64 fVal_0 = intArray.sum()   ; //  fVal_0: 0.0 -> 3.0
-    flaot64 fVal_1 = bitArray.sum()   ; //  fVal_1: 0.0 -> 3.0
-    flaot64 fVal_2 = stringArray.sum(); //  ILLEGAL (1)
+    float64 fVal_0 = float32Array.sum(); //  fVal_0: 0.0 -> 3.0
+    float64 fVal_1 = float64Array.sum(); //  fVal_1: 0.0 -> 3.0
+    float64 fVal_2 = stringArray.sum(); //  ILLEGAL (1)
     ```
 
     1. `string` can't be calculated
@@ -424,12 +424,12 @@ Returns the sum of all *element*s in the array, when *data_type* of *element* is
 === "Square"
     ```sv linenums="1"
     float32 float32Array [2] = {1.0, 2.0};
-    flaot64 float64Array [2] = {1.0, 2.0};
+    float64 float64Array [2] = {1.0, 2.0};
     string  stringArray  [2] = {"1", "2"};
 
-    flaot64 fVal_0 = intArray.sum()   ; //  fVal_0: 0.0 -> 3.0
-    flaot64 fVal_1 = bitArray.sum()   ; //  fVal_1: 0.0 -> 3.0
-    flaot64 fVal_2 = stringArray.sum(); //  ILLEGAL (1)
+    float64 fVal_0 = float32Array.sum(); //  fVal_0: 0.0 -> 3.0
+    float64 fVal_1 = float64Array.sum(); //  fVal_1: 0.0 -> 3.0
+    float64 fVal_2 = stringArray.sum(); //  ILLEGAL (1)
     ```
 
     1. `string` can't be calculated

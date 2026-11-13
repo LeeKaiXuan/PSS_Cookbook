@@ -76,7 +76,7 @@ enum eSTR2NUM {
 | Method                                                                                            | Description                                                                   |
 | :------------------------------------------------------------------------------------------------ | :---------------------------------------------------------------------------- |
 | [int `size()`](Maps.md#size "function int `size()`")                                              | Returns the number of *element*s in the map.                                  |
-| [`clear()`](Maps.md#clear "function void `clear()`")                                              | Removes all *element"s from the map.                                          |
+| [`clear()`](Maps.md#clear "function void `clear()`")                                              | Removes all *element*s from the map.                                          |
 | [&lt;data_type&gt; `delete(key)`](Maps.md#delete "function &lt;data_type&gt; `delete(key)`")      | Moves out the *element* by the specified *key*, which must exists in the map. |
 | [`insert(key, element)`](Maps.md#insert "function void `insert(key, element)`")                   | Adds the *element* with the specified *key*.                                  |
 | [set&lt;data_type&gt; `keys()`](Maps.md#keys "function set&lt;data_type&gt; `keys()`")            | Returns all *key*s to a `set`-type.                                           |
@@ -111,7 +111,7 @@ int intVal = string2int[ 1 ];   //  ILLEGAL (2)
     ```sv linenums="1"
     map<string, int> string2int = {"1":1, "2":2};
 
-    string2int["3"] = 3;    //  string2int: {"1":0, "2":2} -> {"1":0, "2":2, "3":3}
+    string2int["3"] = 3;    //  string2int: {"1":1, "2":2} -> {"1":1, "2":2, "3":3}
     ```
 ???+ Note
     Operator that modify contents can only be used within `exec` block or native `function`.
@@ -250,8 +250,8 @@ Moves out the *element* by the specified *key*, which must exists in the map.
 ```sv linenums="1"
 map<string, int> string2int = {"1":1, "2":2};
 
-map.delete("1");    //  string2int: {"1":1, "2":2} -> {"2":2}
-map.delete("3");    //  ILLEGAL (1)
+string2int.delete("1");    //  string2int: {"1":1, "2":2} -> {"2":2}
+string2int.delete("3");    //  ILLEGAL (1)
 ```
 
 1. The *key* `"3"` is not exist.
@@ -283,7 +283,7 @@ string2int.insert(5  , 5  );    //  ILLEGAL (2)
 1. The *data_type* of *element* is not same.
 2. The *data_type* of *key* is not same.
 
-!!! Waring
+!!! Warning
     The *data_type* of *key* or *element* should be same as the map's declaration.
 
 ???+ Note

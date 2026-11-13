@@ -11,22 +11,23 @@ description: PSSv3.0/8 Operators and expressions
 ## Expression operators and data types
 | Operator token                                                                            | Operator name                         | Operator data types                   | Result data type              |
 | :---------------------------------------------------------------------------------------- | :------------------------------------ | :-----------------------------------: | :---------------------------: |
-| `?:`                                                                                      | Conditional operator                  | Any plain-data type or reference type | Same as operands              |
+| `?:`                                                                                      | Conditional operator                  | Any plain-data type or reference type (condition is Boolean) | Same as operands              |
 | `-`                                                                                       | Unary arithmetic negation operator    | Numeric                               | Same as operand               |
-| `~`                                                                                       | Unary bitwise negation operator       | Numeric                               | Same as operand               |
+| `~`                                                                                       | Unary bitwise negation operator       | Integer                               | Same as operand               |
 | `!`                                                                                       | Unary Boolean negation operator       | Boolean                               | Boolean                       |
-| `& | ^`                                                                                   | Unary bitwise reduction operators     | Numeric                               | 1-bit                         |
-| `+ - * / % **`                                                                            | Binary arithmetic operators           | Numeric                               | 1-bit                         |
-| [`& | ^`](BinaryBitwise.md#operator_binarybiwise_binary_bitwise_operators "AND OR XOR")   | Binary bitwise operators              | Numeric                               | 1-bit                         |
-| `>> <<`                                                                                   | Binary shift operators                | Numeric                               | Same as left operand          |
-| `&& ||`                                                                                   | Binary Boolean logical operators      | Boolean                               | Same as operands              |
+| `& | ^`                                                                                   | Unary bitwise reduction operators     | Integer                               | 1-bit                         |
+| `+ - * / **`                                                                              | Binary arithmetic operators           | Numeric                               | Numeric                       |
+| `%`                                                                                       | Binary modulus operator               | Integer                               | Integer                       |
+| [`& | ^`](BinaryBitwise.md#operator_binarybitwise_binary_bitwise_operators "AND OR XOR")  | Binary bitwise operators              | Integer                               | Integer                       |
+| `>> <<`                                                                                   | Binary shift operators                | Integer                               | Integer                       |
+| `&& ||`                                                                                   | Binary Boolean logical operators      | Boolean                               | Boolean                       |
 | `< <= > >=`                                                                               | Binary relational operators           | Numeric                               | Boolean                       |
 | `== !=`                                                                                   | Binary logical equality operators     | Any plain-data type or reference type | Boolean                       |
 | `cast`                                                                                    | Data type conversion operator         | Numeric, Boolean, enum                | Casting type                  |
 | `in`                                                                                      | Binary set membership operator        | Any plain-data type                   | Boolean                       |
 | `[expression]`                                                                            | Index operator                        | Array, list, map                      | Same as element of collection |
-| `[expression]`                                                                            | Bit-select operators                  | Numeric                               | Numeric                       |
-| `[expression:expression]`                                                                 | Part-select operator                  | Numeric                               | Numeric                       |
+| `[expression]`                                                                            | Bit-select operators                  | Integer                               | Integer                       |
+| `[expression:expression]`                                                                 | Part-select operator                  | Integer                               | Integer                       |
 
 ???+ Tip "Usage: avoid overflow when left-shifting"
     Shift operators act on the bit-width of the left operand. If the shift amount on the RHS is greater than or equal to that width, the result overflows to `0`, which is usually meaningless.
@@ -59,7 +60,7 @@ description: PSSv3.0/8 Operators and expressions
         ```
 
 ## Operator precedence and associativity
-| Operator                          | Associativity | Precesence    |
+| Operator                          | Associativity | Precedence    |
 | :-------------------------------- | :-----------: | :-----------: |
 | `()` `[]`                         | Left          | 1 (Highest)   |
 | `cast`                            | Right         | 2             |

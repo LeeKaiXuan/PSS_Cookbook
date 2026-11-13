@@ -15,7 +15,7 @@ description: PSSv3.0/12.3.2 Action handle array traversal
 
 ## `parallel` {#traversal_parallel}
 <span class="mdx-badge">
-<span class="mdx-badge__icon">[:material-tag-check-outline:{.green}](../index.md#symbol 'PSSGen: Not support yet')</span><span class="mdx-badge__text">Not support yet</span>
+<span class="mdx-badge__icon">[:material-tag-remove-outline:{.red}](../index.md#symbol 'PSSGen: Not support yet')</span><span class="mdx-badge__text">Not support yet</span>
 </span>
 
 *WIP*

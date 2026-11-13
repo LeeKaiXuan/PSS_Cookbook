@@ -66,9 +66,9 @@ enum eSTR2NUM {
 | Operator                                              | Description                                                                                       |
 | :---------------------------------------------------- | :------------------------------------------------------------------------------------------------ |
 | [`=`](Sets.md#assignment "Assignment operator `=`")   | Create a copy of the `set`-type expression on the RHS and assigns it to the set on the LHS.       |
-| [`==`](Sets.md#equality "Equality operator `==`")     | Evaluetes to **true** if both *size*s are equal and have exactly same *element*s.                 |
-| [`!=`](Sets.md#inequality "Inequality operator `!=`") | Evaluetes to **true** whether both *size*s are not equal or do not have exactly same *element*s.  |
-| [`in`](Sets.md#in "Set membership operator `in`")     | Evaluetes to **true** if *element* on LHS of `in` is exists in the set.                           |
+| [`==`](Sets.md#equality "Equality operator `==`")     | Evaluates to **true** if both *size*s are equal and have exactly same *element*s.                 |
+| [`!=`](Sets.md#inequality "Inequality operator `!=`") | Evaluates to **true** whether both *size*s are not equal or do not have exactly same *element*s.  |
+| [`in`](Sets.md#in "Set membership operator `in`")     | Evaluates to **true** if *element* on LHS of `in` is exists in the set.                           |
 | [`foreach`](Sets.md#foreach "`foreach` statement")    | Iterates over the set's *element*s.                                                               |
 
 ## Set Methods
@@ -106,7 +106,7 @@ intSet = {3, 3, 4}; //  intSet: {1, 2} -> {3, 4} (1)
 ## Equality operator `==` {#equality}
 <span class="mdx-badge"><span class="mdx-badge__icon">[:material-tag-check-outline:{.green}](../index.md#symbol 'PSSGen: Minimum version')</span><span class="mdx-badge__text">v2.2.0</span></span>
 
-Evaluetes to **true** if both *size*s are equal and have exactly same *element*s.
+Evaluates to **true** if both *size*s are equal and have exactly same *element*s.
 ```sv linenums="1"
 set<int   > set_0 = { 1 ,  2      };
 set<int   > set_1 = { 2 ,  1      };
@@ -131,7 +131,7 @@ if (set_0 == set_3) bitVal_3 = 1;   //  ILLEGAL (4)
 ## Inequality operator `!=` {#inequality}
 <span class="mdx-badge"><span class="mdx-badge__icon">[:material-tag-check-outline:{.green}](../index.md#symbol 'PSSGen: Minimum version')</span><span class="mdx-badge__text">v2.2.0</span></span>
 
-Evaluetes to **true** whether both *size*s are not equal or do not have exactly same *element*s.
+Evaluates to **true** whether both *size*s are not equal or do not have exactly same *element*s.
 ```sv linenums="1"
 set<int   > set_0 = { 1 ,  2      };
 set<int   > set_1 = { 2 ,  1      };
@@ -142,7 +142,7 @@ bit bitVal_0, bitVal_1, bitVal_2, bitVal_3;
 if (set_0 != set_0) bitVal_0 = 1;   //  bitVal_0: 0 -> 0 (1)
 if (set_0 != set_1) bitVal_1 = 1;   //  bitVal_1: 0 -> 0 (2)
 if (set_0 != set_2) bitVal_2 = 1;   //  bitVal_2: 0 -> 1 (3)
-if (set_0 != set_3) bitVal_3 = 1;   //  bitVal_3: 0 -> 1 (4)
+if (set_0 != set_3) bitVal_3 = 1;   //  ILLEGAL (4)
 ```
 
 1. Equalize *size*, and all *element*s.
@@ -159,7 +159,7 @@ if (set_0 != set_3) bitVal_3 = 1;   //  bitVal_3: 0 -> 1 (4)
 !!! Failure "<span class="mdx-badge"><span class="mdx-badge__icon">[:material-tag-remove-outline:{.red}](../index.md#symbol 'PSSGen: Not support yet')</span><span class="mdx-badge__text">Not support yet</span></span>"
     PSSGen: Not support `float32`, `float64`, and `chandle` as *element*.
 
-Evaluetes to **true** if *element* on LHS of `in` is exists in the set.
+Evaluates to **true** if *element* on LHS of `in` is exists in the set.
 ```sv linenums="1"
 set<int> intSet = {1, 2};
 
@@ -190,7 +190,7 @@ foreach (i : intSet) {
 ```
 
 ???+ Warning
-    For `set`-type, *index variable* of `foreach` statament should **NOT** be used to specify `set` *element*s.
+    For `set`-type, *index variable* of `foreach` statement should **NOT** be used to specify `set` *element*s.
     ```sv linenums="1"
     foreach (intSet[i]) {}  //  ILLEGAL
     ```
