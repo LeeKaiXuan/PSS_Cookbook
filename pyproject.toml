@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pss-cookbook-docs"
+version = "0.0.0"
+description = "Build environment for the PSS Cookbook site"
+requires-python = ">=3.11"
+dependencies = [
+    "zensical==0.1.1",
+]
+
+# The badge extension is referenced by module name in zensical.toml, so it has
+# to be importable: `pip install -e .` puts it on the path.
+[tool.setuptools]
+package-dir = { "" = "extensions" }
+py-modules = ["pss_badges"]

@@ -11,46 +11,51 @@ Published site: <https://leekaixuan.github.io/PSS_Cookbook/>
 ```
 docs/
   index.md               Home: how the cookbook is organized, badge legend, external references
-  support-matrix.md      Generated from the badges in every page (see hooks/badges.py)
+  support-matrix.md      Generated from the badges in every page (see extensions/pss_badges.py)
   reference/             What a construct is: syntax and semantics, ordered by LRM chapter
   recipes/               How to solve a concrete modeling problem (Problem / Solution / See also)
   includes/              Stylesheet, scripts and abbreviations; not pages
-hooks/badges.py          Renders the support badges and builds the support matrix
-mkdocs.yml               Site configuration and navigation
-requirements.txt         Pinned build dependencies (used by CI, Docker and local builds)
+extensions/pss_badges.py Markdown extension: renders the support badges, builds the support matrix
+zensical.toml            Site configuration and navigation
+pyproject.toml           Pinned build dependencies; installs the badge extension
 ```
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) for how to write a page.
+The site is built with [Zensical](https://zensical.org/). See
+[CONTRIBUTING.md](CONTRIBUTING.md) for how to write a page.
 
 ## Building locally
 
-Python 3.9 or later is required.
+Python 3.11 or later is required.
 
 ```bash
 python3 -m venv .venv
 . .venv/bin/activate
-pip install -r requirements.txt
-mkdocs serve                  # live preview at http://127.0.0.1:8000/
-mkdocs build --strict         # the same check CI runs before deploying
+pip install -e .              # Zensical plus the badge extension
+zensical serve                # live preview at http://localhost:8000/
+zensical build --clean --strict   # the same check CI runs before deploying
 ```
 
-Behind a TLS-intercepting proxy, pass the corporate CA bundle to pip, for example
-`pip install --cert /etc/pki/tls/certs/ca-bundle.crt -r requirements.txt`.
+The editable install (`-e`) is required: `zensical.toml` loads the badge extension by its
+module name, and the install is what puts `extensions/` on the Python path.
 
-When the build host is remote, keep `mkdocs serve` bound to localhost and forward the
+Behind a TLS-intercepting proxy, point pip at the corporate CA bundle through the
+environment, so the isolated build step of the editable install uses it too:
+`PIP_CERT=/etc/pki/tls/certs/ca-bundle.crt pip install -e .`
+
+When the build host is remote, keep `zensical serve` bound to localhost and forward the
 port over ssh instead of exposing it:
 
 ```bash
-ssh -L 8000:127.0.0.1:8000 <build-host>
+ssh -L 8000:localhost:8000 <build-host>
 ```
 
-Page creation and revision dates come from git history, so the date plugin only runs
-when the `CI` environment variable is set. Run `CI=true mkdocs build` to see them locally.
+`zensical serve` and `zensical build` without `--clean` re-render only the pages whose
+source changed, so the support matrix lags behind badge edits on other pages; run
+`zensical build --clean` to regenerate it.
 
 ## Building with Docker
 
-The repository `Dockerfile` extends the Material for MkDocs image with the same pinned
-plugins:
+The repository `Dockerfile` extends the official Zensical image with the badge extension:
 
 ```bash
 docker build -t pss-cookbook-docs .
@@ -58,11 +63,13 @@ docker run --rm -it -p 8000:8000 -v "$PWD":/docs pss-cookbook-docs
 ```
 
 On Windows PowerShell, use `-v ${PWD}:/docs`. The server rebuilds the site whenever a
-file under `docs/` changes.
+file under `docs/` changes. Rebuild the image after changing `extensions/` or
+`pyproject.toml`.
 
 ## Deployment
 
 Every push to `main` runs [.github/workflows/ci.yml](.github/workflows/ci.yml), which
-installs `requirements.txt` and publishes the site to GitHub Pages with
-`mkdocs gh-deploy --strict`. A warning (broken link, missing anchor, unknown badge)
-fails the deployment.
+installs the project, builds with `zensical build --clean --strict`, and publishes the
+`site/` directory to GitHub Pages as a Pages artifact (repository Settings -> Pages ->
+Source must be "GitHub Actions"). A broken link, missing anchor or badge error fails the
+deployment.

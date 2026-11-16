@@ -11,8 +11,7 @@ The cookbook has two kinds of pages:
 If a tip on a reference page grows beyond a few lines, or answers "how do I ...", make it
 a recipe and leave a one-line `!!! tip "Recipe: [Title](...)"` pointer in its place.
 
-Every new page must be added to `nav` in `mkdocs.yml`; a page missing from the
-navigation is reported as a warning.
+Every new page must be added to `nav` in `zensical.toml`.
 
 ## Reference page skeleton
 
@@ -58,11 +57,11 @@ The pattern, with a complete example that PSSGen accepts.
 - Links to the reference sections the solution uses.
 ```
 
-Add the recipe to `nav` in `mkdocs.yml` and to the table in `docs/recipes/index.md`.
+Add the recipe to `nav` in `zensical.toml` and to the table in `docs/recipes/index.md`.
 
 ## Support badges
 
-Write badges as shortcodes; `hooks/badges.py` renders them and collects them into the
+Write badges as shortcodes; `extensions/pss_badges.py` renders them and collects them into the
 [Support Matrix](docs/support-matrix.md). Never paste the rendered HTML.
 
 | Shortcode | Meaning |
@@ -99,11 +98,13 @@ Write badges as shortcodes; `hooks/badges.py` renders them and collects them int
 ## Before committing
 
 ```bash
-mkdocs build --strict
+zensical build --clean --strict
 ```
 
-The build must finish without warnings: CI deploys with `--strict`, so a broken link,
-missing anchor or unknown shortcode stops the deployment.
+The build must report "No issues found". CI deploys with the same command: a broken link
+or missing anchor (strict validation) or a badge error (unknown shortcode, badge under a
+heading without an anchor) stops the deployment. `--clean` also regenerates the support
+matrix, which incremental builds leave stale.
 
 ## Commit messages
 
@@ -114,4 +115,4 @@ Start the subject with the LRM section the change is about, then say what change
 ```
 
 Changes that are not about one section (build, layout, tooling) use a plain imperative
-subject, for example `Pin build dependencies in requirements.txt`.
+subject, for example `Pin build dependencies in pyproject.toml`.

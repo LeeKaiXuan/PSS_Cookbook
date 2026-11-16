@@ -1,0 +1,123 @@
+[project]
+site_name = "PSS Cookbook"
+site_description = "Usage for PSS Language"
+site_author = "Luther Lee"
+site_url = "https://leekaixuan.github.io/PSS_Cookbook/"
+copyright = "Copyright &copy; 2026 Luther Lee"
+repo_url = "https://github.com/LeeKaiXuan/PSS_Cookbook"
+repo_name = "LeeKaiXuan/PSS_Cookbook"
+edit_uri = "blob/main/docs/"
+
+extra_css = ["includes/extra.css"]
+extra_javascript = [
+  "https://unpkg.com/tablesort@5.3.0/dist/tablesort.min.js",
+  "includes/tablesort.js",
+]
+
+not_in_nav = """
+includes/
+"""
+
+nav = [
+  { "Home" = "index.md" },
+  { "Support Matrix" = "support-matrix.md" },
+  { "Reference" = [
+    "reference/index.md",
+    { "Data Types" = [
+      "reference/data-types/index.md",
+      { "Integer Types" = "reference/data-types/integer-types.md" },
+      { "Collections" = [
+        "reference/data-types/collections/index.md",
+        { "Arrays" = "reference/data-types/collections/arrays.md" },
+        { "Lists" = "reference/data-types/collections/lists.md" },
+        { "Maps" = "reference/data-types/collections/maps.md" },
+        { "Sets" = "reference/data-types/collections/sets.md" },
+      ] },
+    ] },
+    { "Operators and Expressions" = [
+      "reference/operators/index.md",
+      { "Bitwise Operators" = "reference/operators/bitwise-operators.md" },
+      { "Primary Expressions" = "reference/operators/primary-expressions.md" },
+    ] },
+    { "Activities" = [
+      { "Action Handle Array Traversal" = "reference/activities/action-handle-array-traversal.md" },
+    ] },
+    { "Procedural Constructs" = "reference/procedural/index.md" },
+  ] },
+  { "Recipes" = [
+    "recipes/index.md",
+    { "Constrain Every Array Element" = "recipes/constrain-array-elements.md" },
+    { "Constrain the Sum of an Array" = "recipes/constrain-array-sum.md" },
+    { "Unique Random Values with shuffle()" = "recipes/unique-random-values.md" },
+    { "Iterate over a Literal Sequence" = "recipes/iterate-literal-sequence.md" },
+    { "Avoid Overflow when Left-Shifting" = "recipes/avoid-shift-overflow.md" },
+  ] },
+]
+
+[project.theme]
+# classic keeps the Material for MkDocs look that includes/extra.css is written for
+variant = "classic"
+icon.repo = "fontawesome/brands/github"
+icon.view = "material/eye"
+features = [
+  "content.action.view",
+  "content.code.annotate",
+  "content.code.copy",
+  "content.tabs.link",
+  "navigation.expand",
+  "navigation.footer",
+  "navigation.indexes",
+  "navigation.instant",
+  "navigation.instant.progress",
+  "navigation.sections",
+  "navigation.top",
+  "navigation.tracking",
+  "search.highlight",
+  "search.share",
+  "search.suggest",
+  "toc.follow",
+]
+
+[project.extra.status]
+new = "Recently added"
+
+[project.markdown_extensions]
+abbr = {}
+admonition = {}
+attr_list = {}
+md_in_html = {}
+pymdownx.caret = {}
+pymdownx.critic = {}
+pymdownx.details = {}
+pymdownx.emoji.emoji_index = "zensical.extensions.emoji.twemoji"
+pymdownx.emoji.emoji_generator = "zensical.extensions.emoji.to_svg"
+pymdownx.highlight.anchor_linenums = true
+pymdownx.highlight.line_spans = "__span"
+pymdownx.highlight.pygments_lang_class = true
+pymdownx.inlinehilite = {}
+pymdownx.keys = {}
+pymdownx.mark = {}
+pymdownx.snippets.check_paths = true
+pymdownx.snippets.auto_append = ["docs/includes/abbreviations.md"]
+pymdownx.superfences = {}
+pymdownx.tabbed.alternate_style = true
+pymdownx.tilde = {}
+# support badges and the support matrix (extensions/pss_badges.py, installed by `pip install -e .`)
+pss_badges = {}
+
+[project.plugins.redirects.redirect_maps]
+"DataTypes/index.md" = "reference/data-types/index.md"
+"DataTypes/IntegerTypes.md" = "reference/data-types/integer-types.md"
+"Collections/Arrays.md" = "reference/data-types/collections/arrays.md"
+"Collections/Lists.md" = "reference/data-types/collections/lists.md"
+"Collections/Maps.md" = "reference/data-types/collections/maps.md"
+"Collections/Sets.md" = "reference/data-types/collections/sets.md"
+"Operator/index.md" = "reference/operators/index.md"
+"Operator/BinaryBitwise.md" = "reference/operators/bitwise-operators.md"
+"Operator/Expressions.md" = "reference/operators/primary-expressions.md"
+"Procedural/index.md" = "reference/procedural/index.md"
+"Traversal/index.md" = "reference/activities/action-handle-array-traversal.md"
+
+[project.validation]
+invalid_links = true
+invalid_link_anchors = true
