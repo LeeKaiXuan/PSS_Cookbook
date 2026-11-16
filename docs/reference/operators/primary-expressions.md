@@ -47,8 +47,8 @@ nibbleVal[2] |= nibbleVal[1];   //  nibbleVal: 0b0011 -> 0b0111
     nibbleVal[-1] = 1;              //  ILLEGAL SYNTAX (3)
     ```
 
-    1. The *index* is larger than the bit-width of the variable.
-    2. The *index* is larger than the bit-width of the variable.
+    1. The *index* is not smaller than the bit-width of the variable.
+    2. The *index* is not smaller than the bit-width of the variable.
     3. The *index* should **NOT** be negative.
 
 !!! Warning
@@ -94,8 +94,8 @@ nibbleVal[3:2] |= nibbleVal[1:0];   //  nibbleVal: 0b0011 -> 0b1111
     nibbleVal[0:-1] = 2'b01;            //  ILLEGAL SYNTAX (3)
     ```
 
-    1. The MSB of the *index* is larger than the bit-width of the variable.
-    2. The MSB of the *index* is larger than the bit-width of the variable.
+    1. The MSB of the *index* is not smaller than the bit-width of the variable.
+    2. The MSB of the *index* is not smaller than the bit-width of the variable.
     3. The LSB of the *index* should **NOT** be negative.
 
 !!! Warning

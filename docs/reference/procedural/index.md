@@ -165,15 +165,12 @@ match (intVal) {
 ## `break` Statement {#break}
 <!-- md:pssgen 2.2.0 -->
 
-!!! Failure "<!-- md:pssgen-unsupported -->"
-    PSSGen: Not supported in `constraint` and `activity` block.
-
 Continues execution after the enclosing innermost loop construct.
 Syntax:
 > break;
 
 !!! Warning
-    The `break` statement may only appear within loop statements (`repeat`, `repeat`-`while`, `while`, or `foreach`).
+    The `break` statement may only appear within loop statements (`repeat`, `repeat`-`while`, `while`, or `foreach`) (LRM 20.7.11), so it cannot be used in a `constraint` or `activity` block.
 
 ```sv linenums="1"
 int intVal = 1;
@@ -187,15 +184,12 @@ while (intVal > 0) {
 ## `continue` Statement {#continue}
 <!-- md:pssgen 2.2.0 -->
 
-!!! Failure "<!-- md:pssgen-unsupported -->"
-    PSSGen: Not supported in `constraint` and `activity` block.
-
 Continues with the next loop iteration.
 Syntax:
 > continue;
 
 !!! Warning
-    The `continue` statement may only appear within loop statements (`repeat`, `repeat`-`while`, `while`, or `foreach`).
+    The `continue` statement may only appear within loop statements (`repeat`, `repeat`-`while`, `while`, or `foreach`) (LRM 20.7.11), so it cannot be used in a `constraint` or `activity` block.
 
 ```sv linenums="1"
 int intVal = 0;

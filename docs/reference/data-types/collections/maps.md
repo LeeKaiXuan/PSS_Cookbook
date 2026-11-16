@@ -77,7 +77,7 @@ enum eSTR2NUM {
 | :------------------------------------------------------------------------------------------------ | :---------------------------------------------------------------------------- |
 | [int `size()`](maps.md#size "function int `size()`")                                              | Returns the number of *element*s in the map.                                  |
 | [`clear()`](maps.md#clear "function void `clear()`")                                              | Removes all *element*s from the map.                                          |
-| [&lt;data_type&gt; `delete(key)`](maps.md#delete "function &lt;data_type&gt; `delete(key)`")      | Moves out the *element* by the specified *key*, which must exist in the map. |
+| [&lt;data_type&gt; `delete(key)`](maps.md#delete "function &lt;data_type&gt; `delete(key)`")      | Removes the *element* with the specified *key* and returns it; the *key* must exist in the map. |
 | [`insert(key, element)`](maps.md#insert "function void `insert(key, element)`")                   | Adds the *element* with the specified *key*.                                  |
 | [set&lt;data_type&gt; `keys()`](maps.md#keys "function set&lt;data_type&gt; `keys()`")            | Returns all *key*s as a `set`-type value.                                           |
 | [list&lt;data_type&gt; `values()`](maps.md#values "function list&lt;data_type&gt; `values()`")    | Returns all *element*s as a `list`-type value.                                      |
@@ -246,7 +246,7 @@ string2int.clear(); //  string2int: {"1":1, "2":2} -> {}
 ## function &lt;data_type&gt; `delete(data_type key)` {#delete}
 <!-- md:pssgen 2.2.0 -->
 
-Moves out the *element* by the specified *key*, which must exist in the map.
+Removes the *element* with the specified *key* and returns it; the *key* must exist in the map.
 ```sv linenums="1"
 map<string, int> string2int = {"1":1, "2":2};
 

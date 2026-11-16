@@ -86,11 +86,11 @@ list<string > stringList = {"1"  , "2"  };  //  stringList: {"1"  , "2"  }
 | :-------- | :------------ |
 | [int `size()`](lists.md#size "function int `size()`")                                                             | Returns the number of *element*s in the list.                                                                 |
 | [`clear()`](lists.md#clear "function void `clear()`")                                                             | Removes all *element*s from the list.                                                                         |
-| [&lt;data_type&gt; `delete(int index)`](lists.md#delete "function &lt;data_type&gt; `delete(intindex)`")          | Moves out the *element* at the specified *index*, which must be a non-negative integer.                       |
+| [&lt;data_type&gt; `delete(int index)`](lists.md#delete "function &lt;data_type&gt; `delete(intindex)`")          | Removes the *element* at the specified *index* and returns it; the *index* must be a non-negative integer.                       |
 | [`insert(int index, data_type element)`](lists.md#insert "function void `insert(int index, data_type element)`")  | Adds the *element* at the specified *index*, and all *element*s at and beyond the *index* are moved by one.   |
-| [&lt;data_type&gt; `pop_front()`](lists.md#pop_front "function &lt;data_type&gt; `pop_front()`")                  | Moves out the first *element* from the list. Same as `delete(0)`.                                             |
+| [&lt;data_type&gt; `pop_front()`](lists.md#pop_front "function &lt;data_type&gt; `pop_front()`")                  | Removes the first *element* from the list and returns it. Same as `delete(0)`.                                             |
 | [`push_front(data_type element)`](lists.md#push_front "function void `push_front(data_type element)`")            | Adds the *element* to the beginning of the list. Same as `insert(0, element)`.                                |
-| [&lt;data_type&gt; `pop_back()`](lists.md#pop_back "function &lt;data_type&gt; `pop_back()`")                     | Moves out the last *element* from the list. Same as `delete(size()-1)`.                                       |
+| [&lt;data_type&gt; `pop_back()`](lists.md#pop_back "function &lt;data_type&gt; `pop_back()`")                     | Removes the last *element* from the list and returns it. Same as `delete(size()-1)`.                                       |
 | [`push_back(data_type element)`](lists.md#push_back "function void `push_back(data_type element)`")               | Adds the *element* to the end of the list. Same as `insert(size(), element)`.                               |
 | [set&lt;data_type&gt; `to_set()`](lists.md#to_set "function set&lt;data_type&gt; `to_set()`")                     | Returns all *element*s as a `set`-type value.                                                                       |
 | [`shuffle()`](lists.md#shuffle "function void `shuffle()`")<br><!-- md:pssgen 2.3.0 --> <!-- md:lrm 2.1 -->    | Randomizes the order of the *element*s.                                                                              |
@@ -267,7 +267,7 @@ intList.clear();                    //  intList: {1, 2, 3} -> {}
 ## function &lt;data_type&gt; `delete(index)` {#delete}
 <!-- md:pssgen 2.2.0 -->
 
-Moves out the *element* at the specified *index*, which must be a non-negative integer.
+Removes the *element* at the specified *index* and returns it; the *index* must be a non-negative integer.
 ```sv linenums="1"
 list<int> intList = {1, 2, 3};
 
@@ -312,7 +312,7 @@ intList.insert(0, "1");             //  ILLEGAL (2)
 ## function &lt;data_type&gt; `pop_front()` {#pop_front}
 <!-- md:pssgen 2.2.0 -->
 
-Moves out the first *element* from the list. Same as `delete(0)`.
+Removes the first *element* from the list and returns it. Same as `delete(0)`.
 ```sv linenums="1"
 list<int> intList = {1, 2, 3};
 
@@ -342,7 +342,7 @@ intList.push_front(4);              //  intList: {1, 2, 3} -> {4, 1, 2, 3}
 ## function &lt;data_type&gt; `pop_back()` {#pop_back}
 <!-- md:pssgen 2.2.0 -->
 
-Moves out the last *element* from the list. Same as `delete(size()-1)`.
+Removes the last *element* from the list and returns it. Same as `delete(size()-1)`.
 ```sv linenums="1"
 list<int> intList = {1, 2, 3};
 
