@@ -7,6 +7,15 @@
   color: #c62828;
 }
 
+/* The dark (slate) scheme needs lighter shades for the same contrast. */
+[data-md-color-scheme="slate"] .green {
+  color: #66bb6a;
+}
+
+[data-md-color-scheme="slate"] .red {
+  color: #ef5350;
+}
+
 /* Support badges rendered by hooks/badges.py (layout follows Material's own badges). */
 .md-typeset .mdx-badge {
   font-size: .85em;

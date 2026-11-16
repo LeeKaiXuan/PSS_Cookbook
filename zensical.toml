@@ -55,8 +55,7 @@ nav = [
 ]
 
 [project.theme]
-# classic keeps the Material for MkDocs look that includes/extra.css is written for
-variant = "classic"
+variant = "modern"
 icon.repo = "fontawesome/brands/github"
 icon.view = "material/eye"
 features = [
@@ -77,6 +76,10 @@ features = [
   "search.suggest",
   "toc.follow",
 ]
+
+# dark color scheme
+[project.theme.palette]
+scheme = "slate"
 
 [project.extra.status]
 new = "Recently added"
