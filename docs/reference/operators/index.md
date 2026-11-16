@@ -1,18 +1,18 @@
 ---
 title: Operators and Expressions
-description: PSSv3.0/8 Operators and expressions
+description: PSSv3.1/8 Operators and expressions
 ---
 
 # Operators and Expressions
 
 ## Expression operators and data types {#expression-operators-and-data-types}
-| Operator token                                                                            | Operator name                         | Operator data types                   | Result data type              |
+| Operator token                                                                            | Operator name                         | Operand data types                    | Result data type              |
 | :---------------------------------------------------------------------------------------- | :------------------------------------ | :-----------------------------------: | :---------------------------: |
 | `?:`                                                                                      | Conditional operator                  | Any plain-data type or reference type (condition is Boolean) | Same as operands              |
 | `-`                                                                                       | Unary arithmetic negation operator    | Numeric                               | Same as operand               |
 | `~`                                                                                       | Unary bitwise negation operator       | Integer                               | Same as operand               |
 | `!`                                                                                       | Unary Boolean negation operator       | Boolean                               | Boolean                       |
-| `& | ^`                                                                                   | Unary bitwise reduction operators     | Integer                               | 1-bit                         |
+| `& | ^`                                                                                   | Unary bitwise reduction operators     | Integer                               | Bit                           |
 | `+ - * / **`                                                                              | Binary arithmetic operators           | Numeric                               | Numeric                       |
 | `%`                                                                                       | Binary modulus operator               | Integer                               | Integer                       |
 | [`& | ^`](bitwise-operators.md#operator_binarybitwise_binary_bitwise_operators "AND OR XOR")  | Binary bitwise operators              | Integer                               | Integer                       |
@@ -25,6 +25,12 @@ description: PSSv3.0/8 Operators and expressions
 | `[expression]`                                                                            | Index operator                        | Array, list, map                      | Same as element of collection |
 | `[expression]`                                                                            | Bit-select operators                  | Integer                               | Integer                       |
 | `[expression:expression]`                                                                 | Part-select operator                  | Integer                               | Integer                       |
+
+!!! info "Result width"
+    The data types above say *what kind* of value an operator returns. Its bit size and
+    signedness follow the evaluation rules for numeric expressions (PSS 3.1, 8.7): in
+    `bit [16] z = x + y;` the 16-bit target is propagated into `x + y`, so the sum does not
+    overflow at the operands' width.
 
 !!! tip "Recipe: [Avoid overflow when left-shifting](../../recipes/avoid-shift-overflow.md)"
 

@@ -1,6 +1,6 @@
 ---
 title: Array
-description: PSSv3.0/7.9.2 Arrays
+description: PSSv3.1/7.9.2 Arrays
 ---
 
 # Array {#array}
@@ -36,14 +36,17 @@ Array has 2 declaration formats:
     ```
 
 === "Square"
-    ```sv linenums="1" hl_lines="4"
+    ```sv linenums="1"
     int     intArray    [3];                //  intArray   : {   0,    0,    0}
     bit [8] byteArray   [3];                //  byteArray  : {8'b0, 8'b0, 8'b0}
     string  stringArray [3];                //  stringArray: {  "",   "",   ""}
-    // (1)!
+    int     nestedArray [2][3];             //  nestedArray: {{0, 0, 0}, {0, 0, 0}} (1)
     ```
 
-    1. The square form cannot declare a nested array.
+    1. <!-- md:lrm 3.1 --> <!-- md:pssgen-unsupported --> A multidimensional square
+       declaration: `int nestedArray [2][3]` declares the same array as
+       `array<array<int, 3>, 2>`. Up to PSS 3.0 the square form takes a single dimension,
+       so a nested array needs the template form.
 
 ???+ Note
     Array is a **fixed-size** collection, whose *size* **must** be assigned by a non-zero integer, and cannot be changed after declared.
@@ -78,14 +81,15 @@ Array can be assigned at declaration; otherwise, each element will be initialize
     ```
 
 === "Square"
-    ```sv linenums="1" hl_lines="4"
+    ```sv linenums="1"
     int     intArray    [2] = {    1,     2};               //  intArray   : {    1,     2}
     bit [8] byteArray   [2] = {8'b01, 8'b10};               //  byteArray  : {8'b01, 8'b10}
     string  stringArray [2] = {  "A",   "B"};               //  stringArray: {  "A",   "B"}
-    // (1)!
+    int     nestedArray [2][2] = {{1, 2}, {3, 4}};          //  nestedArray: {{1, 2}, {3, 4}} (1)
     ```
 
-    1. The square form cannot declare a nested array.
+    1. <!-- md:lrm 3.1 --> <!-- md:pssgen-unsupported --> Multidimensional square
+       declaration; up to PSS 3.0 use the template form.
 
 !!! note "Declaration form used below"
     The rest of this page uses the template form (`array<data_type, size>`).
@@ -204,6 +208,30 @@ if ("1" in intArray) bitVal_2 = 1;              //  ILLEGAL (1)
 
 !!! Warning
     *Data_type* of *element* on LHS of `in` should be **SAME** as the array's *element* on RHS of `in`.
+
+### Within a slice {#in_slice}
+<!-- md:lrm 3.1 -->
+<!-- md:pssgen-unsupported -->
+
+`in` can test a slice of the array instead of the whole array: `[left..right]` (both
+indexes inclusive), `[left..]` (to the last *element*) or `[..right]` (from the first
+*element*).
+```sv linenums="1"
+array<int, 4> intArray = {1, 2, 3, 4};
+
+bit bitVal_0, bitVal_1, bitVal_2, bitVal_3;
+if (2 in intArray[1..2]) bitVal_0 = 1;     //  bitVal_0: 0 -> 1 (slice: {2, 3})
+if (1 in intArray[1..] ) bitVal_1 = 1;     //  bitVal_1: 0 -> 0 (slice: {2, 3, 4})
+if (1 in intArray[..0] ) bitVal_2 = 1;     //  bitVal_2: 0 -> 1 (slice: {1})
+if (1 in intArray[2..1]) bitVal_3 = 1;     //  bitVal_3: 0 -> 0 (empty slice) (1)
+```
+
+1. The slice is empty when the left index is greater than the right index, the left index is
+   not less than the size, or the right index is negative; `in` then evaluates to **false**.
+
+The slice indexes may be random, so a constraint can restrict a value to part of the array,
+e.g., `constraint v in intArray[a..b];`. A slice applies only to `array` and `list` (not to
+`set`, and not to a value list literal such as `{1, 2, 3}`).
 
 ## `foreach` statement {#foreach}
 <!-- md:pssgen 2.2.0 -->

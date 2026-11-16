@@ -18,7 +18,7 @@ Every new page must be added to `nav` in `zensical.toml`.
 ```markdown
 ---
 title: List
-description: PSSv3.0/7.9.3 Lists
+description: PSSv3.1/7.9.3 Lists
 ---
 
 # List {#list}
@@ -34,7 +34,7 @@ description: PSSv3.0/7.9.3 Lists
 
 - `description` names the LRM edition and section the page follows, as
   `PSSv<edition>/<section number> <section title>`. Section numbers are taken from
-  PSS 3.0; numbers differ between editions, so quote the edition you read.
+  PSS 3.1; numbers differ between editions, so quote the edition you read.
 - Add the page to the LRM-section table in `docs/reference/index.md`.
 
 ## Recipe skeleton
@@ -111,7 +111,7 @@ matrix, which incremental builds leave stale.
 Start the subject with the LRM section the change is about, then say what changed:
 
 ```
-[PSSv3.0/7.9.3 Lists] Add tip for shuffle()
+[PSSv3.1/7.9.3 Lists] Add tip for shuffle()
 ```
 
 Changes that are not about one section (build, layout, tooling) use a plain imperative

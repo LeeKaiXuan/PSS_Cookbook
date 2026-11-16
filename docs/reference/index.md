@@ -1,13 +1,13 @@
 ---
 title: Reference
-description: PSS language constructs, ordered by the PSS 3.0 LRM chapters
+description: PSS language constructs, ordered by the PSS 3.1 LRM chapters
 ---
 
 # Reference
 
 Each reference page covers one LRM section: what the standard defines, a worked
 example, and how far PSSGen supports it (see [Symbols](../index.md#symbol)).
-Section numbers follow the PSS 3.0 LRM.
+Section numbers follow the LRM 3.1.
 
 | LRM section | Page |
 | :---------- | :--- |
@@ -21,8 +21,8 @@ Section numbers follow the PSS 3.0 LRM.
 | 8 Operators and expressions | [Operators and Expressions](operators/index.md) |
 | 8.5.5 Bitwise operators | [Bitwise Operators](operators/bitwise-operators.md) |
 | 8.6 Primary expressions | [Primary Expressions](operators/primary-expressions.md) |
-| 12.3.2 Action handle array traversal | [Action Handle Array Traversal](activities/action-handle-array-traversal.md) |
-| 22.7 Procedural constructs | [Procedural Constructs](procedural/index.md) |
+| 11.3.2 Action handle array traversal | [Action Handle Array Traversal](activities/action-handle-array-traversal.md) |
+| 20.7 Procedural constructs | [Procedural Constructs](procedural/index.md) |
 
 For task-oriented examples, see [Recipes](../recipes/index.md). For PSSGen support
 of every feature on one page, see the [Support Matrix](../support-matrix.md).

@@ -1,6 +1,6 @@
 ---
 title: Procedural Constructs
-description: PSSv3.0/22.7 Procedural constructs
+description: PSSv3.1/20.7 Procedural constructs
 ---
 
 # Procedural Constructs
@@ -19,7 +19,7 @@ Executes *procedural_stmt* repeatedly by specified the number of *iteration*.
 Syntax:
 > repeat (*index_identifier* : *expression*) *procedural_stmt*
 
-- *index_identifier* : An **optional** index-variable identifier can be specified that ranges from `0` to `*iteration* - 1`.
+- *index_identifier* : An **optional** index-variable identifier can be specified that ranges from `0` to `*iteration* - 1`. It is read-only: the loop body must not change it (stated explicitly since PSS 3.1).
 - *expression* : Specify *iteration* by a non-negative integer (e.g., `int` or `bit`).
 - *procedural_stmt* : Iterated by the number of *iteration*. Not executed if *iteration* is `0`.
 

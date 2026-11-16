@@ -1,6 +1,6 @@
 ---
 title: Primary Expressions
-description: PSSv3.0/8.6 Primary expressions
+description: PSSv3.1/8.6 Primary expressions
 ---
 
 # Primary Expressions

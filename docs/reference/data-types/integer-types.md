@@ -1,6 +1,6 @@
 ---
 title: Integer Types
-description: PSSv3.0/7.2 Integer types
+description: PSSv3.1/7.2 Integer types
 ---
 
 # Integer Types

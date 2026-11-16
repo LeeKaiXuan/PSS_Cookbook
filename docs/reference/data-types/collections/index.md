@@ -1,6 +1,6 @@
 ---
 title: Collections
-description: PSSv3.0/7.9 Collections
+description: PSSv3.1/7.9 Collections
 ---
 
 # Collections {#collections}

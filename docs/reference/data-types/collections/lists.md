@@ -1,6 +1,6 @@
 ---
 title: List
-description: PSSv3.0/7.9.3 Lists
+description: PSSv3.1/7.9.3 Lists
 ---
 
 # List {#list}
@@ -195,6 +195,30 @@ if ("1" in intList) bitVal_2 = 1;           //  ILLEGAL (1)
 
 !!! Warning
     *Data_type* of *element* on LHS of `in` should be **SAME** as the list's *element* on RHS of `in`.
+
+### Within a slice {#in_slice}
+<!-- md:lrm 3.1 -->
+<!-- md:pssgen-unsupported -->
+
+`in` can test a slice of the list instead of the whole list: `[left..right]` (both
+indexes inclusive), `[left..]` (to the last *element*) or `[..right]` (from the first
+*element*).
+```sv linenums="1"
+list<int> intList = {1, 2, 3, 4};
+
+bit bitVal_0, bitVal_1, bitVal_2, bitVal_3;
+if (2 in intList[1..2]) bitVal_0 = 1;     //  bitVal_0: 0 -> 1 (slice: {2, 3})
+if (1 in intList[1..] ) bitVal_1 = 1;     //  bitVal_1: 0 -> 0 (slice: {2, 3, 4})
+if (1 in intList[..0] ) bitVal_2 = 1;     //  bitVal_2: 0 -> 1 (slice: {1})
+if (1 in intList[2..1]) bitVal_3 = 1;     //  bitVal_3: 0 -> 0 (empty slice) (1)
+```
+
+1. The slice is empty when the left index is greater than the right index, the left index is
+   not less than the size, or the right index is negative; `in` then evaluates to **false**.
+
+The slice indexes may be random, so a constraint can restrict a value to part of the list,
+e.g., `constraint v in intList[a..b];`. A slice applies only to `array` and `list` (not to
+`set`, and not to a value list literal such as `{1, 2, 3}`).
 
 ## `foreach` statement {#foreach}
 <!-- md:pssgen 2.2.0 -->
