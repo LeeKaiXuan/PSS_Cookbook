@@ -11,7 +11,7 @@ description: PSSv3.1/7.9.4 Maps
 - Non-randomizable.
 - *Key*, *element* and *data_type* can be any [*scalar*](../index.md#datatypes_scalar "e.g., `bit`, `int`, `bool`, `enum`, `string`, `float32`, `float64`, `chandle`") or [*aggregate*](../index.md#datatypes_aggregate "e.g., `array`, `list`, `map`, `set`, `struct`") of scalars.
 - Each *key* must be unique.
-- Can be nested by any collection types (e.g., `array`, `list`, `map` or `set`).
+- Can be nested within any collection type (e.g., `array`, `list`, `map` or `set`).
 
 ## Declarations {#declarations}
 <!-- md:pssgen 2.2.0 -->
@@ -19,7 +19,7 @@ description: PSSv3.1/7.9.4 Maps
 !!! Failure "<!-- md:pssgen-unsupported -->"
     PSSGen: Does not support `chandle` as *data_type*.
 
-Map can be declared by following syntax:<br>
+A map can be declared with the following syntax:<br>
 > map&lt;*data_type*, *data_type*&gt; *identifier*
 
 ```sv linenums="1"
@@ -31,7 +31,7 @@ map<float32 , int    > float2int   ;    //  float2int   : {}
 map<eSTR2NUM, int    > enum2int    ;    //  enum2int    : {} (1)
 ```
 
-1. Assume defined enum type before
+1. Assume the enum type is defined before
 ```sv linenums="1"
 enum eSTR2NUM {
     ZERO, ONE, TWO
@@ -45,7 +45,7 @@ enum eSTR2NUM {
 !!! Failure "<!-- md:pssgen-unsupported -->"
     PSSGen: Does not support `bool`, `enum`, `float32`, `float64`, `chandle`, and `struct` as *key* or *element* in initialization assignment.
 
-Map can be assigned at declaration; otherwise, it will be initialized to empty aggregate literal (`{}`).
+A map can be assigned at declaration; otherwise, it will be initialized to an empty aggregate literal (`{}`).
 ```sv linenums="1"
 map<bit [4] , int    > nibble2int   = {4'b1110:3      , 4'b0110:2     };
 map<int     , bool   > int2bool     = {      4:true   ,       5:false };
@@ -55,7 +55,7 @@ map<float32 , int    > float2int    = {    2.4:2      ,     2.6:3     };
 map<eSTR2NUM, int    > enum2int     = {    ONE:1      ,     TWO:2     }; // (1)!
 ```
 
-1. Assume defined enum type before
+1. Assume the enum type is defined before
 ```sv linenums="1"
 enum eSTR2NUM {
     ZERO, ONE, TWO
@@ -65,10 +65,10 @@ enum eSTR2NUM {
 ## Map Operators {#map-operators}
 | Operator                                              | Description                                                                                                           |
 | :---------------------------------------------------- | :-------------------------------------------------------------------------------------------------------------------- |
-| [`[]`](maps.md#index "Index operator `[]`")           | Used to access a specific *element* of a map by given *key*.                                                          |
+| [`[]`](maps.md#index "Index operator `[]`")           | Used to access a specific *element* of a map by a given *key*.                                                          |
 | [`=`](maps.md#assignment "Assignment operator `=`")   | Creates a copy of the `map`-type expression on the RHS and assigns it to the map on the LHS.                           |
 | [`==`](maps.md#equality "Equality operator `==`")     | Evaluates to **true** if both *size*s are equal and all *element*s with corresponding *key*s are equal.               |
-| [`!=`](maps.md#inequality "Inequality operator `!=`") | Evaluates to **true** whether both *size*s are not equal or if any *element* with corresponding *key* is not equal.   |
+| [`!=`](maps.md#inequality "Inequality operator `!=`") | Evaluates to **true** if the *size*s are not equal or if any *element* with corresponding *key* is not equal.   |
 | [`foreach`](maps.md#foreach "`foreach` statement")    | Iterates over the map's *element*s.                                                                                   |
 
 
@@ -79,8 +79,8 @@ enum eSTR2NUM {
 | [`clear()`](maps.md#clear "function void `clear()`")                                              | Removes all *element*s from the map.                                          |
 | [&lt;data_type&gt; `delete(key)`](maps.md#delete "function &lt;data_type&gt; `delete(key)`")      | Moves out the *element* by the specified *key*, which must exist in the map. |
 | [`insert(key, element)`](maps.md#insert "function void `insert(key, element)`")                   | Adds the *element* with the specified *key*.                                  |
-| [set&lt;data_type&gt; `keys()`](maps.md#keys "function set&lt;data_type&gt; `keys()`")            | Returns all *key*s to a `set`-type.                                           |
-| [list&lt;data_type&gt; `values()`](maps.md#values "function list&lt;data_type&gt; `values()`")    | Returns all *element*s to a `list`-type.                                      |
+| [set&lt;data_type&gt; `keys()`](maps.md#keys "function set&lt;data_type&gt; `keys()`")            | Returns all *key*s as a `set`-type value.                                           |
+| [list&lt;data_type&gt; `values()`](maps.md#values "function list&lt;data_type&gt; `values()`")    | Returns all *element*s as a `list`-type value.                                      |
 
 ---
 
@@ -91,7 +91,7 @@ enum eSTR2NUM {
 !!! Failure "<!-- md:pssgen-unsupported -->"
     PSSGen: Does not support `bool`, `enum`, `float32`, `float64`, `chandle`, and `struct` as *key* or *element* for index operator `[]`.
 
-Used to access a specific *element* of a map by given *key*.
+Used to access a specific *element* of a map by a given *key*.
 ```sv linenums="1"
 map<string, int> string2int = {"1":1, "2":2};
 
@@ -101,20 +101,20 @@ int intVal = string2int[ 1 ];   //  ILLEGAL (2)
 ```
 
 1. The *key* `"3"` does not exist.
-2. The *data_type* of *index* and *key* are not the same.
+2. The *data_type*s of the *index* and the *key* are not the same.
 
 !!! Warning
     When used to reference an *element* in the map, the *key* should exist.
 
 ???+ Note
-    When used at LHS for assignment, the *key* will be added if not exists.
+    When used on the LHS of an assignment, the *key* will be added if it does not exist.
     ```sv linenums="1"
     map<string, int> string2int = {"1":1, "2":2};
 
     string2int["3"] = 3;    //  string2int: {"1":1, "2":2} -> {"1":1, "2":2, "3":3}
     ```
 ???+ Note
-    Operators that modify contents can only be used within `exec` block or native `function`.
+    Operators that modify contents can only be used within an `exec` block or a native `function`.
 
 ## Assignment operator `=` {#assignment}
 !!! Success "<!-- md:pssgen 2.2.0 -->"
@@ -124,7 +124,7 @@ int intVal = string2int[ 1 ];   //  ILLEGAL (2)
     PSSGen: Does not support `bool`, `enum`, `float32`, `float64`, `chandle`, and `struct` as *key* or *element* for assignment operator `=`.
 
 Creates a copy of the `map`-type expression on the RHS and assigns it to the map on the LHS.
-Last *element* will be used if there have multiple *element*s with same *key* in the expression.
+The last *element* will be used if there are multiple *element*s with the same *key* in the expression.
 ```sv linenums="1"
 map<string, int> string2int = {"1":1, "2":2};
 
@@ -132,10 +132,10 @@ string2int = {"3":3, "4":4};    //  string2int: {"1":1, "2":2} -> {"3":3, "4":4}
 string2int = {3:"3", 4:"4"};    //  ILLEGAL (1)
 ```
 
-1. The `data_type`s are not same as declaration of the map.
+1. The `data_type`s are not the same as in the declaration of the map.
 
 ???+ Note
-    Operators that modify contents can only be used within `exec` block or native `function`.
+    Operators that modify contents can only be used within an `exec` block or a native `function`.
 
 ## Equality operator `==` {#equality}
 <!-- md:pssgen 2.2.0 -->
@@ -163,15 +163,15 @@ if (map_0 == map_5) bitVal_5 = 1;   //  ILLEGAL (6)
 3. An *element* with a corresponding *key* differs.
 4. Same *size*, and all *element*s with corresponding *key*s are equal (order does not matter).
 5. Different *size*s.
-6. Different *data_type* of *key* or *element* are incomparable.
+6. Maps with different *data_type* of *key* or *element* are incomparable.
 
 !!! Warning
-    Different *data_type* of *key* or *element* of two maps should **NOT** be compared.
+    Two maps with different *data_type* of *key* or *element* should **NOT** be compared.
 
 ## Inequality operator `!=` {#inequality}
 <!-- md:pssgen 2.2.0 -->
 
-Evaluates to **true** whether both *size*s are not equal or if any *element* with corresponding *key* is not equal.
+Evaluates to **true** if the *size*s are not equal or if any *element* with corresponding *key* is not equal.
 ```sv linenums="1"
 map<string, int   > map_0 = {"1":1  , "2":2  };
 map<string, int   > map_1 = {"1":0  , "2":2  };
@@ -194,17 +194,17 @@ if (map_0 != map_5) bitVal_5 = 1;   //  ILLEGAL (6)
 3. An *element* with a corresponding *key* differs.
 4. Same *size*, and all *element*s with corresponding *key*s are equal (order does not matter).
 5. Different *size*s.
-6. Different *data_type* of *key* or *element* are incomparable.
+6. Maps with different *data_type* of *key* or *element* are incomparable.
 
 !!! Warning
-    Different *data_type* of *key* or *element* of two maps should **NOT** be compared.
+    Two maps with different *data_type* of *key* or *element* should **NOT** be compared.
 
 ## `foreach` statement {#foreach}
 <!-- md:pssgen 2.2.0 -->
 
 Iterates over the map's *element*s.
 
-Look at [Procedural/`foreach`](../../procedural/index.md#foreach) for more information.
+See [Procedural/`foreach`](../../procedural/index.md#foreach) for more information.
 ```sv linenums="1"
 map<string, int> string2int = {"1":1, "2":2};
 int    intVal_0 = 0;
@@ -241,7 +241,7 @@ string2int.clear(); //  string2int: {"1":1, "2":2} -> {}
 ```
 
 ???+ Note
-    Methods that modify contents can only be used within `exec` block or native `function`.
+    Methods that modify contents can only be used within an `exec` block or a native `function`.
 
 ## function &lt;data_type&gt; `delete(data_type key)` {#delete}
 <!-- md:pssgen 2.2.0 -->
@@ -260,7 +260,7 @@ string2int.delete("3");    //  ILLEGAL (1)
     The *key* should exist in the map.
 
 ???+ Note
-    Methods that modify contents can only be used within `exec` block or native `function`.
+    Methods that modify contents can only be used within an `exec` block or a native `function`.
 
 ## function void `insert(data_type key, data_type element)` {#insert}
 !!! Success "<!-- md:pssgen 2.2.0 -->"
@@ -280,14 +280,14 @@ string2int.insert("4", 4.0);    //  ILLEGAL (1)
 string2int.insert(5  , 5  );    //  ILLEGAL (2)
 ```
 
-1. The *data_type* of *element* is not same.
-2. The *data_type* of *key* is not same.
+1. The *data_type* of the *element* is not the same.
+2. The *data_type* of the *key* is not the same.
 
 !!! Warning
-    The *data_type* of *key* or *element* should be same as the map's declaration.
+    The *data_type* of the *key* or *element* should be the same as in the map's declaration.
 
 ???+ Note
-    Methods that modify contents can only be used within `exec` block or native `function`.
+    Methods that modify contents can only be used within an `exec` block or a native `function`.
 
 ## function set&lt;data_type&gt; `keys()` {#keys}
 <!-- md:pssgen 2.2.0 -->
@@ -295,7 +295,7 @@ string2int.insert(5  , 5  );    //  ILLEGAL (2)
 !!! Failure "<!-- md:pssgen-unsupported -->"
     PSSGen: Does not support `float32`, `float64`, and `chandle` as *key* for `keys()` method.
 
-Returns all *key*s to a `set`-type.
+Returns all *key*s as a `set`-type value.
 ```sv linenums="1"
 map<string, int> string2int = {"1":1, "2":2, "2.5":2};
 
@@ -308,7 +308,7 @@ set<string> stringSet = string2int.keys();  //  stringSet: {} -> {"1", "2", "2.5
 !!! Failure "<!-- md:pssgen-unsupported -->"
     PSSGen: Does not support `float32`, `float64`, and `chandle` as *element* for `values()` method.
 
-Returns all *element*s to a `list`-type.
+Returns all *element*s as a `list`-type value.
 ```sv linenums="1"
 map<string, int> string2int = {"1":1, "2":2, "2.5":2};
 

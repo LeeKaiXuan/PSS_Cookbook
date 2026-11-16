@@ -10,17 +10,17 @@ Returns a value to the caller from a function or `exec` block.
 Syntax:
 > return *expression* ;
 
-- *expression* : An **optional** value need for returned to the caller.
+- *expression* : An **optional** value to be returned to the caller.
 
 ## `repeat` Statement {#repeat}
 <!-- md:pssgen 1.0.0 -->
 
-Executes *procedural_stmt* repeatedly by specified the number of *iteration*.
+Executes *procedural_stmt* repeatedly for the specified number of *iteration*.
 Syntax:
 > repeat (*index_identifier* : *expression*) *procedural_stmt*
 
 - *index_identifier* : An **optional** index-variable identifier can be specified that ranges from `0` to `*iteration* - 1`. It is read-only: the loop body must not change it (stated explicitly since PSS 3.1).
-- *expression* : Specify *iteration* by a non-negative integer (e.g., `int` or `bit`).
+- *expression* : Specifies *iteration* by a non-negative integer (e.g., `int` or `bit`).
 - *procedural_stmt* : Iterated by the number of *iteration*. Not executed if *iteration* is `0`.
 
 ```sv linenums="1"
@@ -39,7 +39,7 @@ Syntax:
 > repeat *procedural_stmt* while (*expression*);
 
 - *procedural_stmt* : Iterated so long as the *expression* is **true**.
-- *expression* : Evaluates **true** or **false** everytime after *procedural_stmt*.
+- *expression* : Evaluates **true** or **false** every time after *procedural_stmt*.
 
 ```sv linenums="1"
 int intVal = 1;
@@ -57,7 +57,7 @@ Syntax:
 > while (*expression*) *procedural_stmt*
 
 - *procedural_stmt* : Iterated so long as the *expression* is **true**.
-- *expression* : Evaluates **true** or **false** everytime before *procedural_stmt*.
+- *expression* : Evaluates **true** or **false** every time before *procedural_stmt*.
 
 ```sv linenums="1"
 int intVal = 0;
@@ -74,10 +74,10 @@ Executes *procedural_stmt* for each *element* of the *expression*.
 Syntax:
 > foreach (*iterator_identifier* : *expression* [*index_identifier*]) *procedural_stmt*
 
-- *iterator_identifier* : An **optional** iterator-variable identifier with collection *element* type, and is an alias to current *element*.
-- *index_identifier* : An **optional** index-variable identifier can be specified that ranges from `0` to `size() - 1` when *expression* is `array`-type or `list`-type; or can be specified of all *key*s when *expression* is `map`-type.
+- *iterator_identifier* : An **optional** iterator-variable identifier with the collection *element* type, and is an alias of the current *element*.
+- *index_identifier* : An **optional** index-variable identifier can be specified that ranges from `0` to `size() - 1` when *expression* is `array`-type or `list`-type, or over all *key*s when *expression* is `map`-type.
 - *expression* : A collection type (e.g., `array`, `list`, `map`, or `set`).
-- *procedural_stmt* : Iterated by the number of `size()` of the *expression*.
+- *procedural_stmt* : Iterated for the number of `size()` of the *expression*.
 
 !!! Warning
     - For `set`-type, *index_identifier* should **NOT** be specified.
@@ -85,9 +85,9 @@ Syntax:
     - Both *iterator_identifier* and *index_identifier* should **NOT** be changed inside *procedural_stmt*.
 
 ???+ Note
-    - A colon (`:`) must be append after *iterator_identifier* if its specified.
-    - A pair of square brackets (`[]`) must be used to contain *index_identifier* if its specified.
-    - The order of *key*s are undetermined when *expression* is `map`-type.
+    - A colon (`:`) must be appended after *iterator_identifier* if it is specified.
+    - A pair of square brackets (`[]`) must be used to contain *index_identifier* if it is specified.
+    - The order of *key*s is undetermined when *expression* is `map`-type.
 
 ```sv linenums="1"
 array<bit [4], 3> nibbleArray = {4'd4, 4'd5, 4'd6};
@@ -111,7 +111,7 @@ Syntax:
 
 - *expression* : Evaluates **true** or **false**.
 - *procedural_stmt_for_true* : Executed when the *expression* is **true**.
-- *procedural_stmt_for_false* : An **optional** procedural will be executed when the *expression* is **false**.
+- *procedural_stmt_for_false* : An **optional** procedural statement that will be executed when the *expression* is **false**.
 
 ```sv linenums="1"
 int intVal = 3;
@@ -131,7 +131,7 @@ else {
 !!! Failure "<!-- md:pssgen-unsupported -->"
     PSSGen: Not supported in `constraint` block.
 
-Executes *procedural_stmt* when corresponding *range* is match to the *expression*.
+Executes *procedural_stmt* when the corresponding *range* matches the *expression*.
 Syntax:
 > match (*expression*) {<br>
 >   [*range*] : *procedural_stmt*<br>
@@ -141,9 +141,9 @@ Syntax:
 > }
 
 - *expression* : The item to be evaluated.
-- *range* : An open range list is compared to *expression*.
-- *procedural_stmt* : Executed when *expression* matches any one in corresponding *range*.
-- default : An **optional** procedural will be executed when not any *range* was matched.
+- *range* : An open range list is compared to the *expression*.
+- *procedural_stmt* : Executed when *expression* matches any one in the corresponding *range*.
+- default : An **optional** procedural statement that will be executed when no *range* was matched.
 
 !!! Warning
     - Only one of *range*s should be matched.
@@ -168,7 +168,7 @@ match (intVal) {
 !!! Failure "<!-- md:pssgen-unsupported -->"
     PSSGen: Not supported in `constraint` and `activity` block.
 
-Continues execution after enclosing innermost loop construct.
+Continues execution after the enclosing innermost loop construct.
 Syntax:
 > break;
 
@@ -190,7 +190,7 @@ while (intVal > 0) {
 !!! Failure "<!-- md:pssgen-unsupported -->"
     PSSGen: Not supported in `constraint` and `activity` block.
 
-Continues next loop iteration.
+Continues with the next loop iteration.
 Syntax:
 > continue;
 
@@ -210,12 +210,12 @@ repeat (i : 3) {
 <!-- md:pssgen-unsupported -->
 <!-- md:lrm 2.1 -->
 
-Randomize the specified data attributes or variables.
+Randomizes the specified data attributes or variables.
 
 Syntax:
 > randomize *variable*, .., *variable* with *constraints*
 
-- *variable*: A set variables of plain-data type to randomized together.
+- *variable*: A set of variables of plain-data type to be randomized together.
 - *constraints*: **Optional** constraint rules.
 
 ```sv linenums="1"

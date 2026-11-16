@@ -13,7 +13,7 @@ description: PSSv3.1/11.3.2 Action handle array traversal
 | [`select`](#traversal_select)     | One array element is randomly selected and traversed.                         |
 | [`sequence`](#traversal_sequence) | All array elements are scheduled for traversal in sequence from `0` to `N-1`. |
 
-## Multidimensional arrays {#traversal_multidimensional}
+## Multidimensional Arrays {#traversal_multidimensional}
 <!-- md:lrm 3.1 -->
 <!-- md:pssgen-unsupported -->
 
@@ -53,7 +53,7 @@ All array elements are scheduled for traversal in parallel.
 ## `schedule` {#traversal_schedule}
 <!-- md:pssgen 1.0.0 -->
 
-Both actions (i.e., sub with "Hello" and "World") in `schedule` block will be traversed in random order.
+Both actions (i.e., sub with "Hello" and "World") in the `schedule` block will be traversed in a random order.
 ```sv linenums="1"
 action top {
     activity {
@@ -86,7 +86,7 @@ There are two possible results:
 ## `select` {#traversal_select}
 <!-- md:pssgen 1.0.0 -->
 
-Only one action in `select` block will be chosen and traversed.
+Only one action in the `select` block will be chosen and traversed.
 ```sv linenums="1"
 action top {
     activity {

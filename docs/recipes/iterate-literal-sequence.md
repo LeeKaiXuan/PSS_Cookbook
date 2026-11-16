@@ -29,7 +29,7 @@ literal works as well; its keys are bound to the *index_identifier*.
     }
     ```
 
-=== ":cloud_tornado: Defined a collection inside"
+=== ":cloud_tornado: Defined as a collection inside"
     ```sv linenums="1"
     foreach (i : {"A":10, "B":11, "C":12, "D":13, "E":14, "F":15}[j]) {
         (void) printf(i);   //  i: 10  -> 11  -> 12  -> 13  -> 14  -> 15

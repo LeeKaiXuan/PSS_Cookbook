@@ -10,9 +10,9 @@ description: PSSv3.1/7.9.2 Arrays
 - Ordered by *index*.
 - Randomizable when its *data_type* is randomizable (e.g., randomizable [*scalar*](../index.md#datatypes_scalar "e.g., `bit`, `int`, `bool`, `enum`, `string`") or [*aggregate*](../index.md#datatypes_aggregate "e.g., `array`, `list`, `struct`") of randomizable scalar).
 - *Element* and *data_type* can be any [*scalar*](../index.md#datatypes_scalar "e.g., `bit`, `int`, `bool`, `enum`, `string`, `float32`, `float64`, `chandle`") or [*aggregate*](../index.md#datatypes_aggregate "e.g., `array`, `list`, `map`, `set`, `struct`") of scalar.
-- *Index* must be non-negative integer.
-- *Size* must be non-zero integer.
-- Can be nested by any collection types (e.g., `array`, `list`, `map` or `set`).
+- *Index* must be a non-negative integer.
+- *Size* must be a non-zero integer.
+- Can be nested within any collection type (e.g., `array`, `list`, `map` or `set`).
 
 ## Declarations {#declarations}
 <!-- md:pssgen 2.2.0 -->
@@ -20,7 +20,7 @@ description: PSSv3.1/7.9.2 Arrays
 !!! Failure "<!-- md:pssgen-unsupported -->"
     PSSGen: Does not support `float32`, `float64`, and `chandle` as *data_type*.
 
-Array has 2 declaration formats:
+An array has 2 declaration formats:
 
 | Format        | Syntax                                        |
 | :------------ | :-------------------------------------------- |
@@ -49,7 +49,7 @@ Array has 2 declaration formats:
        so a nested array needs the template form.
 
 ???+ Note
-    Array is a **fixed-size** collection, whose *size* **must** be assigned by a non-zero integer, and cannot be changed after declared.
+    An array is a **fixed-size** collection whose *size* **must** be a non-zero integer and cannot be changed after declaration.
 
 ## Declare array by `rand` keyword {#declare-array-by-rand-keyword}
 <!-- md:pssgen 2.2.0 -->
@@ -71,7 +71,7 @@ Array has 2 declaration formats:
 !!! Failure "<!-- md:pssgen-unsupported -->"
     PSSGen: Does not support `bool`, `enum`, `float32`, `float64`, `chandle`, and `struct` as *element* in initialization assignment.
 
-Array can be assigned at declaration; otherwise, each element will be initialized to default initial value.
+An array can be assigned at declaration; otherwise, each element will be initialized to the default initial value.
 === "Template"
     ```sv linenums="1"
     array<int    , 2> intArray    = {    1,     2};         //  intArray   : {    1,     2}
@@ -98,21 +98,21 @@ Array can be assigned at declaration; otherwise, each element will be initialize
 ## Array Operators {#array-operators}
 | Operator  | Description   |
 | :-------- | :------------ |
-| [`[]`](arrays.md#index "Index operator `[]`")             | Used to access a specific *element* of an array by given *index*, which must be a non-negative integer.                   |
+| [`[]`](arrays.md#index "Index operator `[]`")             | Used to access a specific *element* of an array by a given *index*, which must be a non-negative integer.                   |
 | [`=`](arrays.md#assignment "Assignment operator `=`")     | Creates a copy of the `array`-type expression on the RHS and assigns it to the array on the LHS.                      |
 | [`==`](arrays.md#equality "Equality operator `==`")       | Evaluates to **true** if both *size*s are equal and all *element*s with corresponding *index*es are equal.            |
-| [`!=`](arrays.md#inequality "Inequality operator `!=`")   | Evaluates to **true** whether both *size*s are not equal or if any *element* with corresponding *index* is not equal. |
-| [`in`](arrays.md#in "Set membership operator `in`")       | Evaluates to **true** if *element* on LHS of `in` exists in the array.                                             |
+| [`!=`](arrays.md#inequality "Inequality operator `!=`")   | Evaluates to **true** if the *size*s are not equal or if any *element* with corresponding *index* is not equal. |
+| [`in`](arrays.md#in "Set membership operator `in`")       | Evaluates to **true** if the *element* on the LHS of `in` exists in the array.                                             |
 | [`foreach`](arrays.md#foreach "`foreach` statement")      | Iterates over the array's *element*s.                                                                                 |
 
 ## Array Methods {#array-methods}
 | Method    | Description   |
 | :-------- | :------------ |
 | [int `size()`](arrays.md#size "function int `size()`")                                                | Returns the number of *element*s in the array.                                                    |
-| [int `sum()`](arrays.md#sum_int "function int `sum()`")                                               | Returns the sum of all *element*s in the array, when *data_type* of *element* is `bit` or `int`.  |
-| [float64 `sum()`](arrays.md#sum_float "function float64 `sum()`")<br><!-- md:pssgen-unsupported --> <!-- md:lrm 2.1 --> | Returns the sum of all *element*s in the array, when *data_type* of *element* is `float32` or `float64`.  |
-| [list&lt;data_type&gt; `to_list()`](arrays.md#to_list "function list&lt;data_type&gt; `to_list()`")   | Returns all *element*s to a `list`-type.                                                          |
-| [set&lt;data_type&gt; `to_set()`](arrays.md#to_set "function set&lt;data_type&gt; `to_set()`")       | Returns all *element*s to a `set`-type.                                                           |
+| [int `sum()`](arrays.md#sum_int "function int `sum()`")                                               | Returns the sum of all *element*s in the array, when the *data_type* of the *element* is `bit` or `int`.  |
+| [float64 `sum()`](arrays.md#sum_float "function float64 `sum()`")<br><!-- md:pssgen-unsupported --> <!-- md:lrm 2.1 --> | Returns the sum of all *element*s in the array, when the *data_type* of the *element* is `float32` or `float64`.  |
+| [list&lt;data_type&gt; `to_list()`](arrays.md#to_list "function list&lt;data_type&gt; `to_list()`")   | Returns all *element*s as a `list`-type value.                                                          |
+| [set&lt;data_type&gt; `to_set()`](arrays.md#to_set "function set&lt;data_type&gt; `to_set()`")       | Returns all *element*s as a `set`-type value.                                                           |
 
 ---
 
@@ -123,7 +123,7 @@ Array can be assigned at declaration; otherwise, each element will be initialize
 !!! Failure "<!-- md:pssgen-unsupported -->"
     PSSGen: Does not support `bool`, `enum`, `float32`, `float64`, `chandle`, and `struct` as *element* for index operator `[]`.
 
-Used to access a specific *element* of an array by given *index*, which must be a non-negative integer.
+Used to access a specific *element* of an array by a given *index*, which must be a non-negative integer.
 ```sv linenums="1"
 array<int, 3> intArray = {1, 2, 3};
 
@@ -145,7 +145,7 @@ intArray = {3, 4, 5};       //  intArray: {1, 2, 3} -> {3, 4, 5}
 ```
 
 ???+ Note
-    Operators that modify contents can only be used within `exec` block or native `function`.
+    Operators that modify contents can only be used within an `exec` block or a native `function`.
 
 ## Equality operator `==` {#equality}
 <!-- md:pssgen 2.2.0 -->
@@ -164,15 +164,15 @@ if (intArray_0 == stringArray) bitVal_2 = 1;    //  ILLEGAL (3)
 
 1. Same *size*, and all *element*s at corresponding *index*es are equal.
 2. Different *size*s.
-3. Different *data_type* between arrays are incomparable.
+3. Arrays with different *data_type* are incomparable.
 
 !!! Warning
-    Different *data_type* of *element* of two arrays should **NOT** be compared.
+    Two arrays with different *data_type* of *element* should **NOT** be compared.
 
 ## Inequality operator `!=` {#inequality}
 <!-- md:pssgen 2.2.0 -->
 
-Evaluates to **true** whether both *size*s are not equal or if any *element* with corresponding *index* is not equal.
+Evaluates to **true** if the *size*s are not equal or if any *element* with corresponding *index* is not equal.
 ```sv linenums="1"
 array<int   , 2> intArray_0  = {  1 ,  2      };
 array<int   , 3> intArray_1  = {  1 ,  2 ,  3 };
@@ -186,28 +186,28 @@ if (intArray_0 != stringArray) bitVal_2 = 1;    //  ILLEGAL (3)
 
 1. Same *size*, and all *element*s at corresponding *index*es are equal.
 2. Different *size*s.
-3. Different *data_type* between arrays are incomparable.
+3. Arrays with different *data_type* are incomparable.
 
 !!! Warning
-    Different *data_type* of *element* of two arrays should **NOT** be compared.
+    Two arrays with different *data_type* of *element* should **NOT** be compared.
 
 ## Set membership operator `in` {#in}
 <!-- md:pssgen 2.2.0 -->
 
-Evaluates to **true** if *element* on LHS of `in` exists in the array.
+Evaluates to **true** if the *element* on the LHS of `in` exists in the array.
 ```sv linenums="1"
 array<int, 3> intArray = {1, 2, 3};
 
 bit bitVal_0, bitVal_1, bitVal_2;
-if ( 1  in intArray) bitVal_0 = 1;              //  bitval_0: 0 -> 1
+if ( 1  in intArray) bitVal_0 = 1;              //  bitVal_0: 0 -> 1
 if ( 0  in intArray) bitVal_1 = 1;              //  bitVal_1: 0 -> 0
 if ("1" in intArray) bitVal_2 = 1;              //  ILLEGAL (1)
 ```
 
-1. Different *data_type* between LHS of `in` and the array's *element* on RHS of `in`.
+1. The *data_type* of the LHS of `in` differs from that of the array's *element* on the RHS of `in`.
 
 !!! Warning
-    *Data_type* of *element* on LHS of `in` should be **SAME** as the array's *element* on RHS of `in`.
+    The *data_type* of the *element* on the LHS of `in` should be the **SAME** as that of the array's *element* on the RHS of `in`.
 
 ### Within a slice {#in_slice}
 <!-- md:lrm 3.1 -->
@@ -238,7 +238,7 @@ e.g., `constraint v in intArray[a..b];`. A slice applies only to `array` and `li
 
 Iterates over the array's *element*s.
 
-Look at [Procedural/`foreach`](../../procedural/index.md#foreach) for more information.
+See [Procedural/`foreach`](../../procedural/index.md#foreach) for more information.
 ```sv linenums="1"
 array<int, 3> intArray = {4, 5, 6};
 int intVal_0 = 0;
@@ -267,12 +267,12 @@ int intVal = intArray.size();       //  intVal: 0 -> 2
 ```
 
 ???+ note
-    Considered as a **constant** expression.
+    Considered a **constant** expression.
 
 ## function int `sum()` {#sum_int}
 <!-- md:pssgen 2.2.0 -->
 
-Returns the sum of all *element*s in the array, when *data_type* of *element* is `bit` or `int`.
+Returns the sum of all *element*s in the array, when the *data_type* of the *element* is `bit` or `int`.
 ```sv linenums="1"
 array<int    , 2> intArray    = {  1   ,  2    };
 array<bit [2], 2> bitArray    = { 2'b01, 2'b10 };
@@ -283,10 +283,10 @@ int intVal_1 = bitArray.sum()   ;   //  intVal_1: 0 -> 3
 int intVal_2 = stringArray.sum();   //  ILLEGAL (1)
 ```
 
-1. `string` can't be calculated
+1. A `string` cannot be summed.
 
 !!! Warning
-    The `data-type` of `element` should be integer types (e.g., `int` or `bit`).
+    The *data_type* of the *element* should be an integer type (e.g., `int` or `bit`).
 
 !!! tip "Recipe: [Constrain the sum of an array](../../../recipes/constrain-array-sum.md)"
 
@@ -294,7 +294,7 @@ int intVal_2 = stringArray.sum();   //  ILLEGAL (1)
 <!-- md:pssgen-unsupported -->
 <!-- md:lrm 2.1 -->
 
-Returns the sum of all *element*s in the array, when *data_type* of *element* is `float32` or `float64`.
+Returns the sum of all *element*s in the array, when the *data_type* of the *element* is `float32` or `float64`.
 ```sv linenums="1"
 array<float32, 2> float32Array = {1.0, 2.0};
 array<float64, 2> float64Array = {1.0, 2.0};
@@ -305,15 +305,15 @@ float64 fVal_1 = float64Array.sum(); //  fVal_1: 0.0 -> 3.0
 float64 fVal_2 = stringArray.sum(); //  ILLEGAL (1)
 ```
 
-1. `string` can't be calculated
+1. A `string` cannot be summed.
 
 !!! Warning
-    The `data-type` of `element` should be floating-point types (e.g., `float32` or `float64`).
+    The *data_type* of the *element* should be a floating-point type (e.g., `float32` or `float64`).
 
 ## function list&lt;data_type&gt; `to_list()` {#to_list}
 <!-- md:pssgen 2.2.0 -->
 
-Returns all *element*s to a `list`-type.
+Returns all *element*s as a `list`-type value.
 ```sv linenums="1"
 array<int   , 3> intArray    = {  2 ,  1 ,  2  };
 array<string, 3> stringArray = { "2", "1", "2" };
@@ -325,7 +325,7 @@ list<string> stringList = stringArray.to_list();    //  stringList: {} -> {"2", 
 ## function set&lt;data_type&gt; `to_set()` {#to_set}
 <!-- md:pssgen 2.2.0 -->
 
-Returns all *element*s to a `set`-type.
+Returns all *element*s as a `set`-type value.
 ```sv linenums="1"
 array<int   , 3> intArray    = {  2 ,  1 ,  2  };
 array<string, 3> stringArray = { "2", "1", "2" };

@@ -13,7 +13,7 @@ constraint per index does not scale with the array size.
 Use a `foreach` constraint with an *index_identifier*. The constraint body is applied to
 each element in turn.
 
-=== ":fontawesome-regular-face-frown:{.red} List *element* one-by-one"
+=== ":fontawesome-regular-face-frown:{.red} List *element*s one by one"
     ```sv linenums="1"
     rand array<bit [4], 4> nibbleArray;
     constraint {
@@ -36,7 +36,7 @@ each element in turn.
     //  do something with solved nibbleArray
     ```
 
-    1. Note that, using *iterator_identifier* format (e.g., `foreach(i : nibbleArray)`) can't constraint the array's *elements*.
+    1. Note that using the *iterator_identifier* format (e.g., `foreach(i : nibbleArray)`) cannot constrain the array's *elements*.
 
 ## See also
 - [Array: `foreach` statement](../reference/data-types/collections/arrays.md#foreach)

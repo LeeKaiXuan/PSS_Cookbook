@@ -8,15 +8,15 @@ description: PSSv3.1/7.2 Integer types
 ## Bit {#datatypes_integertypes_bit}
 <!-- md:pssgen 1.0.0 -->
 
-`bit` is a integer data type with default properties: **unsigned**, **1-bit** width, **{0, 1}** domain.
+`bit` is an integer data type with default properties: **unsigned**, **1-bit** width, **{0, 1}** domain.
 
 ### Declare a bit {#declare-a-bit}
 ```sv linenums="1"
 bit singleBit;
 ```
 
-### Declare **8-bits** wide `bit` type {#declare-8-bits-wide-bit-type}
-Possible values specified by bit width are **{0..(2^width^-1)}**
+### Declare **8-bit** wide `bit` type {#declare-8-bits-wide-bit-type}
+Possible values determined by the bit width are **{0..(2^width^-1)}**
 === "single bound"
     ```sv linenums="1"
     bit [8] singleByte;     //  possible values: {0..255};
@@ -29,12 +29,12 @@ Possible values specified by bit width are **{0..(2^width^-1)}**
 
     !!! note "lower bound must be `0`"
 
-!!! warning "**dual bounds** may be removed in future version"
+!!! warning "**dual bounds** may be removed in a future version"
 
-### Declared with specified value domain {#declared-with-specified-value-domain}
+### Declared with a specified value domain {#declared-with-specified-value-domain}
 <!-- md:pssgen 2.4.0 -->
 
-Values of variable are within intersection of possible values by width and value domain.
+The values of the variable are within the intersection of the possible values by width and value domain.
 ```sv linenums="1"
 bit [8] in [0, 1, 5]             singleByte;    //  value domain: {0, 1, 5}
 bit [8] in [..2]                 singleByte;    //  value domain: {0, 1, 2}
@@ -63,15 +63,15 @@ bit [8] in [5, ..2, 6..8, 254..] singleByte;    //  value domain: {0, 1, 2, 5, 6
 ## Integer {#datatypes_integertypes_integer}
 <!-- md:pssgen 1.0.0 -->
 
-`int` is a integer data type with default properties: **signed**, **32-bits** width, **{-2^31^..(2^31^-1)}** domain.
+`int` is an integer data type with default properties: **signed**, **32-bit** width, **{-2^31^..(2^31^-1)}** domain.
 
-### Declare an integer: {#declare-an-integer}
+### Declare an integer {#declare-an-integer}
 ```sv linenums="1"
 int int32;
 ```
 
-### Declare **8-bits** wide `int` type {#declare-8-bits-wide-int-type}
-Possible values specified by bit width are **{-2^width-1^..(2^width-1^-1)}**
+### Declare **8-bit** wide `int` type {#declare-8-bits-wide-int-type}
+Possible values determined by the bit width are **{-2^width-1^..(2^width-1^-1)}**
 === "single bound"
     ```sv linenums="1"
     int [8] int8;       //  possible values: {-128..127}
@@ -84,12 +84,12 @@ Possible values specified by bit width are **{-2^width-1^..(2^width-1^-1)}**
 
     !!! note "lower bound must be `0`"
 
-!!! warning "**dual bounds** may be removed in future version"
+!!! warning "**dual bounds** may be removed in a future version"
 
-### Declared with specified value domain {#declared-with-specified-value-domain_1}
+### Declared with a specified value domain {#declared-with-specified-value-domain_1}
 <!-- md:pssgen 2.4.0 -->
 
-Values of variable are within intersection of possible values by width and value domain.
+The values of the variable are within the intersection of the possible values by width and value domain.
 ```sv linenums="1"
 int [8] in [0, 1, 5]                  int8; //  value domain: {0, 1, 5}
 int [8] in [..(-127)]                 int8; //  value domain: {-128, -127}
