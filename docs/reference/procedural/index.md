@@ -128,8 +128,9 @@ else {
 ## `match` Statement {#match}
 <!-- md:pssgen 2.2.0 -->
 
-!!! Failure "<!-- md:pssgen-unsupported -->"
-    PSSGen: Not supported in `constraint` block.
+!!! Warning
+    There is no `match` form in a `constraint` block (LRM B.14). For a conditional constraint, use
+    `if`-`else` or an implication (`->`).
 
 Executes *procedural_stmt* when the corresponding *range* matches the *expression*.
 Syntax:
