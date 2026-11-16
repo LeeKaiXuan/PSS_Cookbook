@@ -81,9 +81,6 @@ features = [
 [project.theme.palette]
 scheme = "slate"
 
-[project.extra.status]
-new = "Recently added"
-
 [project.markdown_extensions]
 abbr = {}
 admonition = {}
