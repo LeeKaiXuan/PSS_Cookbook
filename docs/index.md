@@ -33,8 +33,8 @@ that supports it.
 A feature that PSSGen does **not** support yet is marked with this badge.
 
 ## External references {#reference}
-- LRM: [PSS 2.0 Language Reference Manual](https://www.accellera.org/images/downloads/standards/Portable_Test_Stimulus_Standard_v20.pdf)
-- LRM: [PSS 2.1 Language Reference Manual](https://www.accellera.org/images/downloads/standards/pss/Portable_Test_Stimulus_Standard_v2.1.pdf)
-- LRM: [PSS 3.0 Language Reference Manual](https://www.accellera.org/images/downloads/standards/pss/Portable_Test_Stimulus_Standard_v3.0.pdf)
-- LRM: [PSS 3.1 Language Reference Manual](https://www.accellera.org/images/downloads/standards/pss/Portable_Test_Stimulus_Standard_v3.1.pdf)
 - AndesTech PSS Generator: [PSSGen](https://github.com/andestech/pss-gen)
+- LRM 3.1: [PSS 3.1 Language Reference Manual](https://www.accellera.org/images/downloads/standards/pss/Portable_Test_Stimulus_Standard_v3.1.pdf)
+- LRM 3.0: [PSS 3.0 Language Reference Manual](https://www.accellera.org/images/downloads/standards/pss/Portable_Test_Stimulus_Standard_v3.0.pdf)
+- LRM 2.1: [PSS 2.1 Language Reference Manual](https://www.accellera.org/images/downloads/standards/pss/Portable_Test_Stimulus_Standard_v2.1.pdf)
+- LRM 2.0: [PSS 2.0 Language Reference Manual](https://www.accellera.org/images/downloads/standards/Portable_Test_Stimulus_Standard_v20.pdf)
