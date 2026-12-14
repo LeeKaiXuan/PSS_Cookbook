@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "pss-cookbook-docs"
-version = "0.0.0"
+version = "3.1.0"
 description = "Build environment for the PSS Cookbook site"
 requires-python = ">=3.11"
 dependencies = [
