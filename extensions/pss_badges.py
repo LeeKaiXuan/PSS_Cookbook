@@ -5,7 +5,7 @@ lives in one place and every page renders it identically:
 
     <!-- md:pssgen 2.2.0 -->        PSSGen supports the feature since v2.2.0
     <!-- md:pssgen-unsupported -->  PSSGen does not support the feature yet
-    <!-- md:lrm 2.1 -->             the feature needs PSS LRM v2.1 or later
+    <!-- md:lrm 2.1 -->             the feature needs LRM 2.1 or later
     <!-- md:support-matrix -->      (support-matrix.md only) the generated table
 
 A badge belongs to the nearest heading above it. Headings that carry badges
@@ -128,11 +128,11 @@ def _matrix(config):
             label = (heading or page_title).replace("|", "\\|")
             rows.append(
                 f"| [{page_title}]({src_uri}) | [{label}]({link}) | "
-                f"{' '.join(b['pssgen'])} | {' '.join(b['lrm'])} |"
+                f"{' '.join(b['lrm'])} | {' '.join(b['pssgen'])} |"
             )
     if errors:
         raise BadgeError("\n".join(errors))
-    head = "| Page | Feature | PSSGen | LRM |\n| :--- | :--- | :--- | :--- |"
+    head = "| Page | Feature | LRM | PSSGen |\n| :--- | :--- | :--- | :--- |"
     return head + "\n" + "\n".join(rows)
 
 

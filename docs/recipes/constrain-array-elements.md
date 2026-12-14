@@ -36,7 +36,11 @@ each element in turn.
     //  do something with solved nibbleArray
     ```
 
-    1. Note that using the *iterator_identifier* format (e.g., `foreach(i : nibbleArray)`) cannot constrain the array's *elements*.
+    1. The *iterator_identifier* format, `foreach (i : nibbleArray) i in [2..3];`, means the same, because the iterator is an alias of the *element* (LRM 3.1 §13.1.8).
+
+!!! info "PSSGen"
+    The *iterator_identifier* format works since v3.1.0. Earlier versions accept it, but the
+    solve often stops with a `randomize fail` error, so use the *index_identifier* format there.
 
 ## See also
 - [Array: `foreach` statement](../reference/data-types/collections/arrays.md#foreach)

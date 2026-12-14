@@ -1,6 +1,6 @@
 ---
 title: Map
-description: PSSv3.1/7.9.4 Maps
+description: LRM 3.1 §7.9.4 Maps
 ---
 
 # Map {#map}
@@ -15,9 +15,6 @@ description: PSSv3.1/7.9.4 Maps
 
 ## Declarations {#declarations}
 <!-- md:pssgen 2.2.0 -->
-
-!!! Failure "<!-- md:pssgen-unsupported -->"
-    PSSGen: Does not support `chandle` as *data_type*.
 
 A map can be declared with the following syntax:<br>
 > map&lt;*data_type*, *data_type*&gt; *identifier*
@@ -38,13 +35,10 @@ enum eSTR2NUM {
 };
 ```
 
-## Initialization Assignment {#initialization-assignment}
-!!! Success "<!-- md:pssgen 2.2.0 -->"
-    PSSGen: Supports `bit`, `int`, and `string` as *key* and *element* in initialization assignment.
-
 !!! Failure "<!-- md:pssgen-unsupported -->"
-    PSSGen: Does not support `bool`, `enum`, `float32`, `float64`, `chandle`, and `struct` as *key* or *element* in initialization assignment.
+    PSSGen: Does not support `chandle` as *data_type*. A map with `float32` or `float64` as *data_type* can be declared, but adding an *element* to it is an error.
 
+## Initialization Assignment {#initialization-assignment}
 A map can be assigned at declaration; otherwise, it will be initialized to an empty aggregate literal (`{}`).
 ```sv linenums="1"
 map<bit [4] , int    > nibble2int   = {4'b1110:3      , 4'b0110:2     };
@@ -61,6 +55,14 @@ enum eSTR2NUM {
     ZERO, ONE, TWO
 };
 ```
+
+!!! Success "PSSGen: supported *key* and *element* types"
+    - <!-- md:pssgen 2.2.0 --> `bit`, `int`, `string`
+    - <!-- md:pssgen 3.0.0 --> `bool`; `struct` as *element* only
+    - <!-- md:pssgen 3.1.0 --> `enum`
+
+!!! Failure "<!-- md:pssgen-unsupported -->"
+    PSSGen: Does not support `float32`, `float64`, and `chandle` as *key* or *element*, and `struct` as *key*.
 
 ## Map Operators {#map-operators}
 | Operator                                              | Description                                                                                                           |
@@ -85,12 +87,6 @@ enum eSTR2NUM {
 ---
 
 ## Index operator `[]` {#index}
-!!! Success "<!-- md:pssgen 2.2.0 -->"
-    PSSGen: Supports `bit`, `int`, and `string` as *key* and *element* for index operator `[]`.
-
-!!! Failure "<!-- md:pssgen-unsupported -->"
-    PSSGen: Does not support `bool`, `enum`, `float32`, `float64`, `chandle`, and `struct` as *key* or *element* for index operator `[]`.
-
 Used to access a specific *element* of a map by a given *key*.
 ```sv linenums="1"
 map<string, int> string2int = {"1":1, "2":2};
@@ -116,13 +112,19 @@ int intVal = string2int[ 1 ];   //  ILLEGAL (2)
 ???+ Note
     Operators that modify contents can only be used within an `exec` block or a native `function`.
 
-## Assignment operator `=` {#assignment}
-!!! Success "<!-- md:pssgen 2.2.0 -->"
-    PSSGen: Supports `bit`, `int`, and `string` as *key* and *element* for assignment operator `=`.
+!!! Success "PSSGen: supported *key* and *element* types"
+    - <!-- md:pssgen 2.2.0 --> `bit`, `int`, `string`
+    - <!-- md:pssgen 3.0.0 --> `bool`; `struct` as *element* only
+    - <!-- md:pssgen 3.1.0 --> `enum`
 
 !!! Failure "<!-- md:pssgen-unsupported -->"
-    PSSGen: Does not support `bool`, `enum`, `float32`, `float64`, `chandle`, and `struct` as *key* or *element* for assignment operator `=`.
+    PSSGen: Does not support `float32`, `float64`, and `chandle` as *key* or *element*, and `struct` as *key*.
 
+!!! info "PSSGen"
+    Reading a *key* that does not exist is an error since v3.1.0, also in a compound
+    assignment such as `string2int["3"] += 1`. Earlier versions silently read the default value of the *element* type.
+
+## Assignment operator `=` {#assignment}
 Creates a copy of the `map`-type expression on the RHS and assigns it to the map on the LHS.
 The last *element* will be used if there are multiple *element*s with the same *key* in the expression.
 ```sv linenums="1"
@@ -136,6 +138,14 @@ string2int = {3:"3", 4:"4"};    //  ILLEGAL (1)
 
 ???+ Note
     Operators that modify contents can only be used within an `exec` block or a native `function`.
+
+!!! Success "PSSGen: supported *key* and *element* types"
+    - <!-- md:pssgen 2.2.0 --> `bit`, `int`, `string`
+    - <!-- md:pssgen 3.0.0 --> `bool`; `struct` as *element* only
+    - <!-- md:pssgen 3.1.0 --> `enum`
+
+!!! Failure "<!-- md:pssgen-unsupported -->"
+    PSSGen: Does not support `float32`, `float64`, and `chandle` as *key* or *element*, and `struct` as *key*.
 
 ## Equality operator `==` {#equality}
 <!-- md:pssgen 2.2.0 -->
@@ -263,12 +273,6 @@ string2int.delete("3");    //  ILLEGAL (1)
     Methods that modify contents can only be used within an `exec` block or a native `function`.
 
 ## function void `insert(data_type key, data_type element)` {#insert}
-!!! Success "<!-- md:pssgen 2.2.0 -->"
-    PSSGen: Supports `bit`, `int`, and `string` as *key* and *element* of `insert()`.
-
-!!! Failure "<!-- md:pssgen-unsupported -->"
-    PSSGen: Does not support `bool`, `enum`, `float32`, `float64`, `chandle`, and `struct` as *key* or *element* of `insert()`.
-
 Adds the *element* with the specified *key*.
 The *element* will be replaced if the *key* already exists.
 ```sv linenums="1"
@@ -289,11 +293,16 @@ string2int.insert(5  , 5  );    //  ILLEGAL (2)
 ???+ Note
     Methods that modify contents can only be used within an `exec` block or a native `function`.
 
-## function set&lt;data_type&gt; `keys()` {#keys}
-<!-- md:pssgen 2.2.0 -->
+!!! Success "PSSGen: supported *key* and *element* types"
+    - <!-- md:pssgen 2.2.0 --> `bit`, `int`, `string`
+    - <!-- md:pssgen 3.0.0 --> `bool`; `struct` as *element* only
+    - <!-- md:pssgen 3.1.0 --> `enum`
 
 !!! Failure "<!-- md:pssgen-unsupported -->"
-    PSSGen: Does not support `float32`, `float64`, and `chandle` as *key* for `keys()` method.
+    PSSGen: Does not support `float32`, `float64`, and `chandle` as *key* or *element*, and `struct` as *key*.
+
+## function set&lt;data_type&gt; `keys()` {#keys}
+<!-- md:pssgen 2.2.0 -->
 
 Returns all *key*s as a `set`-type value.
 ```sv linenums="1"
@@ -302,15 +311,18 @@ map<string, int> string2int = {"1":1, "2":2, "2.5":2};
 set<string> stringSet = string2int.keys();  //  stringSet: {} -> {"1", "2", "2.5"}
 ```
 
+!!! Failure "<!-- md:pssgen-unsupported -->"
+    PSSGen: Does not support `float32`, `float64`, and `chandle` as *key* for `keys()` method.
+
 ## function list&lt;data_type&gt; `values()` {#values}
 <!-- md:pssgen 2.2.0 -->
 
-!!! Failure "<!-- md:pssgen-unsupported -->"
-    PSSGen: Does not support `float32`, `float64`, and `chandle` as *element* for `values()` method.
-
-Returns all *element*s as a `list`-type value.
+Returns all *element*s as a `list`-type value. The order of the *element*s is unspecified.
 ```sv linenums="1"
 map<string, int> string2int = {"1":1, "2":2, "2.5":2};
 
 list<int> intList = string2int.values();    //  intList: {} -> {1, 2, 2}
 ```
+
+!!! Failure "<!-- md:pssgen-unsupported -->"
+    PSSGen: Does not support `float32`, `float64`, and `chandle` as *element* for `values()` method.

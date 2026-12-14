@@ -1,16 +1,26 @@
 ---
 title: Procedural Constructs
-description: PSSv3.1/20.7 Procedural constructs
+description: LRM 3.1 §20.7 Procedural constructs
 ---
 
 # Procedural Constructs
 
 ## `return` Statement {#return}
-Returns a value to the caller from a function or `exec` block.
+<!-- md:pssgen 2.0.0 -->
+
+Ends the execution of a function or an `exec` block. In a function, it also returns a value to the caller.
 Syntax:
 > return *expression* ;
 
-- *expression* : An **optional** value to be returned to the caller.
+- *expression* : The value to be returned to the caller. Omit it in a `void` function and in an `exec` block.
+
+```sv linenums="1"
+function int double_it(int val) {
+    return val * 2;
+}
+
+int intVal = double_it(4);  //  intVal: 0 -> 8
+```
 
 ## `repeat` Statement {#repeat}
 <!-- md:pssgen 1.0.0 -->
@@ -19,7 +29,7 @@ Executes *procedural_stmt* repeatedly for the specified number of *iteration*.
 Syntax:
 > repeat (*index_identifier* : *expression*) *procedural_stmt*
 
-- *index_identifier* : An **optional** index-variable identifier can be specified that ranges from `0` to `*iteration* - 1`. It is read-only: the loop body must not change it (stated explicitly since PSS 3.1).
+- *index_identifier* : An **optional** index-variable identifier can be specified that ranges from `0` to *iteration* - `1`. It is read-only: the loop body must not change it (stated explicitly since LRM 3.1).
 - *expression* : Specifies *iteration* by a non-negative integer (e.g., `int` or `bit`).
 - *procedural_stmt* : Iterated by the number of *iteration*. Not executed if *iteration* is `0`.
 
@@ -30,6 +40,10 @@ repeat (i : 3) {
     intVal = i;     //  intVal: 0 -> 0 -> 1 -> 2
 }
 ```
+
+!!! info "PSSGen"
+    Writing to *index_identifier* and a negative *iteration* are errors since v3.1.0. Earlier
+    versions accept the write, and run the loop zero times for a negative *iteration*.
 
 ## `repeat`-`while` Statement {#repeat_while}
 <!-- md:pssgen 2.2.0 -->
@@ -83,6 +97,7 @@ Syntax:
     - For `set`-type, *index_identifier* should **NOT** be specified.
     - At least one of *iterator_identifier* or *index_identifier* should be specified.
     - Both *iterator_identifier* and *index_identifier* should **NOT** be changed inside *procedural_stmt*.
+    - The collection should **NOT** be changed inside *procedural_stmt* (LRM 3.1 §20.7.8), e.g., by `push_back()` or `delete()`. The LRM conflicts with itself on writing one *element* through the collection, `intArray[i] = 5;`: §20.7.8 forbids any change of the contents, but Example 291 (§20.2.3) does it.
 
 ???+ Note
     - A colon (`:`) must be appended after *iterator_identifier* if it is specified.
@@ -101,6 +116,10 @@ foreach (i : nibbleArray[j]) {
 ```
 
 !!! tip "Recipe: [Iterate over a literal sequence](../../recipes/iterate-literal-sequence.md)"
+
+!!! info "PSSGen"
+    Changing the collection inside *procedural_stmt* is an error since v3.1.0. Writing one
+    *element* through the collection, `intArray[i] = 5;`, is accepted.
 
 ## `if`-`else` Statement {#if_else}
 <!-- md:pssgen 1.0.0 -->
@@ -129,7 +148,7 @@ else {
 <!-- md:pssgen 2.2.0 -->
 
 !!! Warning
-    There is no `match` form in a `constraint` block (LRM B.14). For a conditional constraint, use
+    There is no `match` form in a `constraint` block (LRM 3.1 §B.14). For a conditional constraint, use
     `if`-`else` or an implication (`->`).
 
 Executes *procedural_stmt* when the corresponding *range* matches the *expression*.
@@ -147,7 +166,7 @@ Syntax:
 - default : An **optional** procedural statement that will be executed when no *range* was matched.
 
 !!! Warning
-    - Only one of *range*s should be matched.
+    - Only one of *range*s should be matched. Matching more than one is an error (LRM 3.1 §20.7.10).
     - The `default` is executed if no *range* was matched. If no *range* was matched and `default` is not provided, it is an error.
 
 ```sv linenums="1"
@@ -163,6 +182,11 @@ match (intVal) {
 }
 ```
 
+!!! info "PSSGen"
+    - Matching more than one *range* is not reported, up to and including v3.1.0; the first match
+      is executed.
+    - For a conditional constraint, only `if`-`else` is supported, not the implication (`->`).
+
 ## `break` Statement {#break}
 <!-- md:pssgen 2.2.0 -->
 
@@ -171,7 +195,7 @@ Syntax:
 > break;
 
 !!! Warning
-    The `break` statement may only appear within loop statements (`repeat`, `repeat`-`while`, `while`, or `foreach`) (LRM 20.7.11), so it cannot be used in a `constraint` or `activity` block.
+    The `break` statement may only appear within loop statements (`repeat`, `repeat`-`while`, `while`, or `foreach`) (LRM 3.1 §20.7.11), so it cannot be used in a `constraint` or `activity` block.
 
 ```sv linenums="1"
 int intVal = 1;
@@ -190,7 +214,7 @@ Syntax:
 > continue;
 
 !!! Warning
-    The `continue` statement may only appear within loop statements (`repeat`, `repeat`-`while`, `while`, or `foreach`) (LRM 20.7.11), so it cannot be used in a `constraint` or `activity` block.
+    The `continue` statement may only appear within loop statements (`repeat`, `repeat`-`while`, `while`, or `foreach`) (LRM 3.1 §20.7.11), so it cannot be used in a `constraint` or `activity` block.
 
 ```sv linenums="1"
 int intVal = 0;
@@ -202,16 +226,17 @@ repeat (i : 3) {
 ```
 
 ## `randomize` Statement {#randomize}
-<!-- md:pssgen-unsupported -->
 <!-- md:lrm 2.1 -->
+<!-- md:pssgen-unsupported -->
 
 Randomizes the specified data attributes or variables.
 
 Syntax:
+> randomize *variable*, .., *variable* ;<br>
 > randomize *variable*, .., *variable* with *constraints*
 
 - *variable*: A set of variables of plain-data type to be randomized together.
-- *constraints*: **Optional** constraint rules.
+- *constraints*: **Optional** constraint rules, in braces.
 
 ```sv linenums="1"
 bit [4] nibbleVal_0 = 0;
@@ -222,13 +247,55 @@ exec post_solve {
 }
 ```
 
+## `yield` Statement {#yield}
+<!-- md:lrm 3.0 -->
+<!-- md:pssgen-unsupported -->
+
+Suspends the current `exec` block, so that other `exec` code running in parallel on the same executor can execute before the next statement.
+Syntax:
+> yield;
+
+!!! Warning
+    The `yield` statement may only appear in target `exec` blocks and functions (LRM 3.1 §20.7.13). It has no effect if no other `exec` code is being executed in parallel.
+
+```sv linenums="1"
+exec body {
+    while (!is_done()) {    //  is_done() is an imported function
+        yield;
+    }
+}
+```
+
 ## `exec` Block {#exec}
 <!-- md:pssgen 1.0.0 -->
 
+Contains the statements that run at a given stage of the action, e.g., before the solve (`pre_solve`), after the solve (`post_solve`), or on the target (`body`).
 ```sv linenums="1"
-int intVal = 0;
+rand bit [4] nibbleVal;
+int intVal;
+
+constraint { nibbleVal == 3; }
+
+exec post_solve {
+    intVal = nibbleVal * 2; //  intVal: 0 -> 6
+}
 
 exec body {
-    intVal = 2; //  intVal: 0 -> 2
+    int cmd = 0;
+
+    if (intVal > 5) cmd = 10;   //  cmd: 0 -> 10
+    send_cmd(cmd);              //  send_cmd() is an imported function
 }
 ```
+
+Instead of statements, a target `exec` block can hold a target template: a string of code in the
+target language, which is copied into the generated test. In a triple-quoted string, each
+`{{expression}}` is replaced by its value (LRM 3.1 §20.5):
+```sv linenums="1"
+exec body ASM = """
+    li a0, {{intVal}}
+""";                            //  generates "li a0, 6"
+```
+
+!!! Failure "<!-- md:pssgen-unsupported -->"
+    PSSGen: Does not support procedural statements in the target block `exec body { ... }`. v3.1.0 reports them, and earlier versions ignore them silently. Use a target-template block instead, `exec body ASM = """...""";`.

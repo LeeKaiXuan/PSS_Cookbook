@@ -13,8 +13,8 @@ bit [8] byteVal  = 8'h01;
 bit [8] byteShift = byteVal << 9; //  byteShift: 0 -> 8'h00 (overflowed to zero)
 ```
 
-!!! info "PSS 3.1: a wider target widens the shift"
-    PSS 3.1 defines how the width of a numeric expression is chosen (LRM 8.7). When an
+!!! info "LRM 3.1: a wider target widens the shift"
+    LRM 3.1 defines how the width of a numeric expression is chosen (§8.7). When an
     expression is assigned, a target wider than the expression is propagated into it, and a
     shift passes that width on to its left operand. So `bit [16] r = byteVal << 9;` shifts at
     16 bits and gives `16'h0200`. The overflow above happens because the target is as narrow
@@ -44,8 +44,13 @@ Make sure the shift happens at a width that can hold the result. Any one of the 
     Cast the operand to a wider type before applying the shift.
     ```sv linenums="1"
     bit [8]  byteVal   = 8'h01;
-    bit [16] castShift = (cast(bit [16]) byteVal) << 9; //  castShift: 0 -> 16'h0200
+    bit [16] castShift = ((bit [16]) byteVal) << 9; //  castShift: 0 -> 16'h0200
     ```
+
+!!! info "PSSGen"
+    - A wider target widens the shift since v3.0.0. In v2.4.0 and v2.4.1,
+      `bit [16] r = byteVal << 9;` gives `0`.
+    - The cast in Solution 3 is supported since v2.4.0.
 
 ## See also
 - [Operators and Expressions](../reference/operators/index.md)

@@ -1,28 +1,29 @@
 ---
 title: Reference
-description: PSS language constructs, ordered by the PSS 3.1 LRM chapters
+description: PSS language constructs, ordered by the LRM 3.1 chapters
 ---
 
 # Reference
 
 Each reference page covers one LRM section: what the standard defines, a worked
 example, and how far PSSGen supports it (see [Symbols](../index.md#symbol)).
-Section numbers follow the LRM 3.1.
+Section numbers follow LRM 3.1; `§` marks a section, so `LRM 3.1 §7.9.3` is section
+7.9.3 of LRM 3.1.
 
 | LRM section | Page |
 | :---------- | :--- |
-| 7 Data types | [Data Types](data-types/index.md) |
-| 7.2 Integer types | [Integer Types](data-types/integer-types.md) |
-| 7.9 Collections | [Collections](data-types/collections/index.md) |
-| 7.9.2 Arrays | [Arrays](data-types/collections/arrays.md) |
-| 7.9.3 Lists | [Lists](data-types/collections/lists.md) |
-| 7.9.4 Maps | [Maps](data-types/collections/maps.md) |
-| 7.9.5 Sets | [Sets](data-types/collections/sets.md) |
-| 8 Operators and expressions | [Operators and Expressions](operators/index.md) |
-| 8.5.5 Bitwise operators | [Bitwise Operators](operators/bitwise-operators.md) |
-| 8.6 Primary expressions | [Primary Expressions](operators/primary-expressions.md) |
-| 11.3.2 Action handle array traversal | [Action Handle Array Traversal](activities/action-handle-array-traversal.md) |
-| 20.7 Procedural constructs | [Procedural Constructs](procedural/index.md) |
+| §7 Data types | [Data Types](data-types/index.md) |
+| §7.2 Integer types | [Integer Types](data-types/integer-types.md) |
+| §7.9 Collections | [Collections](data-types/collections/index.md) |
+| §7.9.2 Arrays | [Arrays](data-types/collections/arrays.md) |
+| §7.9.3 Lists | [Lists](data-types/collections/lists.md) |
+| §7.9.4 Maps | [Maps](data-types/collections/maps.md) |
+| §7.9.5 Sets | [Sets](data-types/collections/sets.md) |
+| §8 Operators and expressions | [Operators and Expressions](operators/index.md) |
+| §8.5.5 Bitwise operators | [Bitwise Operators](operators/bitwise-operators.md) |
+| §8.6 Primary expressions | [Primary Expressions](operators/primary-expressions.md) |
+| §11.3.2 Action handle array traversal | [Action Handle Array Traversal](activities/action-handle-array-traversal.md) |
+| §20.7 Procedural constructs | [Procedural Constructs](procedural/index.md) |
 
 For task-oriented examples, see [Recipes](../recipes/index.md). For PSSGen support
 of every feature on one page, see the [Support Matrix](../support-matrix.md).

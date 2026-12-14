@@ -1,6 +1,6 @@
 ---
 title: Integer Types
-description: PSSv3.1/7.2 Integer types
+description: LRM 3.1 §7.2 Integer types
 ---
 
 # Integer Types
@@ -28,8 +28,11 @@ Possible values determined by the bit width are **{0..(2^width^-1)}**
     ```
 
     !!! note "lower bound must be `0`"
+    !!! warning "**Dual bounds** are deprecated since LRM 2.0 and removed in LRM 3.1 (§7.2.1)"
+        Use the single-bound form, `bit [8]`.
+    !!! info "PSSGen"
+        Dual bounds are an error since v3.1.0. Every version accepts the single-bound form.
 
-!!! warning "**dual bounds** may be removed in a future version"
 
 ### Declared with a specified value domain {#declared-with-specified-value-domain}
 <!-- md:pssgen 2.4.0 -->
@@ -43,7 +46,10 @@ bit [8] in [254..]               singleByte;    //  value domain: {254, 255}
 bit [8] in [5, ..2, 6..8, 254..] singleByte;    //  value domain: {0, 1, 2, 5, 6, 7, 8, 254, 255}
 ```
 
-!!! warning "Single value (e.g., `[0, 1, 5]` or `[5, ..2, 6..8, 254..]`) is not supported yet"
+!!! info "Default value"
+    An uninitialized variable is `0`. Since LRM 3.1, if the value domain does not include `0`, the
+    variable takes the smallest value of the domain instead (LRM 3.1 §7.2.1): `bit [8] in [6..8] singleByte;` starts as `6`.
+    Up to LRM 3.0 the default value is `0` for every domain.
 
 !!! tip
     Specifying a value domain is useful for random variables. The following examples are equivalent:
@@ -56,9 +62,18 @@ bit [8] in [5, ..2, 6..8, 254..] singleByte;    //  value domain: {0, 1, 2, 5, 6
         ```sv linenums="1"
         rand bit [8] singleByte;
         constraint {
-            singleByte in [5, ..2, 6..8, 253..];
+            singleByte in [0..2, 5..8, 253..255];
         }
         ```
+
+    An open-ended range (e.g., `..2` or `253..`) is legal in a value domain, but not in the range list of the `in` operator, where a range needs both bounds (LRM 3.1 §8.5.9).
+
+!!! Success "PSSGen: supported domain forms"
+    - <!-- md:pssgen 2.4.0 --> ranges, e.g., `[..2]`, `[6..8]`, `[254..]`
+    - <!-- md:pssgen 3.1.0 --> single values, alone or together with ranges, e.g., `[0, 1, 5]`, `[5, ..2, 6..8, 254..]`
+
+!!! info "PSSGen"
+    The smallest value of the domain is the default value since v3.1.0.
 
 ## Integer {#datatypes_integertypes_integer}
 <!-- md:pssgen 1.0.0 -->
@@ -69,6 +84,10 @@ bit [8] in [5, ..2, 6..8, 254..] singleByte;    //  value domain: {0, 1, 2, 5, 6
 ```sv linenums="1"
 int int32;
 ```
+
+!!! info "PSSGen"
+    A plain `int` is 32 bits wide since v3.1.0. Earlier versions keep larger values, so a result
+    that does not fit in 32 bits (e.g., `1 << 31`) differs between the versions.
 
 ### Declare **8-bit** wide `int` type {#declare-8-bits-wide-int-type}
 Possible values determined by the bit width are **{-2^width-1^..(2^width-1^-1)}**
@@ -83,8 +102,10 @@ Possible values determined by the bit width are **{-2^width-1^..(2^width-1^-1)}*
     ```
 
     !!! note "lower bound must be `0`"
-
-!!! warning "**dual bounds** may be removed in a future version"
+    !!! warning "**Dual bounds** are deprecated since LRM 2.0 and removed in LRM 3.1 (§7.2.1)"
+        Use the single-bound form, `int [8]`.
+    !!! info "PSSGen"
+        Dual bounds are an error since v3.1.0. Every version accepts the single-bound form.
 
 ### Declared with a specified value domain {#declared-with-specified-value-domain_1}
 <!-- md:pssgen 2.4.0 -->
@@ -98,7 +119,10 @@ int [8] in [126..]                    int8; //  value domain: {126, 127}
 int [8] in [5, ..(-127), 6..8, 126..] int8; //  value domain: {-128, -127, 5, 6, 7, 8, 126, 127}
 ```
 
-!!! warning "Single value (e.g., `[0, 1, 5]` or `[5, ..2, 6..8, 254..]`) is not supported yet"
+!!! info "Default value"
+    An uninitialized variable is `0`. Since LRM 3.1, if the value domain does not include `0`, the
+    variable takes the smallest value of the domain instead (LRM 3.1 §7.2.1): `int [8] in [6..8] int8;` starts as `6`.
+    Up to LRM 3.0 the default value is `0` for every domain.
 
 !!! tip
     Specifying a value domain is useful for random variables. The following examples are equivalent:
@@ -111,6 +135,15 @@ int [8] in [5, ..(-127), 6..8, 126..] int8; //  value domain: {-128, -127, 5, 6,
         ```sv linenums="1"
         rand int [8] int8;
         constraint {
-            int8 in [5, ..(-127), 6..8, 126..];
+            int8 in [-128..-127, 5..8, 126..127];
         }
         ```
+
+    An open-ended range (e.g., `..(-127)` or `126..`) is legal in a value domain, but not in the range list of the `in` operator, where a range needs both bounds (LRM 3.1 §8.5.9).
+
+!!! Success "PSSGen: supported domain forms"
+    - <!-- md:pssgen 2.4.0 --> ranges, e.g., `[..(-127)]`, `[6..8]`, `[126..]`
+    - <!-- md:pssgen 3.1.0 --> single values, alone or together with ranges, e.g., `[0, 1, 5]`, `[5, ..(-127), 6..8, 126..]`
+
+!!! info "PSSGen"
+    The smallest value of the domain is the default value since v3.1.0.

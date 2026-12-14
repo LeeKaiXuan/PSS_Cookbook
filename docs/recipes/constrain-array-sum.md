@@ -10,21 +10,29 @@ The elements of a random array are free individually, but their total must equal
 given value (for example, a set of sizes that must add up to a buffer length).
 
 ## Solution
-Call `sum()` on the array inside a `constraint` block. The solver treats it as a
-constraint over all elements, so other per-element constraints can be combined with it.
+Call `sum()` on the array inside a `constraint` block. Per-element constraints, such as a
+range, can be combined with it.
 
 ```sv linenums="1"
-rand array<int, 2> intArray;
+rand array<int, 4> sizes;
 
 constraint {
-    intArray.sum() == 3;
-    intArray[0] == 2;   //  intArray: {0, 0} -> {2, 1}
+    sizes.sum() == 64;
+    foreach (sizes[i]) sizes[i] in [1..32];
 }
+//  e.g., sizes: {0, 0, 0, 0} -> {9, 30, 4, 21}
 ```
 
 !!! note
-    `sum()` applies to arrays whose *element* type is an integer type (`bit` or `int`).
-    The same constraint works on a square-form declaration (`rand int intArray [2];`).
+    - A `sum()` constraint applies to an array of random `bit` or `int` *element*s (LRM 3.1 §7.9.2.2).
+      Outside a constraint, [`sum()`](../reference/data-types/collections/arrays.md#sum_float) also
+      takes floating-point *element*s.
+    - The same constraint works on a square-form declaration (`rand int intArray [2];`).
+
+!!! info "PSSGen"
+    Give every element a small range. The elements of a `sum()` constraint are found by trying
+    random values, so if an element has no range (e.g., a plain `int`) or the ranges are wide
+    (e.g., four elements in `[1..4096]`), the solve stops with a `randomize fail` error.
 
 ## See also
 - [Array: function int `sum()`](../reference/data-types/collections/arrays.md#sum_int)

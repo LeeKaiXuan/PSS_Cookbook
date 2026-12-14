@@ -18,7 +18,7 @@ Every new page must be added to `nav` in `zensical.toml`.
 ```markdown
 ---
 title: List
-description: PSSv3.1/7.9.3 Lists
+description: LRM 3.1 §7.9.3 Lists
 ---
 
 # List {#list}
@@ -33,8 +33,11 @@ description: PSSv3.1/7.9.3 Lists
 ```
 
 - `description` names the LRM edition and section the page follows, as
-  `PSSv<edition>/<section number> <section title>`. Section numbers are taken from
-  PSS 3.1; numbers differ between editions, so quote the edition you read.
+  `LRM <edition> §<section number> <section title>`. Section numbers are taken from
+  LRM 3.1; numbers differ between editions, so quote the edition you read.
+- Cite a section in the text the same way, e.g., `(LRM 3.1 §7.9.3)`. The number after "LRM" is
+  always the edition, and `§` always marks a section. Name an edition as `LRM 3.1`, not `PSS 3.1`
+  or `PSSv3.1`.
 - Add the page to the LRM-section table in `docs/reference/index.md`.
 
 ## Recipe skeleton
@@ -66,17 +69,40 @@ Write badges as shortcodes; `extensions/pss_badges.py` renders them and collects
 
 | Shortcode | Meaning |
 | :-------- | :------ |
+| `<!-- md:lrm 2.1 -->` | The feature was introduced in LRM 2.1 (omit for 2.0 features) |
 | `<!-- md:pssgen 2.2.0 -->` | PSSGen supports the feature since v2.2.0 |
 | `<!-- md:pssgen-unsupported -->` | PSSGen does not support the feature yet |
-| `<!-- md:lrm 2.1 -->` | The feature was introduced in PSS LRM v2.1 (omit for 2.0 features) |
 
 - Put the badge on the line below the heading it describes. A badge belongs to the
   nearest heading above it.
+- Where an LRM badge and a PSSGen badge stand together, put the LRM badge first. Badges on
+  consecutive lines render side by side, so the order applies there too.
 - **A heading that carries a badge needs an explicit anchor**, `## Title {#anchor}`. The
   support matrix links to it, and other pages may already link to it, so never rename an
   existing anchor. A badge under a heading without an anchor fails the build.
+- The cookbook explains PSS, not PSSGen. Keep PSSGen versions and behavior out of the feature
+  description, list items, tables, code annotations, and admonitions about the LRM. Apart from
+  the badges, put them in admonitions of their own at the end of the section, after the
+  description, the examples, the notes about the LRM and the recipe tips:
+
+  ```markdown
+  !!! info "PSSGen"
+      Different *size*s are an error since v3.1.0.
+  ```
+
+- If a later PSSGen version extends the support (e.g., to more *element* types), list one version
+  badge per line with what it added, in an admonition at the end of the section. Do not use a badge for a
+  change that is not new support, such as a new error report; name the version in plain text in an
+  `!!! info "PSSGen"` admonition.
+
+  ```markdown
+  !!! Success "PSSGen: supported *element* types"
+      - <!-- md:pssgen 2.2.0 --> `bit`, `int`, `string`
+      - <!-- md:pssgen 3.0.0 --> `bool`
+  ```
+
 - For partial support, use the version badge on the heading and explain the missing part
-  in an admonition carrying `<!-- md:pssgen-unsupported -->`:
+  in an admonition carrying `<!-- md:pssgen-unsupported -->`, also at the end of the section:
 
   ```markdown
   !!! Failure "<!-- md:pssgen-unsupported -->"
@@ -111,8 +137,10 @@ matrix, which incremental builds leave stale.
 Start the subject with the LRM section the change is about, then say what changed:
 
 ```
-[PSSv3.1/7.9.3 Lists] Add tip for shuffle()
+[LRM 3.1/7.9.3 Lists] Add tip for shuffle()
 ```
+
+Commit messages are ASCII only, so `/` replaces `§` in the subject.
 
 Changes that are not about one section (build, layout, tooling) use a plain imperative
 subject, for example `Pin build dependencies in pyproject.toml`.

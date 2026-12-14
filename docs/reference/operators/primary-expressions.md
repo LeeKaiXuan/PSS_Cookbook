@@ -1,6 +1,6 @@
 ---
 title: Primary Expressions
-description: PSSv3.1/8.6 Primary expressions
+description: LRM 3.1 §8.6 Primary expressions
 ---
 
 # Primary Expressions
@@ -24,11 +24,12 @@ bit [4] nibbleVal = 4'b0011;
 nibbleVal[1] = 0;               //  nibbleVal: 0b0011 -> 0b0001
 ```
 
-Assign a bit of a variable by a non-zero integer:
+Assign a value wider than one bit: only its lowest bit is used, because the value is truncated to the width of the target (LRM 3.1 §8.7.2):
 ```sv linenums="1"
 bit [4] nibbleVal = 4'b0011;
 
-nibbleVal[2] = 2'b10;           //  nibbleVal: 0b0011 -> 0b0111
+nibbleVal[2] = 2'b10;           //  nibbleVal: 0b0011 -> 0b0011 (2'b10 -> 1'b0)
+nibbleVal[2] = 2'b11;           //  nibbleVal: 0b0011 -> 0b0111 (2'b11 -> 1'b1)
 ```
 
 Operate on a bit of a variable with another bit:
@@ -44,7 +45,7 @@ nibbleVal[2] |= nibbleVal[1];   //  nibbleVal: 0b0011 -> 0b0111
 
     bit bitVal = nibbleVal[10];     //  ILLEGAL (1)
     nibbleVal[10] = 1;              //  ILLEGAL (2)
-    nibbleVal[-1] = 1;              //  ILLEGAL SYNTAX (3)
+    nibbleVal[-1] = 1;              //  ILLEGAL (3)
     ```
 
     1. The *index* is not smaller than the bit-width of the variable.
@@ -53,6 +54,9 @@ nibbleVal[2] |= nibbleVal[1];   //  nibbleVal: 0b0011 -> 0b0111
 
 !!! Warning
     The *index* should be a non-negative integer and should **NOT** access out-of-bounds.
+
+!!! info "PSSGen"
+    The value is truncated since v2.4.0. In v2.2.0 and v2.3.0, `nibbleVal[2] = 2'b10;` sets the bit to `1`.
 
 ---
 
@@ -66,10 +70,10 @@ Get 2 bits of a variable:
 bit [4] nibbleVal = 4'b0011;
 
 bit [2] bitVal = nibbleVal[1:0];    //  bitVal: 0b00 -> 0b11
-bit [2] bitVal = nibbleVal[0:1];    //  ILLEGAL SYNTAX (1)
+bit [2] bitVal = nibbleVal[0:1];    //  ILLEGAL (1)
 ```
 
-1. The LSB of the *index* shall be smaller than the MSB.
+1. The MSB of the *index* shall be greater than or equal to the LSB.
 
 Assign 2 bits of a variable:
 ```sv linenums="1"
@@ -91,7 +95,7 @@ nibbleVal[3:2] |= nibbleVal[1:0];   //  nibbleVal: 0b0011 -> 0b1111
 
     bit [2] bitVal = nibbleVal[4:3];    //  ILLEGAL (1)
     nibbleVal[4:3] = 2'b01;             //  ILLEGAL (2)
-    nibbleVal[0:-1] = 2'b01;            //  ILLEGAL SYNTAX (3)
+    nibbleVal[0:-1] = 2'b01;            //  ILLEGAL (3)
     ```
 
     1. The MSB of the *index* is not smaller than the bit-width of the variable.
@@ -100,7 +104,11 @@ nibbleVal[3:2] |= nibbleVal[1:0];   //  nibbleVal: 0b0011 -> 0b1111
 
 !!! Warning
     The *index*es should be non-negative integers and should **NOT** access out-of-bounds.<br>
-    The MSB of the *index* should be larger than the LSB of the *index*.
+    The MSB of the *index* should be greater than or equal to the LSB of the *index*.<br>
+    Both *index*es should be constant expressions. Only a bit-select may use a variable as its *index*.
+
+!!! info "PSSGen"
+    An out-of-bounds part-select is an error since v3.1.0. Earlier versions do not report it.
 
 ---
 
@@ -162,7 +170,30 @@ nibbleMap["ONE"] |= nibbleMap["TWO"];  //  nibbleMap["ONE"]: 0b1100 -> 0b1110
 
 ---
 
-## Usage {#usage}
+## Sub-string operator {#primary_expressions_sub-string}
+<!-- md:lrm 3.0 -->
+<!-- md:pssgen-unsupported -->
+
+Used to select one character or a range of characters of a string. The first character is at position `0`, and both
+bounds are included.
+```sv linenums="1"
+string strVal = "hello";
+
+string subVal_0 = strVal[1];    //  subVal_0: "" -> "e"
+string subVal_1 = strVal[1..2]; //  subVal_1: "" -> "el"
+string subVal_2 = strVal[2..];  //  subVal_2: "" -> "llo"
+string subVal_3 = strVal[..2];  //  subVal_3: "" -> "hel"
+```
+
+!!! Warning
+    The positions should be within `0` and the string size less `1`, and the starting position should **NOT** be greater than the ending position.
+
+---
+
+## Chained selects {#usage}
+<!-- md:pssgen 3.1.0 -->
+
+Several selects can be chained: each one applies to the value that the selects before it return.
 
 ???+ Example "Access a bit of an array"
     ```sv linenums="1"

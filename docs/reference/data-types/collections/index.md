@@ -1,6 +1,6 @@
 ---
 title: Collections
-description: PSSv3.1/7.9 Collections
+description: LRM 3.1 §7.9 Collections
 ---
 
 # Collections {#collections}
@@ -11,7 +11,7 @@ they can be randomized.
 | Collection | Ordering | Size | Element access | Randomizable |
 | :--------- | :------- | :--- | :------------- | :----------- |
 | [`array`](arrays.md) | Ordered by *index* | Fixed at declaration | `[index]` | When the *data_type* is randomizable |
-| [`list`](lists.md) | Ordered by *index* | Variable | `[index]` | `rand list` needs LRM v2.1; not supported by PSSGen yet |
+| [`list`](lists.md) | Ordered by *index* | Variable | `[index]` | When the *data_type* is randomizable (LRM 2.1 or later); the size is not random |
 | [`map`](maps.md) | Unordered, unique *key*s | Variable | `[key]` | No |
 | [`set`](sets.md) | Unordered, unique *element*s | Variable | Not indexable | No |
 
@@ -41,6 +41,7 @@ the result of [`keys()`](maps.md#keys) or [`values()`](maps.md#values) instead.
 | `pop_back()` / `push_back()` | | [:material-check:](lists.md#pop_back) | | |
 | `shuffle()` | | [:material-check:](lists.md#shuffle) | | |
 | `sum()` | [:material-check:](arrays.md#sum_int) | | | |
+| `join()` / `str_from_chars()` | [:material-check:](arrays.md#join) | [:material-check:](lists.md#join) | | |
 | `keys()` / `values()` | | | [:material-check:](maps.md#keys) | |
 | `to_list()` | [:material-check:](arrays.md#to_list) | | | [:material-check:](sets.md#to_list) |
 | `to_set()` | [:material-check:](arrays.md#to_set) | [:material-check:](lists.md#to_set) | | |
@@ -48,3 +49,11 @@ the result of [`keys()`](maps.md#keys) or [`values()`](maps.md#values) instead.
 !!! note
     Any collection can be nested inside another (for example, a `list` of `array`s),
     and its *data_type* may be any scalar or aggregate type.
+
+!!! Warning
+    Two collections with different *data_type*s cannot be compared (LRM 3.1 §8.5.3).
+
+!!! info "PSSGen"
+    - A `list` can be randomized since v3.1.0.
+    - Comparing two collections with different *data_type*s is not reported, up to and including
+      v3.1.0; the collections are evaluated as not equal.

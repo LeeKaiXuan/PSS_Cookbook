@@ -1,6 +1,6 @@
 ---
 title: List
-description: PSSv3.1/7.9.3 Lists
+description: LRM 3.1 §7.9.3 Lists
 ---
 
 # List {#list}
@@ -15,9 +15,6 @@ description: PSSv3.1/7.9.3 Lists
 
 ## Declarations {#declarations}
 <!-- md:pssgen 2.2.0 -->
-
-!!! Failure "<!-- md:pssgen-unsupported -->"
-    PSSGen: Does not support `chandle` as *data_type*.
 
 A list can be declared with the following syntax:<br>
 > list&lt;*data_type*&gt; *identifier*
@@ -46,23 +43,46 @@ struct sSTR2NUM {
 };
 ```
 
-## Declare list by `rand` keyword {#declare-list-by-rand-keyword}
-<!-- md:pssgen-unsupported -->
-<!-- md:lrm 2.1 -->
+!!! Failure "<!-- md:pssgen-unsupported -->"
+    PSSGen: Does not support `chandle` as *data_type*. A list of `float32` or `float64` can be declared, but adding an *element* to it is an error.
 
+## Declare list by `rand` keyword {#declare-list-by-rand-keyword}
+<!-- md:lrm 2.1 -->
+<!-- md:pssgen 3.1.0 -->
+
+The *element*s of a `rand` list are randomized together with the action or struct that holds the
+list. The *size* is **not** random: it is the size the list has when the solve starts, so fill
+the list in `pre_solve`.
 ```sv linenums="1"
-rand list<int    > intList   ;
-rand list<bit [8]> byteList  ;
-rand list<string > stringList;
+rand list<bit [8]> byteList;
+
+constraint {
+    foreach (byteList[i]) byteList[i] in [4..6];
+}
+exec pre_solve {
+    repeat (3) byteList.push_back(0);   //  byteList: {} -> {0, 0, 0}
+}
+exec post_solve {
+    //  byteList holds 3 random elements, e.g., {5, 4, 6}
+}
 ```
 
+???+ failure "Illegal: Constrain the size of a list"
+    ```sv linenums="1"
+    rand list<bit [8]> byteList;
+
+    constraint {
+        byteList.size() in [4..100];            //  ILLEGAL (1)
+        foreach (byteList[i]) {
+            byteList[i] == i + byteList.size(); //  OK (2)
+        }
+    }
+    ```
+
+    1. Random-size lists are not supported by the LRM, so `size()` of a `rand` list cannot be constrained.
+    2. Inside a `foreach` constraint on the same list, `size()` is an invariant and may be read.
+
 ## Initialization Assignment {#initialization-assignment}
-!!! Success "<!-- md:pssgen 2.2.0 -->"
-    PSSGen: Supports `bit`, `int`, and `string` as *element* in initialization assignment.
-
-!!! Failure "<!-- md:pssgen-unsupported -->"
-    PSSGen: Does not support `bool`, `enum`, `float32`, `float64`, `chandle`, and `struct` as *element* in initialization assignment.
-
 A list can be assigned at declaration; otherwise, it will be initialized to an empty aggregate literal (`{}`).
 ```sv linenums="1"
 list<int    > intList    = {1    , 2    };  //  intList   : {1    , 2    }
@@ -70,6 +90,13 @@ list<bit [8]> byteList   = {8'b01, 8'b10};  //  byteList  : {8'b01, 8'b10}
 list<bool   > boolList   = {false, true };  //  boolList  : {false, true }
 list<string > stringList = {"1"  , "2"  };  //  stringList: {"1"  , "2"  }
 ```
+
+!!! Success "PSSGen: supported *element* types"
+    - <!-- md:pssgen 2.2.0 --> `bit`, `int`, `string`, `enum`
+    - <!-- md:pssgen 3.0.0 --> `bool`, `struct`
+
+!!! Failure "<!-- md:pssgen-unsupported -->"
+    PSSGen: Does not support `float32`, `float64`, and `chandle` as *element*.
 
 ## List Operators {#list-operators}
 | Operator  | Description   |
@@ -92,18 +119,14 @@ list<string > stringList = {"1"  , "2"  };  //  stringList: {"1"  , "2"  }
 | [`push_front(data_type element)`](lists.md#push_front "function void `push_front(data_type element)`")            | Adds the *element* to the beginning of the list. Same as `insert(0, element)`.                                |
 | [&lt;data_type&gt; `pop_back()`](lists.md#pop_back "function &lt;data_type&gt; `pop_back()`")                     | Removes the last *element* from the list and returns it. Same as `delete(size()-1)`.                                       |
 | [`push_back(data_type element)`](lists.md#push_back "function void `push_back(data_type element)`")               | Adds the *element* to the end of the list. Same as `insert(size(), element)`.                               |
+| [string `join(string connector)`](lists.md#join "function string `join(string connector)`")<br><!-- md:lrm 3.0 --> <!-- md:pssgen-unsupported --> | Returns the *element*s of a list of strings as one string, with *connector* between them. |
+| [string `str_from_chars()`](lists.md#str_from_chars "function string `str_from_chars()`")<br><!-- md:lrm 3.0 --> <!-- md:pssgen-unsupported --> | Returns the string whose character codes are the *element*s of the list. |
 | [set&lt;data_type&gt; `to_set()`](lists.md#to_set "function set&lt;data_type&gt; `to_set()`")                     | Returns all *element*s as a `set`-type value.                                                                       |
-| [`shuffle()`](lists.md#shuffle "function void `shuffle()`")<br><!-- md:pssgen 2.3.0 --> <!-- md:lrm 2.1 -->    | Randomizes the order of the *element*s.                                                                              |
+| [`shuffle()`](lists.md#shuffle "function void `shuffle()`")<br><!-- md:lrm 2.1 --> <!-- md:pssgen 2.3.0 -->    | Randomizes the order of the *element*s.                                                                              |
 
 ---
 
 ## Index operator `[]` {#index}
-!!! Success "<!-- md:pssgen 2.2.0 -->"
-    PSSGen: Supports `bit`, `int`, and `string` as *element* for index operator `[]`.
-
-!!! Failure "<!-- md:pssgen-unsupported -->"
-    PSSGen: Does not support `bool`, `enum`, `float32`, `float64`, `chandle`, and `struct` as *element* for index operator `[]`.
-
 Used to access a specific *element* of a list by a given *index*, which must be a non-negative integer.
 ```sv linenums="1"
 list<int> intList = {1, 2, 3};
@@ -117,13 +140,25 @@ int intVal = intList[9];    //  ILLEGAL (1)
 !!! Warning
     *Index* should be smaller than `size()` of the list.
 
-## Assignment operator `=` {#assignment}
-!!! Success "<!-- md:pssgen 2.2.0 -->"
-    PSSGen: Supports `bit`, `int`, and `string` as *element* for assignment operator `=`.
+!!! Success "PSSGen: supported *element* types"
+    - <!-- md:pssgen 2.2.0 --> `bit`, `int`, `string`, `enum`
+    - <!-- md:pssgen 3.0.0 --> `bool`, `struct`
 
 !!! Failure "<!-- md:pssgen-unsupported -->"
-    PSSGen: Does not support `bool`, `enum`, `float32`, `float64`, `chandle`, and `struct` as *element* for assignment operator `=`.
+    PSSGen: Does not support `float32`, `float64`, and `chandle` as *element*.
 
+### Nested lists {#index_nested}
+<!-- md:pssgen 3.1.0 -->
+
+Each *index* selects an *element* of the collection that the *index*es before it select.
+```sv linenums="1"
+list<list<int>> nestedList = {{1, 2}, {3}};
+
+int intVal = nestedList[0][1];  //  intVal: 0 -> 2
+nestedList[1].push_back(5);     //  nestedList: {{1, 2}, {3}} -> {{1, 2}, {3, 5}}
+```
+
+## Assignment operator `=` {#assignment}
 Creates a copy of the `list`-type expression on the RHS and assigns it to the list on the LHS.
 ```sv linenums="1"
 list<int> intList = {1, 2, 3};
@@ -133,6 +168,13 @@ intList = {2, 3, 4};        //  intList: {1, 2, 3} -> {2, 3, 4}
 
 ???+ Note
     Operators that modify contents can only be used within an `exec` block or a native `function`.
+
+!!! Success "PSSGen: supported *element* types"
+    - <!-- md:pssgen 2.2.0 --> `bit`, `int`, `string`, `enum`
+    - <!-- md:pssgen 3.0.0 --> `bool`, `struct`
+
+!!! Failure "<!-- md:pssgen-unsupported -->"
+    PSSGen: Does not support `float32`, `float64`, and `chandle` as *element*.
 
 ## Equality operator `==` {#equality}
 <!-- md:pssgen 2.2.0 -->
@@ -284,12 +326,6 @@ int intVal = intList.delete(5);     //  ILLEGAL (1)
     Methods that modify contents can only be used within an `exec` block or a native `function`.
 
 ## function void `insert(index, element)` {#insert}
-!!! Success "<!-- md:pssgen 2.2.0 -->"
-    PSSGen: Supports `bit`, `int`, and `string` as *element* of `insert()`.
-
-!!! Failure "<!-- md:pssgen-unsupported -->"
-    PSSGen: Does not support `bool`, `enum`, `float32`, `float64`, `chandle`, and `struct` as *element* of `insert()`.
-
 Adds the *element* at the specified *index*, and all *element*s at and beyond the *index* are moved by one.
 ```sv linenums="1"
 list<int> intList = {1, 2, 3};
@@ -309,6 +345,14 @@ intList.insert(0, "1");             //  ILLEGAL (2)
 ???+ Note
     Methods that modify contents can only be used within an `exec` block or a native `function`.
 
+!!! Success "PSSGen: supported *element* types"
+    - <!-- md:pssgen 2.2.0 --> `bit`, `int`, `string`
+    - <!-- md:pssgen 3.0.0 --> `bool`, `struct`
+    - <!-- md:pssgen 3.1.0 --> `enum`
+
+!!! Failure "<!-- md:pssgen-unsupported -->"
+    PSSGen: Does not support `float32`, `float64`, and `chandle` as *element*.
+
 ## function &lt;data_type&gt; `pop_front()` {#pop_front}
 <!-- md:pssgen 2.2.0 -->
 
@@ -323,12 +367,6 @@ int intVal = intList.pop_front();   //  intVal: 0 -> 1; intList: {1, 2, 3} -> {2
     Methods that modify contents can only be used within an `exec` block or a native `function`.
 
 ## function void `push_front(element)` {#push_front}
-!!! Success "<!-- md:pssgen 2.2.0 -->"
-    PSSGen: Supports `bit`, `int`, and `string` as *element* of `push_front()`.
-
-!!! Failure "<!-- md:pssgen-unsupported -->"
-    PSSGen: Does not support `bool`, `enum`, `float32`, `float64`, `chandle`, and `struct` as *element* of `push_front()`.
-
 Adds the *element* to the beginning of the list. Same as `insert(0, element)`.
 ```sv linenums="1"
 list<int> intList = {1, 2, 3};
@@ -338,6 +376,14 @@ intList.push_front(4);              //  intList: {1, 2, 3} -> {4, 1, 2, 3}
 
 ???+ Note
     Methods that modify contents can only be used within an `exec` block or a native `function`.
+
+!!! Success "PSSGen: supported *element* types"
+    - <!-- md:pssgen 2.2.0 --> `bit`, `int`, `string`
+    - <!-- md:pssgen 3.0.0 --> `bool`, `struct`
+    - <!-- md:pssgen 3.1.0 --> `enum`
+
+!!! Failure "<!-- md:pssgen-unsupported -->"
+    PSSGen: Does not support `float32`, `float64`, and `chandle` as *element*.
 
 ## function &lt;data_type&gt; `pop_back()` {#pop_back}
 <!-- md:pssgen 2.2.0 -->
@@ -353,12 +399,6 @@ int intVal = intList.pop_back();    //  intVal: 0 -> 3; intList: {1, 2, 3} -> {1
     Methods that modify contents can only be used within an `exec` block or a native `function`.
 
 ## function void `push_back(element)` {#push_back}
-!!! Success "<!-- md:pssgen 2.2.0 -->"
-    PSSGen: Supports `bit`, `int`, and `string` as *element* of `push_back()`.
-
-!!! Failure "<!-- md:pssgen-unsupported -->"
-    PSSGen: Does not support `bool`, `enum`, `float32`, `float64`, `chandle`, and `struct` as *element* of `push_back()`.
-
 Adds the *element* to the end of the list. Same as `insert(size(), element)`.
 ```sv linenums="1"
 list<int> intList = {1, 2, 3};
@@ -368,6 +408,43 @@ intList.push_back(4);               //  intList: {1, 2, 3} -> {1, 2, 3, 4}
 
 ???+ Note
     Methods that modify contents can only be used within an `exec` block or a native `function`.
+
+!!! Success "PSSGen: supported *element* types"
+    - <!-- md:pssgen 2.2.0 --> `bit`, `int`, `string`
+    - <!-- md:pssgen 3.0.0 --> `bool`, `struct`
+    - <!-- md:pssgen 3.1.0 --> `enum`
+
+!!! Failure "<!-- md:pssgen-unsupported -->"
+    PSSGen: Does not support `float32`, `float64`, and `chandle` as *element*.
+
+## function string `join(connector)` {#join}
+<!-- md:lrm 3.0 -->
+<!-- md:pssgen-unsupported -->
+
+Concatenates the *element*s of a list of strings, with *connector* between them, and returns the resulting string. An empty list gives an empty string.
+```sv linenums="1"
+list<string> stringVals = {"a", "b", "c"};
+
+string path = stringVals.join("/");     //  path: "" -> "a/b/c"
+string word = stringVals.join("");      //  word: "" -> "abc"
+```
+
+!!! Warning
+    `join()` applies only to a list of `string`.
+
+## function string `str_from_chars()` {#str_from_chars}
+<!-- md:lrm 3.0 -->
+<!-- md:pssgen-unsupported -->
+
+Returns the string whose character (ASCII) codes are the *element*s of the list, in the same order. Each *element* is implicitly cast to 8 bits.
+```sv linenums="1"
+list<bit [8]> charCodes = {0x50, 0x53, 0x53};
+
+string name = charCodes.str_from_chars();   //  name: "" -> "PSS"
+```
+
+!!! Warning
+    `str_from_chars()` applies only to a list of an integer type (e.g., `int` or `bit`).
 
 ## function set&lt;data_type&gt; `to_set()` {#to_set}
 <!-- md:pssgen 2.2.0 -->
@@ -380,8 +457,8 @@ set<int> intSet = intList.to_set(); //  intSet: {} -> {1, 2}
 ```
 
 ## function void `shuffle()` {#shuffle}
-<!-- md:pssgen 2.3.0 -->
 <!-- md:lrm 2.1 -->
+<!-- md:pssgen 2.3.0 -->
 
 Randomizes the order of the *element*s.
 ```sv linenums="1"

@@ -1,6 +1,6 @@
 ---
 title: Set
-description: PSSv3.1/7.9.5 Sets
+description: LRM 3.1 §7.9.5 Sets
 ---
 
 # Set {#set}
@@ -15,9 +15,6 @@ description: PSSv3.1/7.9.5 Sets
 
 ## Declarations {#declarations}
 <!-- md:pssgen 2.2.0 -->
-
-!!! Failure "<!-- md:pssgen-unsupported -->"
-    PSSGen: Does not support `chandle` as *data_type*.
 
 A set can be declared with the following syntax:<br>
 > set&lt;*data_type*&gt; *identifier*
@@ -38,13 +35,10 @@ enum eSTR2NUM {
 };
 ```
 
-## Initialization Assignment {#initialization-assignment}
-!!! Success "<!-- md:pssgen 2.2.0 -->"
-    PSSGen: Supports `bit`, `int`, and `string` as *element* in initialization assignment.
-
 !!! Failure "<!-- md:pssgen-unsupported -->"
-    PSSGen: Does not support `bool`, `enum`, `float32`, `float64`, `chandle`, and `struct` as *element* in initialization assignment.
+    PSSGen: Does not support `chandle` as *data_type*. A set of `float32` or `float64` can be declared, but adding an *element* to it is an error.
 
+## Initialization Assignment {#initialization-assignment}
 A set can be assigned at declaration; otherwise, it will be initialized to an empty aggregate literal (`{}`).
 ```sv linenums="1"
 set<bit [4] > nibbleSet = {4'b0001, 4'b0010};
@@ -61,6 +55,14 @@ enum eSTR2NUM {
     ZERO, ONE, TWO
 };
 ```
+
+!!! Success "PSSGen: supported *element* types"
+    - <!-- md:pssgen 2.2.0 --> `bit`, `int`, `string`
+    - <!-- md:pssgen 3.0.0 --> `bool`, `struct`
+    - <!-- md:pssgen 3.1.0 --> `enum`
+
+!!! Failure "<!-- md:pssgen-unsupported -->"
+    PSSGen: Does not support `float32`, `float64`, and `chandle` as *element*.
 
 ## Set Operators {#set-operators}
 | Operator                                              | Description                                                                                       |
@@ -83,12 +85,6 @@ enum eSTR2NUM {
 ---
 
 ## Assignment operator `=` {#assignment}
-!!! Success "<!-- md:pssgen 2.2.0 -->"
-    PSSGen: Supports `bit`, `int`, and `string` as *element* for assignment operator `=`.
-
-!!! Failure "<!-- md:pssgen-unsupported -->"
-    PSSGen: Does not support `bool`, `enum`, `float32`, `float64`, `chandle`, and `struct` as *element* for assignment operator `=`.
-
 Creates a copy of the `set`-type expression on the RHS and assigns it to the set on the LHS.
 Duplicate *element*s in the RHS will be merged automatically and appear only once in the set.
 ```sv linenums="1"
@@ -102,6 +98,14 @@ intSet = {3, 3, 4}; //  intSet: {1, 2} -> {3, 4} (1)
 
 ???+ Note
     Operators that modify contents can only be used within an `exec` block or a native `function`.
+
+!!! Success "PSSGen: supported *element* types"
+    - <!-- md:pssgen 2.2.0 --> `bit`, `int`, `string`
+    - <!-- md:pssgen 3.0.0 --> `bool`, `struct`
+    - <!-- md:pssgen 3.1.0 --> `enum`
+
+!!! Failure "<!-- md:pssgen-unsupported -->"
+    PSSGen: Does not support `float32`, `float64`, and `chandle` as *element*.
 
 ## Equality operator `==` {#equality}
 <!-- md:pssgen 2.2.0 -->
@@ -156,9 +160,6 @@ if (set_0 != set_3) bitVal_3 = 1;   //  ILLEGAL (4)
 ## Set membership operator `in` {#in}
 <!-- md:pssgen 2.2.0 -->
 
-!!! Failure "<!-- md:pssgen-unsupported -->"
-    PSSGen: Does not support `float32`, `float64`, and `chandle` as *element*.
-
 Evaluates to **true** if the *element* on the LHS of `in` exists in the set.
 ```sv linenums="1"
 set<int> intSet = {1, 2};
@@ -173,6 +174,9 @@ if ("1" in intSet) bitVal_2 = 1;    //  ILLEGAL (1)
 
 !!! Warning
     The *data_type* of the *element* on the LHS of `in` should be the **SAME** as that of the set's *element* on the RHS of `in`.
+
+!!! Failure "<!-- md:pssgen-unsupported -->"
+    PSSGen: Does not support `float32`, `float64`, and `chandle` as *element*.
 
 ## `foreach` statement {#foreach}
 <!-- md:pssgen 2.2.0 -->
@@ -245,12 +249,6 @@ intSet.delete("1"); //  ILLEGAL (2)
     Methods that modify contents can only be used within an `exec` block or a native `function`.
 
 ## function void `insert(data_type element)` {#insert}
-!!! Success "<!-- md:pssgen 2.2.0 -->"
-    PSSGen: Supports `bit`, `int`, and `string` as *element* of `insert()`.
-
-!!! Failure "<!-- md:pssgen-unsupported -->"
-    PSSGen: Does not support `bool`, `enum`, `float32`, `float64`, `chandle`, and `struct` as *element* of `insert()`.
-
 Adds the *element* to the set.
 ```sv linenums="1"
 set<int> intSet = {1, 2};
@@ -265,12 +263,20 @@ intSet.insert("4"); //  ILLEGAL (1)
 ???+ Note
     Methods that modify contents can only be used within an `exec` block or a native `function`.
 
+!!! Success "PSSGen: supported *element* types"
+    - <!-- md:pssgen 2.2.0 --> `bit`, `int`, `string`
+    - <!-- md:pssgen 3.0.0 --> `bool`, `struct`
+    - <!-- md:pssgen 3.1.0 --> `enum`
+
+!!! Failure "<!-- md:pssgen-unsupported -->"
+    PSSGen: Does not support `float32`, `float64`, and `chandle` as *element*.
+
 ## function list&lt;data_type&gt; `to_list()` {#to_list}
 <!-- md:pssgen 2.2.0 -->
 
-Returns all *element*s as a `list`-type value.
+Returns all *element*s as a `list`-type value, in an arbitrary order.
 ```sv linenums="1"
 set<int> intSet = {1, 2};
 
-list<int> intList = intSet.to_list();   //  intList: {} -> {1, 2}
+list<int> intList = intSet.to_list();   //  intList: {} -> {1, 2} or {2, 1}
 ```

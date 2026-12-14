@@ -21,20 +21,21 @@ cookbook are tested with PSSGen.
 ## Symbols {#symbol}
 
 ### <!-- md:lrm *x*.*y* --> - LRM: Minimum version v*x*.*y*
-PSS has several revisions; this cookbook covers version 2.0 (PSSv2.0) and later.
-A feature introduced after PSSv2.0 is marked with this badge and the LRM version that
+PSS has several revisions; this cookbook covers LRM 2.0 and later.
+A feature introduced after LRM 2.0 is marked with this badge and the LRM version that
 introduced it.
 
 ### <!-- md:pssgen *x*.*y*.*z* --> - PSSGen: Minimum version v*x*.*y*.*z*
 A feature supported by PSSGen is marked with this badge and the first PSSGen version
-that supports it.
+that supports it. When a feature carries several version badges, the later versions extend
+the support, e.g., to more *element* types; the text next to each badge says what was added.
 
 ### <!-- md:pssgen-unsupported --> - PSSGen: Not supported yet
 A feature that PSSGen does **not** support yet is marked with this badge.
 
 ## External references {#reference}
 - AndesTech PSS Generator: [PSSGen](https://github.com/andestech/pss-gen)
-- LRM 3.1: [PSS 3.1 Language Reference Manual](https://www.accellera.org/images/downloads/standards/pss/Portable_Test_Stimulus_Standard_v3.1.pdf)
-- LRM 3.0: [PSS 3.0 Language Reference Manual](https://www.accellera.org/images/downloads/standards/pss/Portable_Test_Stimulus_Standard_v3.0.pdf)
-- LRM 2.1: [PSS 2.1 Language Reference Manual](https://www.accellera.org/images/downloads/standards/pss/Portable_Test_Stimulus_Standard_v2.1.pdf)
-- LRM 2.0: [PSS 2.0 Language Reference Manual](https://www.accellera.org/images/downloads/standards/Portable_Test_Stimulus_Standard_v20.pdf)
+- LRM 3.1: [PSS Language Reference Manual](https://www.accellera.org/images/downloads/standards/pss/Portable_Test_Stimulus_Standard_v3.1.pdf)
+- LRM 3.0: [PSS Language Reference Manual](https://www.accellera.org/images/downloads/standards/pss/Portable_Test_Stimulus_Standard_v3.0.pdf)
+- LRM 2.1: [PSS Language Reference Manual](https://www.accellera.org/images/downloads/standards/pss/Portable_Test_Stimulus_Standard_v2.1.pdf)
+- LRM 2.0: [PSS Language Reference Manual](https://www.accellera.org/images/downloads/standards/Portable_Test_Stimulus_Standard_v20.pdf)
