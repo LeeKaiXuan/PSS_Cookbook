@@ -26,6 +26,7 @@ nav = [
     { "Literals" = [
       { "Integer" = "reference/literals/integer.md" },
       { "Floating Point" = "reference/literals/floating-point.md" },
+      { "String" = "reference/literals/string.md" },
     ] },
     { "Data Types" = [
       "reference/data-types/index.md",
