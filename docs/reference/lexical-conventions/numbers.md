@@ -14,7 +14,7 @@ An integer constant is written in one of five forms: four unsized forms, told ap
 prefix, and the based form, which can also state a size and signedness (LRM 3.1 §4.6.1).
 
 | Form | Example | Value | Signedness |
-| :--- | :------ | ----: | :--------- |
+| :--- | :------ | :---- | :--------- |
 | [Decimal](#decimal-numbers) | `123` | 123 | signed |
 | [Hexadecimal](#hexadecimal-numbers) | `0xFF` | 255 | unsigned |
 | [Octal](#octal-numbers) | `017` | 15 | signed |
@@ -135,8 +135,8 @@ size is sign-extended: it is padded with the left-most bit of its digits.
 ```sv linenums="1"
 int [16] negVal  = 4'sb1010;  //  negVal : 0 -> -6
 int [16] posVal  = 8'sd5;     //  posVal : 0 -> 5
-int [16] extVal  = 8'shF;     //  extVal : 0 -> -1 (4'hF has left-most bit 1, padded to 8'hFF)
-int [16] zeroVal = 8'hF;      //  zeroVal: 0 -> 15 (unsigned, padded with zeros to 8'h0F)
+int [16] extVal  = 8'shF;     //  extVal : 0 -> -1 (padded with 1s to 8'hFF)
+int [16] zeroVal = 8'hF;      //  zeroVal: 0 -> 15 (padded with 0s to 8'h0F)
 ```
 
 !!! warning "Sign extension of the digits"
