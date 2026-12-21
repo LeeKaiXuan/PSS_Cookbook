@@ -22,7 +22,7 @@ prefix, and the based form, which can also state a size and signedness (LRM 3.1 
 | [Based](#based-numbers) | `8'hFF`, `4'sb1010` | 255, -6 | unsigned, unless `s` follows the apostrophe |
 
 ### Decimal {#decimal-numbers}
-<!-- PSSGEN:t01 -->
+<!-- md:pssgen 1.0.0 -->
 
 A decimal number starts with a digit `1` to `9`, followed by digits `0` to `9`.
 
@@ -31,7 +31,7 @@ int intVal = 123;   //  intVal: 0 -> 123
 ```
 
 ### Hexadecimal {#hexadecimal-numbers}
-<!-- PSSGEN:t02 -->
+<!-- md:pssgen 1.0.0 -->
 
 A hexadecimal number starts with `0x` or `0X`, followed by digits `0` to `9`, `a` to `f`, and
 `A` to `F`. The case of the prefix and the digits does not matter.
@@ -41,8 +41,12 @@ bit [32] wordVal = 0xFF;    //  wordVal: 0 -> 255
 bit [32] wordAlt = 0XfF;    //  wordAlt: 0 -> 255
 ```
 
+!!! Success "PSSGen: supported prefixes"
+    - <!-- md:pssgen 1.0.0 --> `0x`
+    - <!-- md:pssgen 2.1.0 --> `0X`
+
 ### Octal {#octal-numbers}
-<!-- PSSGEN:t03 -->
+<!-- md:pssgen 1.0.0 -->
 
 A number that starts with `0` is octal: it may contain only the digits `0` to `7`.
 
@@ -64,7 +68,7 @@ int intAlt = 010;   //  intAlt: 0 -> 8, not 10
 
 ### Binary {#binary-numbers}
 <!-- md:lrm 2.1 -->
-<!-- PSSGEN:t04 -->
+<!-- md:pssgen 2.4.0 -->
 
 A binary number starts with `0b` or `0B`, followed by digits `0` and `1`.
 
@@ -74,7 +78,7 @@ bit [8] byteAlt = 0B1_0;    //  byteAlt: 0 -> 2
 ```
 
 ### Based {#based-numbers}
-<!-- PSSGEN:t05 -->
+<!-- md:pssgen 1.0.0 -->
 
 A based number has up to three tokens:
 
@@ -104,8 +108,11 @@ Without a size, a based number is at least 32 bits wide, like an
     1.  No whitespace is allowed between the apostrophe and the base.
     2.  The size must be a non-zero number.
 
+!!! info "PSSGen"
+    Whitespace between the base and the digits (e.g., `8'h FF`) is accepted since v3.1.0.
+
 #### Size and truncation {#size-and-truncation}
-<!-- PSSGEN:t05-trunc -->
+<!-- md:pssgen 2.4.0 -->
 
 When the digits need more bits than the size, they are truncated from the left. When they need
 fewer, an unsigned number is padded on the left with zeros.
@@ -116,8 +123,11 @@ bit [16] truncDec = 4'd17;    //  truncDec: 0 -> 1  (17 = 5'b10001, truncated to
 bit [16] padHex   = 8'hF;     //  padHex  : 0 -> 15 (padded to 8'h0F)
 ```
 
+!!! info "PSSGen"
+    Before v2.4.0, digits wider than the size are not truncated: `4'hFF` is 255 and `4'd17` is 17.
+
 #### Signed based numbers {#signed-based-numbers}
-<!-- PSSGEN:t07 -->
+<!-- md:pssgen 3.1.0 -->
 
 A based number is unsigned unless the base carries `s`. A signed number that is narrower than its
 size is sign-extended: it is padded with the left-most bit of its digits.
@@ -135,8 +145,12 @@ int [16] zeroVal = 8'hF;      //  zeroVal: 0 -> 15 (unsigned, padded with zeros 
     `8'sh0F`, to get 15. Sign extension is new in LRM 3.1; up to LRM 3.0 a signed number is
     padded with zeros, so `8'shF` is 15.
 
+!!! info "PSSGen"
+    Before v3.1.0, `s` is ignored: a based number is unsigned and padded with zeros, so
+    `4'sb1010` is 10 and `8'shF` is 15.
+
 ### Width of unsized numbers {#width-of-unsized-numbers}
-<!-- PSSGEN:t08 -->
+<!-- md:pssgen 2.4.0 -->
 
 An unsized number is at least 32 bits wide. A value that needs more bits is as wide as needed,
 including a sign bit if the number is signed.
@@ -150,8 +164,15 @@ bit [64] wideDec = 4294967296;     //  wideDec: 0 -> 4294967296  (2**32, signed,
     Up to LRM 3.0, the width of an unsized number is tool-specific, as long as it is at least
     32 bits and wide enough for the value.
 
+!!! info "PSSGen"
+    - An unsized number is 65 bits wide, not 32 bits. The width matters in expressions; see
+      [Negative numbers in expressions](#negative-numbers-in-expressions) and the result width
+      in [Operators and Expressions](../operators/index.md#expression-operators-and-data-types).
+    - In v2.1.0 to v2.3.1_pre, a decimal number above 32 bits (e.g., `4294967296`) becomes `0`
+      without a warning. v1.0.0 and v2.0.0 stop with an exception.
+
 ### Underscores {#underscores}
-<!-- PSSGEN:t09 -->
+<!-- md:pssgen 2.1.0 -->
 
 An underscore (`_`) may appear anywhere in a number except as its first character. It has no
 value and only groups the digits.
@@ -170,7 +191,7 @@ bit [32] deadBeef = 32'hDEAD_BEEF;  //  deadBeef: 0 -> 3735928559
         but an identifier.)
 
 ### Negative numbers in expressions {#negative-numbers-in-expressions}
-<!-- PSSGEN:t10 -->
+<!-- md:pssgen 3.1.0 -->
 
 A minus sign is the unary negation operator, not part of the number. A number without a base is
 signed, so `-12` is negative. A based number without `s` is unsigned, so its negation is a
@@ -184,9 +205,16 @@ intA = -'sd12 / 3;      //  intA: -4
 intA = -4'sd12 / 3;     //  intA: 1 (4'sd12 is 4'b1100, i.e., -4; -(-4) / 3 = 1)
 ```
 
+!!! info "PSSGen"
+    - Since v3.1.0, `-'d12 / 3` gives -1431655770, not 1431655761: an unsized number is 65 bits
+      wide in PSSGen, so the quotient is (2^65^ - 12) / 3, truncated to the 32-bit `intA`. The other
+      three lines match the LRM.
+    - Before v3.1.0, all four lines give -4: a based number is taken as a positive integer, so
+      neither the unsignedness of `'d12` nor the 4-bit size of `4'sd12` applies.
+
 ## Floating-point constants {#floating-point-constants}
 <!-- md:lrm 2.1 -->
-<!-- PSSGEN:t11 -->
+<!-- md:pssgen-unsupported -->
 
 A floating-point constant is written in decimal notation, with a digit on each side of the
 decimal point, or in scientific notation, with `e` or `E` and an optional sign before the exponent
