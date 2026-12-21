@@ -12,6 +12,7 @@ Section numbers follow LRM 3.1; `§` marks a section, so `LRM 3.1 §7.9.3` is se
 
 | LRM section | Page |
 | :---------- | :--- |
+| §4.6 Numbers | [Numbers](lexical-conventions/numbers.md) |
 | §7 Data types | [Data Types](data-types/index.md) |
 | §7.2 Integer types | [Integer Types](data-types/integer-types.md) |
 | §7.9 Collections | [Collections](data-types/collections/index.md) |

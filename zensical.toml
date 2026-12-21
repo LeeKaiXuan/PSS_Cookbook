@@ -23,6 +23,9 @@ nav = [
   { "Support Matrix" = "support-matrix.md" },
   { "Reference" = [
     "reference/index.md",
+    { "Lexical Conventions" = [
+      { "Numbers" = "reference/lexical-conventions/numbers.md" },
+    ] },
     { "Data Types" = [
       "reference/data-types/index.md",
       { "Integer Types" = "reference/data-types/integer-types.md" },
