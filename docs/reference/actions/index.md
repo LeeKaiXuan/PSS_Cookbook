@@ -32,7 +32,7 @@ component pss_top {
 }
 ```
 
-See [Constraints](../constraints/index.md) and the [`exec` block](../procedural/index.md#exec).
+See [Constraints](../constraints/index.md) and [Exec Blocks](../exec/index.md).
 
 ## Compound action {#compound-action}
 <!-- md:pssgen 1.0.0 -->

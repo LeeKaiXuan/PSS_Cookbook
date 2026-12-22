@@ -5,6 +5,8 @@ description: LRM 3.1 §20.7 Procedural constructs
 
 # Procedural Constructs
 
+These statements are used in functions and in [`exec` blocks](../exec/index.md).
+
 ## `return` Statement {#return}
 <!-- md:pssgen 2.0.0 -->
 
@@ -265,37 +267,3 @@ exec body {
     }
 }
 ```
-
-## `exec` Block {#exec}
-<!-- md:pssgen 1.0.0 -->
-
-Contains the statements that run at a given stage of the action, e.g., before the solve (`pre_solve`), after the solve (`post_solve`), or on the target (`body`).
-```sv linenums="1"
-rand bit [4] nibbleVal;
-int intVal;
-
-constraint { nibbleVal == 3; }
-
-exec post_solve {
-    intVal = nibbleVal * 2; //  intVal: 0 -> 6
-}
-
-exec body {
-    int cmd = 0;
-
-    if (intVal > 5) cmd = 10;   //  cmd: 0 -> 10
-    send_cmd(cmd);              //  send_cmd() is an imported function
-}
-```
-
-Instead of statements, a target `exec` block can hold a target template: a string of code in the
-target language, which is copied into the generated test. In a triple-quoted string, each
-`{{expression}}` is replaced by its value (LRM 3.1 §20.5):
-```sv linenums="1"
-exec body ASM = """
-    li a0, {{intVal}}
-""";                            //  generates "li a0, 6"
-```
-
-!!! Failure "<!-- md:pssgen-unsupported -->"
-    PSSGen: Does not support procedural statements in the target block `exec body { ... }`. v3.1.0 reports them, and earlier versions ignore them silently. Use a target-template block instead, `exec body ASM = """...""";`.
