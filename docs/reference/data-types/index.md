@@ -24,7 +24,7 @@ description: LRM 3.1 §7 Data types
 | [`list`](collections/lists.md#list)<br><!-- md:pssgen 2.2.0 -->     | :white_check_mark: When the *element* type is randomizable; the size is not random<br><!-- md:lrm 2.1 --> <!-- md:pssgen 3.1.0 --> |
 | [`map`](collections/maps.md#map)<br><!-- md:pssgen 2.2.0 -->        |                                                                       |
 | [`set`](collections/sets.md#set)<br><!-- md:pssgen 2.2.0 -->        |                                                                       |
-| `struct`<br><!-- md:pssgen 1.0.0 -->                                   | :white_check_mark: Its `rand` fields, which must be of randomizable types    |
+| [`struct`](struct.md#struct)<br><!-- md:pssgen 1.0.0 -->                                   | :white_check_mark: Its `rand` fields, which must be of randomizable types    |
 
 !!! Note "*Aggregate* may be nested."
     A `rand` field may be nested too, e.g., an array of structs. A `rand` array or list needs a randomizable *element* type, but a `rand` struct may contain fields that cannot be randomized, e.g., a `map` or a `set` (LRM 3.1 §7.9.1).
