@@ -48,6 +48,7 @@ nav = [
       { "Bitwise Operators" = "reference/operators/bitwise-operators.md" },
       { "Primary Expressions" = "reference/operators/primary-expressions.md" },
     ] },
+    { "Components" = "reference/components/index.md" },
     { "Actions" = "reference/actions/index.md" },
     { "Activities" = [
       { "Action Scheduling" = "reference/activities/scheduling.md" },
