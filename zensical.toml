@@ -52,6 +52,7 @@ nav = [
       { "Action Attribute Initialization" = "reference/activities/action-attribute-initialization.md" },
       { "Action Handle Array Traversal" = "reference/activities/action-handle-array-traversal.md" },
     ] },
+    { "Constraints" = "reference/constraints/index.md" },
     { "Procedural Constructs" = "reference/procedural/index.md" },
   ] },
   { "Recipes" = [
