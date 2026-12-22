@@ -33,9 +33,9 @@ description: LRM 3.1 §7 Data types
 - `component`
 - `action`
 - `monitor` (added in LRM 3.0)
-- `buffer`
-- `stream`
-- `state`
+- [`buffer`](../flow-objects/index.md#buffer)
+- [`stream`](../flow-objects/index.md#stream)
+- [`state`](../flow-objects/index.md#state)
 - `resource`
 
 !!! info "PSSGen"

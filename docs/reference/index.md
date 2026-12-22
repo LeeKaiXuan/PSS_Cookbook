@@ -31,6 +31,7 @@ Section numbers follow LRM 3.1; `§` marks a section, so `LRM 3.1 §7.9.3` is se
 | §8.6 Primary expressions | [Primary Expressions](operators/primary-expressions.md) |
 | §9.1 Components | [Components](components/index.md) |
 | §9.2 Actions | [Actions](actions/index.md) |
+| §9.3 Flow objects | [Flow Objects](flow-objects/index.md) |
 | §11.3 Action scheduling statements | [Action Scheduling](activities/scheduling.md) |
 | §11.3.1.2 Action attribute initialization | [Action Attribute Initialization](activities/action-attribute-initialization.md) |
 | §11.3.2 Action handle array traversal | [Action Handle Array Traversal](activities/action-handle-array-traversal.md) |

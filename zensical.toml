@@ -50,6 +50,7 @@ nav = [
     ] },
     { "Components" = "reference/components/index.md" },
     { "Actions" = "reference/actions/index.md" },
+    { "Flow Objects" = "reference/flow-objects/index.md" },
     { "Activities" = [
       { "Action Scheduling" = "reference/activities/scheduling.md" },
       { "Activity Control Flow" = "reference/activities/control-flow.md" },
