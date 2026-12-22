@@ -47,6 +47,7 @@ nav = [
       { "Primary Expressions" = "reference/operators/primary-expressions.md" },
     ] },
     { "Activities" = [
+      { "Action Attribute Initialization" = "reference/activities/action-attribute-initialization.md" },
       { "Action Handle Array Traversal" = "reference/activities/action-handle-array-traversal.md" },
     ] },
     { "Procedural Constructs" = "reference/procedural/index.md" },

@@ -27,6 +27,7 @@ Section numbers follow LRM 3.1; `§` marks a section, so `LRM 3.1 §7.9.3` is se
 | §8 Operators and expressions | [Operators and Expressions](operators/index.md) |
 | §8.5.5 Bitwise operators | [Bitwise Operators](operators/bitwise-operators.md) |
 | §8.6 Primary expressions | [Primary Expressions](operators/primary-expressions.md) |
+| §11.3.1.2 Action attribute initialization | [Action Attribute Initialization](activities/action-attribute-initialization.md) |
 | §11.3.2 Action handle array traversal | [Action Handle Array Traversal](activities/action-handle-array-traversal.md) |
 | §20.7 Procedural constructs | [Procedural Constructs](procedural/index.md) |
 
