@@ -5,7 +5,7 @@ description: LRM 3.1 §20.7 Procedural constructs
 
 # Procedural Constructs
 
-These statements are used in functions and in [`exec` blocks](../exec/index.md).
+These statements are used in [functions](../functions/index.md) and in [`exec` blocks](../exec/index.md).
 
 ## `return` Statement {#return}
 <!-- md:pssgen 2.0.0 -->

@@ -184,7 +184,7 @@ component uart_c {
 ## Functions {#component-function}
 <!-- md:pssgen 3.0.0 -->
 
-A function of a component is called with `comp`:
+A [function](../functions/index.md) of a component is called with `comp`:
 
 ```sv linenums="1"
 component uart_c {

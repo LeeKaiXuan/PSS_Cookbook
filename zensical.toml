@@ -58,6 +58,7 @@ nav = [
     ] },
     { "Constraints" = "reference/constraints/index.md" },
     { "Exec Blocks" = "reference/exec/index.md" },
+    { "Functions" = "reference/functions/index.md" },
     { "Procedural Constructs" = "reference/procedural/index.md" },
   ] },
   { "Recipes" = [

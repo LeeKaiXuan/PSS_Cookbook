@@ -37,6 +37,7 @@ Section numbers follow LRM 3.1; `§` marks a section, so `LRM 3.1 §7.9.3` is se
 | §11.4 Activity control flow constructs | [Activity Control Flow](activities/control-flow.md) |
 | §13.1 Algebraic constraints | [Constraints](constraints/index.md) |
 | §20.1 Exec blocks | [Exec Blocks](exec/index.md) |
+| §20.2 Functions | [Functions](functions/index.md) |
 | §20.7 Procedural constructs | [Procedural Constructs](procedural/index.md) |
 
 For task-oriented examples, see [Recipes](../recipes/index.md). For PSSGen support
