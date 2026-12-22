@@ -60,6 +60,7 @@ nav = [
     { "Exec Blocks" = "reference/exec/index.md" },
     { "Functions" = "reference/functions/index.md" },
     { "Procedural Constructs" = "reference/procedural/index.md" },
+    { "Packages" = "reference/packages/index.md" },
   ] },
   { "Recipes" = [
     "recipes/index.md",

@@ -218,7 +218,7 @@ component pss_top {
 }
 ```
 
-A component in a package:
+A component in a [package](../packages/index.md):
 
 ```sv linenums="1"
 package my_pkg {

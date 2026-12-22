@@ -59,6 +59,8 @@ exec post_solve { val = fact(5); }          //  val: 0 -> 120
 ### In a package {#package-function}
 <!-- md:pssgen 2.0.0 -->
 
+See [Packages](../packages/index.md).
+
 ```sv linenums="1"
 package my_pkg {
     function int twice(int x) { return x * 2; }
