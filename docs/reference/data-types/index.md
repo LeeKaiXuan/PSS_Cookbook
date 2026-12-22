@@ -12,7 +12,7 @@ description: LRM 3.1 §7 Data types
 | [`int`](integer-types.md#datatypes_integertypes_integer "integer")<br><!-- md:pssgen 1.0.0 -->  | :white_check_mark: Randomizable   |
 | [`bool`](bool.md#bool "bool")<br><!-- md:pssgen 3.0.0 -->                                        | :white_check_mark: Randomizable   |
 | [`enum`](enum.md#enum "enum")<br><!-- md:pssgen 1.0.0 -->                                        | :white_check_mark: Randomizable   |
-| [`string`](../literals/string.md#string "string")<br><!-- md:pssgen 1.0.0 -->                    | :white_check_mark: Randomizable   |
+| [`string`](string-type.md#string-type "string")<br><!-- md:pssgen 1.0.0 -->                    | :white_check_mark: Randomizable   |
 | [`float32`](../literals/floating-point.md#floating-point "float32")<br><!-- md:lrm 2.1 --> <!-- md:pssgen-unsupported -->  |                                   |
 | [`float64`](../literals/floating-point.md#floating-point "float64")<br><!-- md:lrm 2.1 --> <!-- md:pssgen-unsupported -->  |                                   |
 | `chandle`<br><!-- md:pssgen-unsupported -->                                                  |                                   |

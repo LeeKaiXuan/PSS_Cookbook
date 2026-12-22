@@ -33,6 +33,7 @@ nav = [
       { "Integer Types" = "reference/data-types/integer-types.md" },
       { "Bool" = "reference/data-types/bool.md" },
       { "Enum" = "reference/data-types/enum.md" },
+      { "String Type" = "reference/data-types/string-type.md" },
       { "Collections" = [
         "reference/data-types/collections/index.md",
         { "Arrays" = "reference/data-types/collections/arrays.md" },

@@ -33,8 +33,8 @@ mode_e mode;                                 //  mode: HIGH
 
 !!! info "PSSGen"
     - Before v3.0.0, an uninitialized enum variable is an error (`INTVAR-0001`).
-    - Since v3.0.0, duplicate values are accepted without an error, also when an implicit value
-      repeats one (`{ A = 1, B = 0, C }`), and the two items compare equal.
+    - Duplicate values are accepted without an error since v3.0.0, and since v2.4.0 when an implicit
+      value repeats one (`{ A = 1, B = 0, C }`). The two items compare equal.
 
 ## Base type {#enum-base-type}
 <!-- md:lrm 2.1 --> <!-- md:pssgen-unsupported -->

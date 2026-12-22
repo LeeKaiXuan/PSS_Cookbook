@@ -19,6 +19,7 @@ Section numbers follow LRM 3.1; `§` marks a section, so `LRM 3.1 §7.9.3` is se
 | §7.2 Integer types | [Integer Types](data-types/integer-types.md) |
 | §7.4 Booleans | [Bool](data-types/bool.md) |
 | §7.5 Enumeration types | [Enum](data-types/enum.md) |
+| §7.6 Strings | [String Type](data-types/string-type.md) |
 | §7.9 Collections | [Collections](data-types/collections/index.md) |
 | §7.9.2 Arrays | [Arrays](data-types/collections/arrays.md) |
 | §7.9.3 Lists | [Lists](data-types/collections/lists.md) |
