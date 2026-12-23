@@ -87,7 +87,14 @@ action top {
 ```
 
 !!! info "PSSGen"
-    - Without `bind`, a reader gets the object of the last writer.
+    - Without `bind`, a reader usually gets the object of the last writer. If the activity runs the same
+      handles in a loop, it can be an older one.
+    - With `bind` in a loop, e.g., `repeat (3) { w; r; bind w.dst r.src; }`, every round gets the same
+      values. Put `w`, `r` and `bind` in an action of their own, and repeat this action.
+    - With `bind`, or if the tool adds the writer, the `rand` fields of the object are chosen again after
+      the `post_solve` of the writer. A value that `post_solve` calculates from them, e.g., a checksum, is
+      then wrong, and there is no error (v3.1.1). Use a constraint in the object instead:
+      `constraint sum == a + b;`.
     - A constraint on a reader, e.g., `do read with { src.size == 9; };`, does not change the writer
       before it. If the value does not fit, one more writer is added. Put the constraint on the writer.
 

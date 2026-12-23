@@ -5,18 +5,38 @@ description: PSS Cookbook
 
 # Portable Test and Stimulus Standard (PSS) Cookbook
 
-This cookbook summarizes the PSS Language Reference Manual (LRM) and adds examples and
-tips that the LRM does not cover. [AndesTech](https://github.com/andestech "Andes Technology")
-develops PSSGen, an open-source and free PSS generator, and most examples in this
-cookbook are tested with PSSGen.
+PSS is a language for describing tests. You write what a test can do and which values are allowed. A
+tool chooses the values and the order, and writes the test:
+
+<div class="flow">
+<p>From one PSS model to many tests</p>
+<ol>
+<li>PSS model<small>you write it once</small></li>
+<li class="flow-tool">PSS tool<small>chooses values and order</small></li>
+<li>Generated test<small>SystemVerilog, C or assembly</small></li>
+<li>Run it<small>simulator, FPGA or chip</small></li>
+</ol>
+</div>
+
+Unlike a SystemVerilog random test, the model does not depend on the testbench, so the same model can
+make tests for a simulator and for a real chip.
+
+**New to PSS?** Start with [Getting Started](learn/getting-started.md): seven
+short pages, from the first file to a complete test.
 
 ## How this cookbook is organized
 
 | Section | Use it when you want to |
 | :------ | :---------------------- |
+| [Learn PSS](learn/getting-started.md) | Learn the language step by step, with examples that you can run |
 | [Reference](reference/index.md) | Look up what a construct is, its syntax, and its semantics, ordered by LRM chapter |
 | [Recipes](recipes/index.md) | Solve a concrete modeling problem with a tested pattern |
 | [Support Matrix](support-matrix.md) | Check which features PSSGen supports, and since which version |
+
+This cookbook summarizes the PSS Language Reference Manual (LRM) and adds examples and
+tips that the LRM does not cover. [AndesTech](https://github.com/andestech "Andes Technology")
+develops PSSGen, an open-source and free PSS generator. Examples of features that PSSGen supports
+are tested with it.
 
 ## Symbols {#symbol}
 

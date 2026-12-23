@@ -20,7 +20,15 @@ includes/
 
 nav = [
   { "Home" = "index.md" },
-  { "Support Matrix" = "support-matrix.md" },
+  { "Learn PSS" = [
+    { "Getting Started" = "learn/getting-started.md" },
+    { "Random Values" = "learn/random.md" },
+    { "Activities" = "learn/activity.md" },
+    { "Components" = "learn/components.md" },
+    { "Functions" = "learn/functions.md" },
+    { "Pass Data" = "learn/data.md" },
+    { "Complete Example" = "learn/complete.md" },
+  ] },
   { "Reference" = [
     "reference/index.md",
     { "Literals" = [
@@ -75,6 +83,7 @@ nav = [
     { "Iterate over a Literal Sequence" = "recipes/iterate-literal-sequence.md" },
     { "Avoid Overflow when Left-Shifting" = "recipes/avoid-shift-overflow.md" },
   ] },
+  { "Support Matrix" = "support-matrix.md" },
 ]
 
 [project.theme]

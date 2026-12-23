@@ -1,7 +1,10 @@
 # Contributing
 
-The cookbook has two kinds of pages:
+The cookbook has three kinds of pages:
 
+- **Learn** (`docs/learn/`): a tutorial for beginners, read in order. Every example is a complete file
+  that PSSGen can run, followed by the command and the real output. Keep it to the features that a
+  beginner needs, and link to the reference for the rest.
 - **Reference** (`docs/reference/`): what a construct *is*. One page per LRM topic,
   placed under the directory of its LRM chapter. It states syntax and semantics, with
   short examples that show the effect of each operation.
