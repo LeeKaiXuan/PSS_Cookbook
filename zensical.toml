@@ -65,6 +65,7 @@ nav = [
     { "Functions" = "reference/functions/index.md" },
     { "Procedural Constructs" = "reference/procedural/index.md" },
     { "Packages" = "reference/packages/index.md" },
+    { "Conditional Compilation" = "reference/compile-if/index.md" },
   ] },
   { "Recipes" = [
     "recipes/index.md",
