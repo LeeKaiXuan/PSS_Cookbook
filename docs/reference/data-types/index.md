@@ -36,7 +36,7 @@ description: LRM 3.1 §7 Data types
 - [`buffer`](../flow-objects/index.md#buffer)
 - [`stream`](../flow-objects/index.md#stream)
 - [`state`](../flow-objects/index.md#state)
-- `resource`
+- [`resource`](../resource-objects/index.md#resource-object)
 
 !!! info "PSSGen"
     The following are not supported:
