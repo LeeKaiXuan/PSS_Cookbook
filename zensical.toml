@@ -42,6 +42,8 @@ nav = [
         { "Maps" = "reference/data-types/collections/maps.md" },
         { "Sets" = "reference/data-types/collections/sets.md" },
       ] },
+      { "Typedef" = "reference/data-types/typedef.md" },
+      { "Type Conversion" = "reference/data-types/conversion.md" },
     ] },
     { "Operators and Expressions" = [
       "reference/operators/index.md",

@@ -26,6 +26,8 @@ Section numbers follow LRM 3.1; `§` marks a section, so `LRM 3.1 §7.9.3` is se
 | §7.9.3 Lists | [Lists](data-types/collections/lists.md) |
 | §7.9.4 Maps | [Maps](data-types/collections/maps.md) |
 | §7.9.5 Sets | [Sets](data-types/collections/sets.md) |
+| §7.11 User-defined data types | [Typedef](data-types/typedef.md) |
+| §7.12 Data type conversion | [Type Conversion](data-types/conversion.md) |
 | §8 Operators and expressions | [Operators and Expressions](operators/index.md) |
 | §8.5.5 Bitwise operators | [Bitwise Operators](operators/bitwise-operators.md) |
 | §8.6 Primary expressions | [Primary Expressions](operators/primary-expressions.md) |
