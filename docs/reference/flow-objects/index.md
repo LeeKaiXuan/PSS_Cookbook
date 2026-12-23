@@ -90,7 +90,8 @@ action top {
     - Without `bind`, a reader usually gets the object of the last writer. If the activity runs the same
       handles in a loop, it can be an older one.
     - With `bind` in a loop, e.g., `repeat (3) { w; r; bind w.dst r.src; }`, every round gets the same
-      values. Put `w`, `r` and `bind` in an action of their own, and repeat this action.
+      values, even if a `with` asks for another value in each round, and there is no error (v3.1.1).
+      Put `w`, `r` and `bind` in an action of their own, and repeat this action.
     - With `bind`, or if the tool adds the writer, the `rand` fields of the object are chosen again after
       the `post_solve` of the writer. A value that `post_solve` calculates from them, e.g., a checksum, is
       then wrong, and there is no error (v3.1.1). Use a constraint in the object instead:
