@@ -26,7 +26,7 @@ buffer data_b {
 
 component pss_top {
     pool data_b data_p;    //  holds the objects
-    bind data_p *;         //  for all the actions in the component
+    bind data_p *;         //  for all the actions, also in sub-components
 
     action write { output data_b dst; }
     action read  { input  data_b src; }
@@ -222,14 +222,14 @@ state power_s {
 
 Actions can exchange an object only if both fields are bound to the same pool (LRM 3.1 §13.4.5).
 
-For the actions of sub-components:
+Only for the actions of some sub-components:
 
 ```sv linenums="1"
 component pss_top {
-    uart_c uart0, uart1;
+    uart_c uart0, uart1, uart2;
 
     pool data_b data_p;
-    bind data_p {uart0.*, uart1.*};
+    bind data_p {uart0.*, uart1.*};    //  not uart2
 }
 ```
 
@@ -244,6 +244,8 @@ component pss_top {
     bind rx_p {receive.dst, read.src};
 }
 ```
+
+If a component and its sub-component both `bind` with `*`, the upper component wins.
 
 ## Illegal flow objects {#flow-illegal}
 

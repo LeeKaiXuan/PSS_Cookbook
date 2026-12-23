@@ -16,7 +16,8 @@ component uart_c {
 }
 ```
 
-The root component is `pss_top`. It is created automatically (LRM 3.1 §9.1).
+The tool creates one instance of the root component, `pss_top`, and everything in it. A tool may let
+you choose another root (LRM 3.1 §9.1.4).
 
 ## Instances {#component-instance}
 <!-- md:pssgen 1.0.0 -->
@@ -372,7 +373,8 @@ component uart_c {
     6.  Use `comp.id`.
     7.  A `static const` is read without `comp`.
     8.  A pure component can only have `static const` fields.
-    9.  A pure component cannot have actions, `exec` blocks or instances of other components.
+    9.  A pure component cannot have actions, `exec` blocks or instances of components that are not
+        pure.
 
 !!! info "PSSGen"
     - (2), (8) and (9) are accepted without an error.

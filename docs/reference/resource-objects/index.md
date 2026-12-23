@@ -27,7 +27,7 @@ resource chan_r {
 
 component pss_top {
     pool [2] chan_r chan_p;    //  2 channels
-    bind chan_p *;             //  for all the actions in the component
+    bind chan_p *;             //  for all the actions, also in sub-components
 
     action copy { lock chan_r chan; }
 

@@ -228,7 +228,7 @@ component pss_top {
 <!-- md:pssgen-unsupported -->
 
 Replaces an action of the base component. An activity that names the base action runs the one of the
-actual component (LRM 3.1 §9.2.2).
+actual component. The new action inherits from the one it replaces (LRM 3.1 §9.2.2).
 
 ```sv linenums="1"
 component base_c {

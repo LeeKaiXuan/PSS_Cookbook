@@ -125,7 +125,7 @@ action top {
 Runs after `post_solve`, when the executor and the memory addresses are known.
 
 ```sv linenums="1"
-exec pre_body { addr = addr_value_solve(claim); }
+exec pre_body { addr = addr_value_solve(make_handle_from_claim(claim)); }
 ```
 
 ## `body` {#exec-body}
