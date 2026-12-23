@@ -31,6 +31,7 @@ nav = [
   ] },
   { "Reference" = [
     "reference/index.md",
+    { "Cheat Sheet" = "reference/cheat-sheet.md" },
     { "Literals" = [
       { "Integer" = "reference/literals/integer.md" },
       { "Floating Point" = "reference/literals/floating-point.md" },

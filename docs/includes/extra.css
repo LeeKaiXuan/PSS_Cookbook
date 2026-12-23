@@ -19,6 +19,7 @@
 /* Support badges rendered by hooks/badges.py (layout follows Material's own badges). */
 .md-typeset .mdx-badge {
   font-size: .85em;
+  white-space: nowrap;
 }
 
 .md-typeset .mdx-badge__icon {
@@ -97,4 +98,9 @@
 .md-typeset .flow > ol > .flow-tool {
   border-style: dashed;
   border-color: var(--md-default-fg-color--light);
+}
+
+/* Cheat sheet: many short rows */
+.md-typeset .cheat-sheet table:not([class]) :is(th, td) {
+  padding: .3em .8em;
 }

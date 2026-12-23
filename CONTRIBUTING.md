@@ -7,7 +7,9 @@ The cookbook has three kinds of pages:
   beginner needs, and link to the reference for the rest.
 - **Reference** (`docs/reference/`): what a construct *is*. One page per LRM topic,
   placed under the directory of its LRM chapter. It states syntax and semantics, with
-  short examples that show the effect of each operation.
+  short examples that show the effect of each operation. Add its syntax and its keywords to the
+  [Cheat Sheet](docs/reference/cheat-sheet.md), and move its row in `docs/reference/index.md` out of
+  "Not covered yet".
 - **Recipe** (`docs/recipes/`): how to *solve* one modeling problem. It links back to the
   reference sections it relies on.
 
@@ -75,6 +77,7 @@ Write badges as shortcodes; `extensions/pss_badges.py` renders them and collects
 | `<!-- md:lrm 2.1 -->` | The feature was introduced in LRM 2.1 (omit for 2.0 features) |
 | `<!-- md:pssgen 2.2.0 -->` | PSSGen supports the feature since v2.2.0 |
 | `<!-- md:pssgen-unsupported -->` | PSSGen does not support the feature yet |
+| `<!-- md:support -->` | In a table row: the badges directly under the heading that the first link of the row points to |
 
 - Put the badge on the line below the heading it describes. A badge belongs to the
   nearest heading above it.
@@ -133,7 +136,7 @@ zensical build --clean --strict
 The build must report "No issues found". CI deploys with the same command: a broken link
 or missing anchor (strict validation) or a badge error (unknown shortcode, badge under a
 heading without an anchor) stops the deployment. `--clean` also regenerates the support
-matrix, which incremental builds leave stale.
+matrix and the badges of the cheat sheet, which incremental builds leave stale.
 
 ## Commit messages
 
