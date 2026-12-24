@@ -86,6 +86,8 @@ Write badges as shortcodes; `extensions/pss_badges.py` renders them and collects
 - **A heading that carries a badge needs an explicit anchor**, `## Title {#anchor}`. The
   support matrix links to it, and other pages may already link to it, so never rename an
   existing anchor. A badge under a heading without an anchor fails the build.
+- Outside links use the anchors too. If a section goes away, put its anchor where the content is
+  now, on a line of its own above that heading: `<a id="old-anchor"></a>`.
 - The cookbook explains PSS, not PSSGen. Keep PSSGen versions and behavior out of the feature
   description, list items, tables, code annotations, and admonitions about the LRM. Apart from
   the badges, put them in admonitions of their own at the end of the section, after the

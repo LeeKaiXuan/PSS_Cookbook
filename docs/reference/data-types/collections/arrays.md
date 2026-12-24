@@ -6,6 +6,8 @@ description: LRM 3.1 §7.9.2 Arrays
 # Array {#array}
 <!-- md:pssgen 2.2.0 -->
 
+<a id="properties"></a>
+
 A fixed number of elements, numbered from `0`.
 
 ## Declaration {#declarations}
@@ -114,6 +116,8 @@ More: [`foreach`](../../constraints/index.md#constraint-foreach) and
 [`unique`](../../constraints/index.md#constraint-unique) in constraints, and
 [Constrain the Sum of an Array](../../../recipes/constrain-array-sum.md).
 
+<a id="array-operators"></a>
+
 ## Element `[]` {#index}
 <!-- md:pssgen 2.2.0 -->
 
@@ -155,6 +159,8 @@ valsA = {4, 5, 6};                        //  valsA: {1, 2, 3} -> {4, 5, 6}
     ```
 
     1.  Both sides must have the same size.
+
+<a id="inequality"></a>
 
 ## Compare `==`, `!=` {#equality}
 <!-- md:pssgen 2.2.0 -->
@@ -228,6 +234,8 @@ The same form works in [constraints](../../constraints/index.md#constraint-forea
 [activities](../../activities/control-flow.md#activity-foreach).
 
 ---
+
+<a id="array-methods"></a>
 
 ## `int size()` {#size}
 <!-- md:pssgen 2.2.0 -->
@@ -309,6 +317,8 @@ set<int> uniq = vals.to_set();            //  uniq: {1, 2}
 ```
 
 ---
+
+<a id="index_nested"></a>
 
 ## Element types {#element-types}
 

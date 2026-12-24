@@ -6,7 +6,11 @@ description: LRM 3.1 §7.9.3 Lists
 # List {#list}
 <!-- md:pssgen 2.2.0 -->
 
+<a id="properties"></a>
+
 Elements in order, numbered from `0`. The size can change.
+
+<a id="initialization-assignment"></a>
 
 ## Declaration {#declarations}
 <!-- md:pssgen 2.2.0 -->
@@ -55,6 +59,8 @@ exec pre_solve {
 
     1.  Only a `foreach` constraint on the same list can read `size()` (LRM 3.1 §7.9.3.4).
 
+<a id="list-operators"></a>
+
 ## Element `[]` {#index}
 <!-- md:pssgen 2.2.0 -->
 
@@ -87,6 +93,8 @@ list<int> valsB;
 valsB = valsA;                            //  valsB: {} -> {1, 2, 3}
 valsA = {4};                              //  valsA: {1, 2, 3} -> {4}
 ```
+
+<a id="inequality"></a>
 
 ## Compare `==`, `!=` {#equality}
 <!-- md:pssgen 2.2.0 -->
@@ -166,6 +174,8 @@ vals = kept;                              //  vals: {1, 2, 3, 4} -> {1, 3, 4}
 
 ---
 
+<a id="list-methods"></a>
+
 ## `int size()` {#size}
 <!-- md:pssgen 2.2.0 -->
 
@@ -174,6 +184,8 @@ list<int> vals = {1, 2, 3};
 
 int num = vals.size();                    //  num: 3
 ```
+
+<a id="push_front"></a>
 
 ## `void push_back(T element)`, `void push_front(T element)` {#push_back}
 <!-- md:pssgen 2.2.0 -->
@@ -186,6 +198,8 @@ list<int> vals = {1, 2};
 vals.push_back(3);                        //  vals: {1, 2} -> {1, 2, 3}
 vals.push_front(0);                       //  vals: {1, 2, 3} -> {0, 1, 2, 3}
 ```
+
+<a id="pop_back"></a>
 
 ## `T pop_front()`, `T pop_back()` {#pop_front}
 <!-- md:pssgen 2.2.0 -->
@@ -314,6 +328,8 @@ set<int> uniq = vals.to_set();            //  uniq: {1, 2}
 ```
 
 ---
+
+<a id="index_nested"></a>
 
 ## Element types {#element-types}
 

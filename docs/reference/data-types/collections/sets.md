@@ -6,7 +6,11 @@ description: LRM 3.1 §7.9.5 Sets
 # Set {#set}
 <!-- md:pssgen 2.2.0 -->
 
+<a id="properties"></a>
+
 Holds each element only once. The elements have no order and no index.
+
+<a id="initialization-assignment"></a>
 
 ## Declaration {#declarations}
 <!-- md:pssgen 2.2.0 -->
@@ -16,6 +20,8 @@ set<int>    usedA;                        //  usedA: {}
 set<int>    usedB = {1, 2, 2};            //  usedB: {1, 2}
 set<string> names = {"a", "b"};           //  names: {"a", "b"}
 ```
+
+<a id="set-operators"></a>
 
 ## Contains `in` {#in}
 <!-- md:pssgen 2.2.0 -->
@@ -50,6 +56,8 @@ set<int> usedB;
 usedB = usedA;                            //  usedB: {} -> {1, 2}
 usedA = {3, 3, 4};                        //  usedA: {1, 2} -> {3, 4}
 ```
+
+<a id="inequality"></a>
 
 ## Compare `==`, `!=` {#equality}
 <!-- md:pssgen 2.2.0 -->
@@ -90,6 +98,8 @@ foreach (e : used) { sum += e; }          //  sum: 0 -> 7
     1.  A set has no index. Use `to_list()` to get a list.
 
 ---
+
+<a id="set-methods"></a>
 
 ## `int size()` {#size}
 <!-- md:pssgen 2.2.0 -->

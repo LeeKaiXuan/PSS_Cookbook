@@ -5,6 +5,8 @@ description: LRM 3.1 §20.7 Procedural constructs
 
 # Procedural Constructs
 
+<a id="exec"></a>
+
 These statements are used in [functions](../functions/index.md) and in [`exec` blocks](../exec/index.md).
 
 ## `return` Statement {#return}

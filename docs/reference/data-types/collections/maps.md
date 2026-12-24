@@ -6,7 +6,11 @@ description: LRM 3.1 §7.9.4 Maps
 # Map {#map}
 <!-- md:pssgen 2.2.0 -->
 
+<a id="properties"></a>
+
 Finds an element by its key. Each key is there only once, and the keys have no order.
+
+<a id="initialization-assignment"></a>
 
 ## Declaration {#declarations}
 <!-- md:pssgen 2.2.0 -->
@@ -21,6 +25,8 @@ map<string, int> twice = {"a": 1, "a": 5};    //  twice: {"a": 5}
 ```
 
 If a key is given twice, the last element is used.
+
+<a id="map-operators"></a>
 
 ## Element `[]` {#index}
 <!-- md:pssgen 2.2.0 -->
@@ -101,6 +107,8 @@ idsB = idsA;                              //  idsB: {} -> {"a": 1}
 idsA = {"c": 3, "d": 4};                  //  idsA: {"a": 1} -> {"c": 3, "d": 4}
 ```
 
+<a id="inequality"></a>
+
 ## Compare `==`, `!=` {#equality}
 <!-- md:pssgen 2.2.0 -->
 
@@ -139,6 +147,8 @@ foreach (e : ids[k]) {
 ```
 
 ---
+
+<a id="map-methods"></a>
 
 ## `int size()` {#size}
 <!-- md:pssgen 2.2.0 -->
