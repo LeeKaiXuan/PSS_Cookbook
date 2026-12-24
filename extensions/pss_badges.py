@@ -7,6 +7,8 @@ lives in one place and every page renders it identically:
     <!-- md:pssgen-unsupported -->  PSSGen does not support the feature yet
     <!-- md:lrm 2.1 -->             the feature needs LRM 2.1 or later
     <!-- md:support-matrix -->      (support-matrix.md only) the generated table
+    <!-- md:support -->             (in a table row) the badges of the section that the
+                                    first link of the row points to
 
 A badge belongs to the nearest heading above it. Headings that carry badges
 must declare an explicit anchor (`## Title {#anchor}`) so the support matrix
@@ -33,6 +35,9 @@ HEADING = re.compile(r"^(#{1,6})\s+(.*?)\s*$")
 EXPLICIT_ID = re.compile(r"\s*\{#([\w-]+)\}\s*$")
 FENCE = re.compile(r"^\s*(```|~~~)")
 TITLE = re.compile(r"^title:\s*(.+?)\s*$", re.MULTILINE)
+
+ROW_LINK = re.compile(r"\]\(([\w./-]+\.md)#([\w-]+)[^)]*\)")
+SUPPORT = "<!-- md:support -->"
 
 MATRIX_PAGE = "support-matrix.md"
 LEGEND_PAGE = "index.md"
@@ -61,6 +66,40 @@ def _render(name, arg, src_uri):
     if name == "lrm" and arg:
         return _badge("book-check-outline", "green", href, "LRM: Minimum version", f"v{arg}")
     return None
+
+
+def _heading_badges(markdown, anchor):
+    """The badges directly under the heading `anchor`; None if there is no such heading."""
+    in_fence, found = False, False
+    codes = []
+    for line in markdown.splitlines():
+        if not found:
+            if FENCE.match(line):
+                in_fence = not in_fence
+            m = None if in_fence else HEADING.match(line)
+            found = bool(m and (m.group(2).rstrip().endswith(f"{{#{anchor}}}")))
+            continue
+        if SHORTCODE.sub("", line).strip():
+            break
+        codes += [m.group(0) for m in SHORTCODE.finditer(line)]
+    return codes if found else None
+
+
+def _row_support(line, src_uri, config):
+    """Replace `md:support` in a table row; return (line, error)."""
+    m = ROW_LINK.search(line)
+    if not m:
+        return line, f"{src_uri}: md:support needs a table row with a link to a section: {line}"
+    docs = os.path.join(config.get("root_dir") or ".", config.get("docs_dir") or "docs")
+    target = posixpath.normpath(posixpath.join(posixpath.dirname(src_uri), m.group(1)))
+    path = os.path.join(docs, target)
+    codes = None
+    if os.path.isfile(path):
+        with open(path, encoding="utf-8") as fh:
+            codes = _heading_badges(fh.read(), m.group(2))
+    if not codes:
+        return line, f"{src_uri}: md:support: no badges under {m.group(1)}#{m.group(2)}"
+    return line.replace(SUPPORT, " ".join(codes)), None
 
 
 def _scan(markdown):
@@ -159,6 +198,15 @@ class BadgePreprocessor(Preprocessor):
             errors.append(f"{src_uri}: raw badge HTML; use the md:pssgen / md:lrm shortcodes")
         if src_uri == MATRIX_PAGE:
             text = text.replace("<!-- md:support-matrix -->", _matrix(ctx.config))
+
+        if SUPPORT in text:
+            rows = text.split("\n")
+            for i, row in enumerate(rows):
+                if SUPPORT in row and row.lstrip().startswith("|"):
+                    rows[i], error = _row_support(row, src_uri, ctx.config)
+                    if error:
+                        errors.append(error)
+            text = "\n".join(rows)
 
         def repl(m):
             name, arg = m.group(1), m.group(2)

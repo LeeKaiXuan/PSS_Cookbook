@@ -19,6 +19,7 @@
 /* Support badges rendered by hooks/badges.py (layout follows Material's own badges). */
 .md-typeset .mdx-badge {
   font-size: .85em;
+  white-space: nowrap;
 }
 
 .md-typeset .mdx-badge__icon {
@@ -53,4 +54,53 @@
 [dir=rtl] .md-typeset .mdx-badge__text {
   border-top-left-radius: .1rem;
   border-bottom-left-radius: .1rem;
+}
+
+/* Flow chart: one row of boxes for each stage, e.g., the order of the exec blocks */
+.md-typeset .flow {
+  margin: 1em 0;
+}
+.md-typeset .flow > p {
+  margin: 0 0 .4rem;
+  font-weight: 700;
+}
+.md-typeset .flow > ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem 1.4rem;
+  margin: 0 0 .4rem;
+  padding: 0;
+  list-style: none;
+}
+.md-typeset .flow > ol + p::before {               /* arrow from the previous stage */
+  content: "\2193";
+  display: block;
+  padding-left: 2.4rem;
+  font-weight: 400;
+}
+.md-typeset .flow > ol > li {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 5.2rem;
+  margin: 0;
+  padding: .35rem .4rem;
+  border: .05rem solid var(--md-accent-fg-color);
+  border-radius: .2rem;
+}
+.md-typeset .flow > ol > li:not(:last-child)::after {     /* arrow to the next box */
+  content: "\2192";
+  position: absolute;
+  left: calc(100% + .3rem);
+}
+.md-typeset .flow > ol > .flow-tool {
+  border-style: dashed;
+  border-color: var(--md-default-fg-color--light);
+}
+
+/* Cheat sheet: many short rows */
+.md-typeset .cheat-sheet table:not([class]) :is(th, td) {
+  padding: .3em .8em;
 }

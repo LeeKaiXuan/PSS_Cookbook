@@ -20,12 +20,31 @@ includes/
 
 nav = [
   { "Home" = "index.md" },
-  { "Support Matrix" = "support-matrix.md" },
+  { "Learn PSS" = [
+    { "Getting Started" = "learn/getting-started.md" },
+    { "Random Values" = "learn/random.md" },
+    { "Activities" = "learn/activity.md" },
+    { "Components" = "learn/components.md" },
+    { "Functions" = "learn/functions.md" },
+    { "Pass Data" = "learn/data.md" },
+    { "Complete Example" = "learn/complete.md" },
+  ] },
   { "Reference" = [
     "reference/index.md",
+    { "Cheat Sheet" = "reference/cheat-sheet.md" },
+    { "Literals" = [
+      { "Integer" = "reference/literals/integer.md" },
+      { "Floating Point" = "reference/literals/floating-point.md" },
+      { "String" = "reference/literals/string.md" },
+    ] },
     { "Data Types" = [
       "reference/data-types/index.md",
       { "Integer Types" = "reference/data-types/integer-types.md" },
+      { "Floating-Point Types" = "reference/data-types/floating-point-types.md" },
+      { "Bool" = "reference/data-types/bool.md" },
+      { "Enum" = "reference/data-types/enum.md" },
+      { "String Type" = "reference/data-types/string-type.md" },
+      { "Struct" = "reference/data-types/struct.md" },
       { "Collections" = [
         "reference/data-types/collections/index.md",
         { "Arrays" = "reference/data-types/collections/arrays.md" },
@@ -33,16 +52,30 @@ nav = [
         { "Maps" = "reference/data-types/collections/maps.md" },
         { "Sets" = "reference/data-types/collections/sets.md" },
       ] },
+      { "Typedef" = "reference/data-types/typedef.md" },
+      { "Type Conversion" = "reference/data-types/conversion.md" },
     ] },
     { "Operators and Expressions" = [
       "reference/operators/index.md",
       { "Bitwise Operators" = "reference/operators/bitwise-operators.md" },
       { "Primary Expressions" = "reference/operators/primary-expressions.md" },
     ] },
+    { "Components" = "reference/components/index.md" },
+    { "Actions" = "reference/actions/index.md" },
+    { "Flow Objects" = "reference/flow-objects/index.md" },
+    { "Resource Objects" = "reference/resource-objects/index.md" },
     { "Activities" = [
+      { "Action Scheduling" = "reference/activities/scheduling.md" },
+      { "Activity Control Flow" = "reference/activities/control-flow.md" },
+      { "Action Attribute Initialization" = "reference/activities/action-attribute-initialization.md" },
       { "Action Handle Array Traversal" = "reference/activities/action-handle-array-traversal.md" },
     ] },
+    { "Constraints" = "reference/constraints/index.md" },
+    { "Exec Blocks" = "reference/exec/index.md" },
+    { "Functions" = "reference/functions/index.md" },
     { "Procedural Constructs" = "reference/procedural/index.md" },
+    { "Packages" = "reference/packages/index.md" },
+    { "Conditional Compilation" = "reference/compile-if/index.md" },
   ] },
   { "Recipes" = [
     "recipes/index.md",
@@ -52,6 +85,7 @@ nav = [
     { "Iterate over a Literal Sequence" = "recipes/iterate-literal-sequence.md" },
     { "Avoid Overflow when Left-Shifting" = "recipes/avoid-shift-overflow.md" },
   ] },
+  { "Support Matrix" = "support-matrix.md" },
 ]
 
 [project.theme]
