@@ -139,6 +139,8 @@ In a function or an `exec` block:
 | [Declare a list](data-types/collections/lists.md#list) | `list<int> vals = {1, 2};` | <!-- md:support --> |
 | [Declare a map](data-types/collections/maps.md#map) | `map<string, int> ids = {"a": 1};` | <!-- md:support --> |
 | [Declare a set](data-types/collections/sets.md#set) | `set<int> used = {1, 2};` | <!-- md:support --> |
+| [Add an element to a list](data-types/collections/lists.md#push_back) | `vals.push_back(3);` | <!-- md:support --> |
+| [Check whether a map has a key](data-types/collections/maps.md#has-key) | `"a" in ids.keys()` | <!-- md:support --> |
 | [Give a type a name](data-types/typedef.md#typedef) | `typedef bit [32] addr_t;` | <!-- md:support --> |
 | [Convert a value](data-types/conversion.md#conversion-integer) | `(bit [16]) a` | <!-- md:support --> |
 
