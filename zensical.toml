@@ -12,6 +12,7 @@ extra_css = ["includes/extra.css"]
 extra_javascript = [
   "https://unpkg.com/tablesort@5.3.0/dist/tablesort.min.js",
   "includes/tablesort.js",
+  "includes/lang.js",
 ]
 
 not_in_nav = """
@@ -151,6 +152,17 @@ pss_badges = {}
 "Operator/Expressions.md" = "reference/operators/primary-expressions.md"
 "Procedural/index.md" = "reference/procedural/index.md"
 "Traversal/index.md" = "reference/activities/action-handle-array-traversal.md"
+
+# Language selector. The Chinese site is built by tools/build_zh.py.
+[[project.extra.alternate]]
+name = "English"
+link = "/PSS_Cookbook/"
+lang = "en"
+
+[[project.extra.alternate]]
+name = "繁體中文"
+link = "/PSS_Cookbook/zh/"
+lang = "zh-Hant"
 
 [project.validation]
 invalid_links = true

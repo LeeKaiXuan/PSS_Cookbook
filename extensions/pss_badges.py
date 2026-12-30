@@ -43,6 +43,18 @@ MATRIX_PAGE = "support-matrix.md"
 LEGEND_PAGE = "index.md"
 BADGES = ("pssgen", "pssgen-unsupported", "lrm")
 
+# (LRM version, PSSGen version, no PSSGen support, text of that badge, header of the support matrix)
+TEXTS = {
+    "en": ("LRM: Minimum version", "PSSGen: Minimum version", "PSSGen: Not supported yet",
+           "Not supported yet", "| Page | Feature | LRM | PSSGen |"),
+    "zh-Hant": ("LRM：最低版本", "PSSGen：最低版本", "PSSGen：尚未支援",
+                "尚未支援", "| 頁面 | 功能 | LRM | PSSGen |"),
+}
+
+
+def _texts(config):
+    return TEXTS.get((config.get("theme") or {}).get("language"), TEXTS["en"])
+
 
 class BadgeError(Exception):
     """A page uses the badge shortcodes incorrectly."""
@@ -56,15 +68,16 @@ def _badge(icon, color, href, title, text):
     )
 
 
-def _render(name, arg, src_uri):
+def _render(name, arg, src_uri, texts):
+    lrm, pssgen, unsupported, unsupported_text, _ = texts
     legend = posixpath.relpath(LEGEND_PAGE, posixpath.dirname(src_uri) or ".")
     href = f"{legend}#symbol"
     if name == "pssgen" and arg:
-        return _badge("tag-check-outline", "green", href, "PSSGen: Minimum version", f"v{arg}")
+        return _badge("tag-check-outline", "green", href, pssgen, f"v{arg}")
     if name == "pssgen-unsupported" and not arg:
-        return _badge("tag-remove-outline", "red", href, "PSSGen: Not supported yet", "Not supported yet")
+        return _badge("tag-remove-outline", "red", href, unsupported, unsupported_text)
     if name == "lrm" and arg:
-        return _badge("book-check-outline", "green", href, "LRM: Minimum version", f"v{arg}")
+        return _badge("book-check-outline", "green", href, lrm, f"v{arg}")
     return None
 
 
@@ -171,7 +184,7 @@ def _matrix(config):
             )
     if errors:
         raise BadgeError("\n".join(errors))
-    head = "| Page | Feature | LRM | PSSGen |\n| :--- | :--- | :--- | :--- |"
+    head = _texts(config)[-1] + "\n| :--- | :--- | :--- | :--- |"
     return head + "\n" + "\n".join(rows)
 
 
@@ -213,7 +226,7 @@ class BadgePreprocessor(Preprocessor):
             if name == "support-matrix":
                 errors.append(f"{src_uri}: md:support-matrix is only expanded in {MATRIX_PAGE}")
                 return ""
-            out = _render(name, arg, src_uri)
+            out = _render(name, arg, src_uri, _texts(ctx.config))
             if out is None:
                 errors.append(f"{src_uri}: unknown or malformed shortcode {m.group(0)}")
                 return m.group(0)
