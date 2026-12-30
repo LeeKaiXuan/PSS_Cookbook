@@ -75,6 +75,6 @@ uart_send(0, 84);
 - 只在 `uart1` 上傳送。
 - 加上第三個 UART。`send` 這個 action 不用改。
 
-延伸閱讀：[Components](../reference/components/index.md)、[Struct](../reference/data-types/struct.md)
+延伸閱讀：[Component](../reference/components/index.md)、[Struct](../reference/data-types/struct.md)
 
 **下一頁：**計算 checksum，請看[函式](functions.md)。

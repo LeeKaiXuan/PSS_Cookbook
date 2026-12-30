@@ -27,7 +27,11 @@ EN, ZH = ROOT / "docs", ROOT / "docs-zh"
 STAGE, CONFIG, SITE = ROOT / ".docs-zh-build", ROOT / "zensical.zh.toml", ROOT / "site" / "zh"
 
 # Navigation sections; the label of a page is the title of its translation.
-SECTIONS = {"Learn PSS": "PSS 入門", "Reference": "語法參考", "Recipes": "實用範例"}
+SECTIONS = {
+    "Learn PSS": "PSS 入門", "Reference": "語法參考", "Recipes": "實用範例", "Literals": "常值",
+    "Data Types": "資料型別", "Collections": "Collection", "Operators and Expressions": "運算子與運算式",
+    "Activities": "Activity",
+}
 NOTE = '!!! note "本頁尚未翻譯，以下為英文版"\n'
 
 FENCE = re.compile(r"^(\s*)(`{3,}|~{3,})(.*)$")

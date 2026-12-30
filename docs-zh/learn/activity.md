@@ -60,6 +60,6 @@ uart_wait_idle();
 - 改用 `-seed 2000000`。現在 `select` 會選到 `send`。在 PSSGen 裡，數字接近的 seed（例如 1 和 2）常常會做出相同的選擇。
 - 改寫成 `[9]: do wait_idle;` 和 `[1]: do send;`。現在 10 次裡有 9 次會選到 `wait_idle`。
 
-延伸閱讀：[Actions](../reference/actions/index.md)、[Activity Control Flow](../reference/activities/control-flow.md)、[Action Scheduling](../reference/activities/scheduling.md)
+延伸閱讀：[Action](../reference/actions/index.md)、[Activity 流程控制](../reference/activities/control-flow.md)、[Action 排程](../reference/activities/scheduling.md)
 
 **下一頁：**使用兩個 UART，請看 [Component](components.md)。

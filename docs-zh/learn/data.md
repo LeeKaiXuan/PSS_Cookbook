@@ -75,6 +75,6 @@ uart_expect(67);
 
 - 把 `transfer` 的 `activity` 裡那三行換成 `do check;`。測試仍然會先出現一個 `uart_send`：`check` 需要資料，所以工具會補上缺少的 action。
 
-延伸閱讀：[Flow Objects](../reference/flow-objects/index.md)
+延伸閱讀：[Flow Object](../reference/flow-objects/index.md)
 
 **下一頁：**把學到的全部組合起來，請看[完整範例](complete.md)。

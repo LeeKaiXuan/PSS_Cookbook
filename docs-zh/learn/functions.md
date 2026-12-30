@@ -79,6 +79,6 @@ uart_send(212);
 - 把 checksum 改成所有 byte 的 XOR：`sum = sum ^ b;`。
 - 讓錯誤的封包變少：把兩行 `do send_packet` 放進 `select`，權重設為 `[9]:` 和 `[1]:`。
 
-延伸閱讀：[Functions](../reference/functions/index.md)、[Exec Blocks](../reference/exec/index.md)、[Procedural Constructs](../reference/procedural/index.md)、[Arrays](../reference/data-types/collections/arrays.md)
+延伸閱讀：[函式](../reference/functions/index.md)、[Exec Block](../reference/exec/index.md)、[程序式敘述](../reference/procedural/index.md)、[Array](../reference/data-types/collections/arrays.md)
 
 **下一頁：**把一個 action 的資料交給另一個 action，請看[傳遞資料](data.md)。

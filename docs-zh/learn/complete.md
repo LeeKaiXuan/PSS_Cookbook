@@ -133,4 +133,4 @@ uart_expect(1, 178);
 | 查某個語法 | [語法參考](../reference/index.md) |
 | 解決常見的問題 | [實用範例](../recipes/index.md) |
 | 知道 PSSGen 支援什麼 | [Support Matrix](../support-matrix.md) |
-| 把 model 拆成多個檔案 | [Packages](../reference/packages/index.md) |
+| 把 model 拆成多個檔案 | [Package](../reference/packages/index.md) |

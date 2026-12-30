@@ -49,6 +49,6 @@ uart_send(69, 8);
 - 加上 `constraint delay == 0;`。現在 `data` 不會超過 80。
 - 加上 `constraint data == 0;`。沒有任何值可以選，PSSGen 會回報 `over-constrained`。
 
-延伸閱讀：[Constraints](../reference/constraints/index.md)、[Integer Types](../reference/data-types/integer-types.md)
+延伸閱讀：[Constraint](../reference/constraints/index.md)、[整數型別](../reference/data-types/integer-types.md)
 
 **下一頁：**執行多個 action，請看 [Activity](activity.md)。
