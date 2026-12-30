@@ -76,6 +76,7 @@ file under `docs/` changes. Rebuild the image after changing `extensions/` or
 
 Every push to `main` runs [.github/workflows/ci.yml](.github/workflows/ci.yml), which
 installs the project, builds with `zensical build --clean --strict` and
-`python tools/build_zh.py`, and publishes the `site/` directory to GitHub Pages as a Pages artifact (repository Settings -> Pages ->
-Source must be "GitHub Actions"). A broken link, missing anchor or badge error fails the
-deployment.
+`python tools/build_zh.py`, and publishes the `site/` directory to GitHub Pages as a Pages
+artifact (repository Settings -> Pages -> Source must be "GitHub Actions"). A broken link,
+missing anchor or badge error fails the deployment. A pull request runs the same builds as a
+check, without the deployment.
