@@ -15,7 +15,9 @@ docs/
   reference/             What a construct is: syntax and semantics, ordered by LRM chapter
   recipes/               How to solve a concrete modeling problem (Problem / Solution / See also)
   includes/              Stylesheet, scripts and abbreviations; not pages
+docs-zh/                 The Chinese translation, same paths as docs/; translated pages only
 extensions/pss_badges.py Markdown extension: renders the support badges, builds the support matrix
+tools/build_zh.py        Checks docs-zh/ against docs/ and builds it into site/zh/
 zensical.toml            Site configuration and navigation
 pyproject.toml           Pinned build dependencies; installs the badge extension
 ```
@@ -32,8 +34,12 @@ python3 -m venv .venv
 . .venv/bin/activate
 pip install -e .              # Zensical plus the badge extension
 zensical serve                # live preview at http://localhost:8000/
-zensical build --clean --strict   # the same check CI runs before deploying
+zensical build --clean --strict   # the same checks CI runs before deploying: English,
+python tools/build_zh.py          # then Chinese, because --clean empties site/
 ```
+
+To preview the Chinese site, run `python tools/build_zh.py --prepare` and then
+`zensical serve -f zensical.zh.toml`. Repeat the first command after each edit.
 
 The editable install (`-e`) is required: `zensical.toml` loads the badge extension by its
 module name, and the install is what puts `extensions/` on the Python path.
@@ -69,7 +75,7 @@ file under `docs/` changes. Rebuild the image after changing `extensions/` or
 ## Deployment
 
 Every push to `main` runs [.github/workflows/ci.yml](.github/workflows/ci.yml), which
-installs the project, builds with `zensical build --clean --strict`, and publishes the
-`site/` directory to GitHub Pages as a Pages artifact (repository Settings -> Pages ->
+installs the project, builds with `zensical build --clean --strict` and
+`python tools/build_zh.py`, and publishes the `site/` directory to GitHub Pages as a Pages artifact (repository Settings -> Pages ->
 Source must be "GitHub Actions"). A broken link, missing anchor or badge error fails the
 deployment.

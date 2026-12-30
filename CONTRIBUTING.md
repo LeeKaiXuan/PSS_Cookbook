@@ -129,13 +129,36 @@ Write badges as shortcodes; `extensions/pss_badges.py` renders them and collects
 - Check examples against the LRM and, where the page claims PSSGen support, run them
   through PSSGen.
 
+## Chinese version
+
+`docs-zh/` holds the translated pages, at the same paths as in `docs/`. The Chinese site is in `/zh/`
+and has its own search. It shows a page without a translation in English, with a note, and leaves it
+out of the search.
+
+- Write in Traditional Chinese. Keep PSS terms in English: action, activity, component, constraint,
+  buffer, pool, instance, seed, testbench, model. Translate general words, e.g., 函式, 欄位, 隨機值.
+- Do not translate code blocks, not even their comments. Only the `title="..."` may be translated.
+- Keep the headings, badges and links of the English page. After each translated heading, write the
+  anchor of the English one: `## 試試看 {#try-it}`.
+- Do not break lines inside a paragraph: a line break shows as a space between Chinese characters.
+- The `title:` of the page is also its label in the navigation.
+
+`python tools/build_zh.py` checks these rules. When an English page has changed since its translation,
+it warns and prints the `git diff` command that shows the change. Update the translation, then
+record that it is up to date:
+
+```bash
+python tools/build_zh.py --update learn/random.md
+```
+
 ## Before committing
 
 ```bash
 zensical build --clean --strict
+python tools/build_zh.py
 ```
 
-The build must report "No issues found". CI deploys with the same command: a broken link
+The first build must report "No issues found". CI deploys with the same commands: a broken link
 or missing anchor (strict validation) or a badge error (unknown shortcode, badge under a
 heading without an anchor) stops the deployment. `--clean` also regenerates the support
 matrix and the badges of the cheat sheet, which incremental builds leave stale.

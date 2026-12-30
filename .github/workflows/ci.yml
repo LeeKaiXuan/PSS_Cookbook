@@ -25,6 +25,7 @@ jobs:
           python-version: 3.x
       - run: pip install -e .
       - run: zensical build --clean --strict
+      - run: python tools/build_zh.py
       - uses: actions/upload-pages-artifact@v5
         with:
           path: site
