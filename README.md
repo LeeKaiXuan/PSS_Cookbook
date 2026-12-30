@@ -16,6 +16,7 @@ docs/
   recipes/               How to solve a concrete modeling problem (Problem / Solution / See also)
   includes/              Stylesheet, scripts and abbreviations; not pages
 docs-zh/                 The Chinese translation, same paths as docs/; translated pages only
+overrides/               Replaced template of the theme: the language switch in the header
 extensions/pss_badges.py Markdown extension: renders the support badges, builds the support matrix
 tools/build_zh.py        Checks docs-zh/ against docs/ and builds it into site/zh/
 zensical.toml            Site configuration and navigation

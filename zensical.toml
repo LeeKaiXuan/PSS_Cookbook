@@ -91,6 +91,7 @@ nav = [
 
 [project.theme]
 variant = "modern"
+custom_dir = "overrides"
 icon.repo = "fontawesome/brands/github"
 icon.view = "material/eye"
 features = [
@@ -153,7 +154,7 @@ pss_badges = {}
 "Procedural/index.md" = "reference/procedural/index.md"
 "Traversal/index.md" = "reference/activities/action-handle-array-traversal.md"
 
-# Language selector. The Chinese site is built by tools/build_zh.py.
+# Language switch in the header, see overrides/partials/alternate.html. The Chinese site is built by tools/build_zh.py.
 [[project.extra.alternate]]
 name = "English"
 link = "/PSS_Cookbook/"

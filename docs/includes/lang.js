@@ -3,13 +3,16 @@
 (function() {
   const base = JSON.parse(document.getElementById("__config").textContent).base
   const root = new URL(base.replace(/\/?$/, "/"), location)
-  document.addEventListener("click", function(event) {
-    const link = event.target.closest("a.md-select__link[hreflang]")
-    if (!link || event.ctrlKey || event.metaKey || event.shiftKey) return
+  function change(event) {
+    const link = event.target.closest("a.lang-switch")
+    if (!link) return
+    const other = new URL(link.hreflang === "en" ? "../" : "zh/", root)
+    link.href = other + location.pathname.slice(root.pathname.length) + location.hash
+    if (event.button || event.ctrlKey || event.metaKey || event.shiftKey) return    // a new tab
     event.preventDefault()
     event.stopPropagation()
-    if (link.hreflang === document.documentElement.lang) return
-    const other = new URL(link.hreflang === "en" ? "../" : "zh/", root)
-    location.href = other + location.pathname.slice(root.pathname.length) + location.hash
-  }, true)
+    location.href = link.href
+  }
+  document.addEventListener("click", change, true)
+  document.addEventListener("auxclick", change, true)
 })()
