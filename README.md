@@ -101,6 +101,11 @@ on what is merged. Expect a first reply within a week or two.
 - **Mistakes, questions and ideas:** open an issue in this repository.
 - **Security problems:** follow [SECURITY.md](SECURITY.md). Do not open a public issue.
 
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md). By taking part, you agree to follow the
+[Code of Conduct](CODE_OF_CONDUCT.md).
+
 ## License
 
 [Apache License 2.0](LICENSE)
