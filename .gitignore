@@ -12,3 +12,22 @@ __pycache__/
 
 # editable install of the badge extension (see README.md)
 *.egg-info/
+
+# local settings and secrets
+.env
+.env.*
+!.env.example
+
+# logs and temporary files
+*.log
+*.tmp
+
+# operating systems and editors
+.DS_Store
+Thumbs.db
+*~
+*.swp
+.idea/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json

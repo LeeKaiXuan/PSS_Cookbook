@@ -21,6 +21,8 @@ extensions/pss_badges.py Markdown extension: renders the support badges, builds 
 tools/build_zh.py        Checks docs-zh/ against docs/ and builds it into site/zh/
 zensical.toml            Site configuration and navigation
 pyproject.toml           Pinned build dependencies; installs the badge extension
+scripts/                 setup, lint, test and build: the commands that CI runs too
+.github/                 CI, issue forms, and the branch rules to import on GitHub
 ```
 
 The site is built with [Zensical](https://zensical.org/). See
@@ -28,15 +30,20 @@ The site is built with [Zensical](https://zensical.org/). See
 
 ## Building locally
 
-Python 3.11 or later is required.
+Python 3.11 or later is required, and Bash for the scripts.
 
 ```bash
-python3 -m venv .venv
+./scripts/setup               # Zensical plus the badge extension, into .venv
+./scripts/lint                # check the Chinese pages against the English ones
+./scripts/test                # check links, anchors and badges of the English site
+./scripts/build               # build both languages into site/
+```
+
+CI runs the same four scripts before it deploys. For a live preview at http://localhost:8000/:
+
+```bash
 . .venv/bin/activate
-pip install -e .              # Zensical plus the badge extension
-zensical serve                # live preview at http://localhost:8000/
-zensical build --clean --strict   # the same checks CI runs before deploying: English,
-python tools/build_zh.py          # then Chinese, because --clean empties site/
+zensical serve
 ```
 
 To preview the Chinese site, run `python tools/build_zh.py --prepare` and then
@@ -47,7 +54,7 @@ module name, and the install is what puts `extensions/` on the Python path.
 
 Behind a TLS-intercepting proxy, point pip at the corporate CA bundle through the
 environment, so the isolated build step of the editable install uses it too:
-`PIP_CERT=/etc/pki/tls/certs/ca-bundle.crt pip install -e .`
+`PIP_CERT=/etc/pki/tls/certs/ca-bundle.crt ./scripts/setup`
 
 When the build host is remote, keep `zensical serve` bound to localhost and forward the
 port over ssh instead of exposing it:
@@ -75,9 +82,25 @@ file under `docs/` changes. Rebuild the image after changing `extensions/` or
 
 ## Deployment
 
-Every push to `main` runs [.github/workflows/ci.yml](.github/workflows/ci.yml), which
-installs the project, builds with `zensical build --clean --strict` and
-`python tools/build_zh.py`, and publishes the `site/` directory to GitHub Pages as a Pages
-artifact (repository Settings -> Pages -> Source must be "GitHub Actions"). A broken link,
-missing anchor or badge error fails the deployment. A pull request runs the same builds as a
-check, without the deployment.
+Every push to `main` runs [.github/workflows/ci.yml](.github/workflows/ci.yml), which runs the
+four scripts and publishes the `site/` directory to GitHub Pages as a Pages artifact
+(repository Settings -> Pages -> Source must be "GitHub Actions"). A broken link, missing
+anchor or badge error fails the deployment. Pull requests and the other branches run the same
+checks, without the deployment.
+
+`main` only takes pull requests from `develop` and `hot-fix`. See [RELEASING.md](RELEASING.md)
+for the branches and the steps to publish.
+
+## Maintenance
+
+This project is maintained by one person in their spare time. The maintainer has the final say
+on what is merged. Expect a first reply within a week or two.
+
+## Getting help
+
+- **Mistakes, questions and ideas:** open an issue in this repository.
+- **Security problems:** follow [SECURITY.md](SECURITY.md). Do not open a public issue.
+
+## License
+
+[Apache License 2.0](LICENSE)

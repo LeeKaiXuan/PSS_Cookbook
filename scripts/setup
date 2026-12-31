@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+# Install Zensical and the badge extension into .venv, where lint, test and build look for them.
+set -euo pipefail
+cd "$(dirname "${BASH_SOURCE[0]}")/.."
+
+if [[ ! -x .venv/bin/python ]]; then
+    python3 -m venv .venv
+fi
+.venv/bin/pip install -e .

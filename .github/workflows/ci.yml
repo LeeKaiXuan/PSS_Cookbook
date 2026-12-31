@@ -1,41 +1,81 @@
-name: ci
+name: CI
+
 on:
   workflow_dispatch:
-  pull_request: # builds the site as a check, does not deploy it
+  pull_request: # checks only, does not deploy
   push:
-    branches:
-      - main
-permissions:
-  contents: read
+    branches: [main, develop, hot-fix]
+
+permissions: {}
+
 concurrency:
-  group: ${{ github.event_name == 'pull_request' && github.ref || 'pages' }}
+  group: ci-${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
-  build:
+  # The ruleset of main waits for the names check, workflow-audit, verify-lockfile and branch-policy.
+  check:
+    name: check
     runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
     steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-python@v6
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6.3.0
         with:
           python-version: 3.x
-      - run: pip install -e .
-      - run: zensical build --clean --strict
-      - run: python tools/build_zh.py
-      - uses: actions/upload-pages-artifact@v5
-        if: github.event_name != 'pull_request'
+      - run: ./scripts/setup
+      - run: ./scripts/lint
+      - run: ./scripts/test
+      - run: ./scripts/build
+      - uses: actions/upload-pages-artifact@v5.0.1
+        if: github.ref == 'refs/heads/main'
         with:
           path: site
+
   deploy:
-    if: github.event_name != 'pull_request'
-    needs: build
+    name: deploy
+    if: github.ref == 'refs/heads/main'
+    needs: check
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
     permissions:
       pages: write
       id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
-    runs-on: ubuntu-latest
     steps:
-      - uses: actions/configure-pages@v6
-      - uses: actions/deploy-pages@v5
+      - uses: actions/configure-pages@v6.0.0
+      - uses: actions/deploy-pages@v5.0.1
         id: deployment
+
+  workflow-audit:
+    name: workflow-audit
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: zizmorcore/zizmor-action@v0.10.0
+        with:
+          advanced-security: false
+          annotations: true
+
+  verify-lockfile:
+    name: verify-lockfile
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: github/gh-actions-lock@verify/v0.5.1

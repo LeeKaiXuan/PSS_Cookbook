@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+# Build the English site in strict mode: a broken link, a missing anchor or a badge error fails it.
+# This repository has no unit tests. scripts/build makes the same checks on the Chinese site.
+set -euo pipefail
+cd "$(dirname "${BASH_SOURCE[0]}")/.."
+PATH="$PWD/.venv/bin:$PATH"
+
+zensical build --clean --strict

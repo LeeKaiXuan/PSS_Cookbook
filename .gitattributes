@@ -1,0 +1,9 @@
+# Store text files with LF line endings
+* text=auto
+
+# These must keep LF on every platform, or they will not run
+*.sh text eol=lf
+/scripts/* text eol=lf
+
+# tools/build_zh.py compares the content of the pages with git's ids, so CRLF would change them
+*.md text eol=lf

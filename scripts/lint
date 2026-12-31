@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+# Check the Chinese pages against the English ones. Does not change any file.
+set -euo pipefail
+cd "$(dirname "${BASH_SOURCE[0]}")/.."
+PATH="$PWD/.venv/bin:$PATH"
+
+python tools/build_zh.py --check
