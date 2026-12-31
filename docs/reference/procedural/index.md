@@ -33,7 +33,7 @@ Executes *procedural_stmt* repeatedly for the specified number of *iteration*.
 Syntax:
 > repeat (*index_identifier* : *expression*) *procedural_stmt*
 
-- *index_identifier* : An **optional** index-variable identifier can be specified that ranges from `0` to *iteration* - `1`. It is read-only: the loop body must not change it (stated explicitly since LRM 3.1).
+- *index_identifier* : **Optional.** A variable that counts the rounds, from `0` to *iteration* - `1`. It is read-only: the loop body must not change it (stated explicitly since LRM 3.1).
 - *expression* : Specifies *iteration* by a non-negative integer (e.g., `int` or `bit`).
 - *procedural_stmt* : Iterated by the number of *iteration*. Not executed if *iteration* is `0`.
 
@@ -93,7 +93,7 @@ Syntax:
 > foreach (*iterator_identifier* : *expression* [*index_identifier*]) *procedural_stmt*
 
 - *iterator_identifier* : An **optional** iterator-variable identifier with the collection *element* type, and is an alias of the current *element*.
-- *index_identifier* : An **optional** index-variable identifier can be specified that ranges from `0` to `size() - 1` when *expression* is `array`-type or `list`-type, or over all *key*s when *expression* is `map`-type.
+- *index_identifier* : **Optional.** The index of the element: `0` to `size() - 1` when *expression* is `array`-type or `list`-type, or the *key* when *expression* is `map`-type.
 - *expression* : A collection type (e.g., `array`, `list`, `map`, or `set`).
 - *procedural_stmt* : Iterated for the number of `size()` of the *expression*.
 
@@ -255,7 +255,7 @@ exec post_solve {
 <!-- md:lrm 3.0 -->
 <!-- md:pssgen-unsupported -->
 
-Suspends the current `exec` block, so that other `exec` code running in parallel on the same executor can execute before the next statement.
+Pauses the current `exec` block, to give parallel `exec` code of the same executor a turn. The block continues with the next statement afterwards.
 Syntax:
 > yield;
 

@@ -1,7 +1,7 @@
 ---
 title: Action handle 陣列
 description: LRM 3.1 §11.3.2 Action handle array traversal
-source: 2c604a32d79a
+source: 3a7a2a892f84
 ---
 
 # Action handle 陣列
@@ -30,19 +30,19 @@ action top {
 ## 執行的方式 {#traversal-context}
 執行整個陣列時，由外層的區塊決定 element 的排程方式：
 
-| 外層區塊                                   | 意思                                                                     |
-| :---------------------------------------- | :---------------------------------------------------------------------------- |
-| [`parallel`](#traversal_parallel) | 所有 element 同時執行。                   |
-| [`schedule`](#traversal_schedule) | 所有 element 各自獨立排程。                 |
-| [`select`](#traversal_select)     | 隨機選一個 element 執行。                         |
-| [`sequence`](#traversal_sequence) | 所有 element 從 `0` 到 `N-1` 依序執行。 |
+| 外層區塊                          | 執行什麼                             |
+| :-------------------------------- | :----------------------------------- |
+| [`parallel`](#traversal_parallel) | 每個 element，全部同時開始           |
+| [`schedule`](#traversal_schedule) | 每個 element，順序不限，也可能重疊   |
+| [`select`](#traversal_select)     | 隨機選出的一個 element               |
+| [`sequence`](#traversal_sequence) | 每個 element，從 index `0` 開始依序執行 |
 
 下面的範例使用上面宣告的 action `sub`。
 
 ## `parallel` {#traversal_parallel}
 <!-- md:pssgen-unsupported -->
 
-所有 element 同時執行：一起開始，不會互相等待。
+所有 element 一起開始，不會互相等待。
 ```sv linenums="1"
 action top {
     sub sub_arr[2];
@@ -58,7 +58,7 @@ action top {
 ## `schedule` {#traversal_schedule}
 <!-- md:pssgen-unsupported -->
 
-所有 element 各自獨立排程：每個 element 都會執行，順序不限，只要符合它們的其他排程要求；執行時間也可以重疊。
+每個 element 都會執行，順序不限，只要符合它的其他排程要求。執行時間也可以重疊。
 ```sv linenums="1"
 action top {
     sub sub_arr[2];
@@ -74,7 +74,7 @@ action top {
 ## `select` {#traversal_select}
 <!-- md:pssgen-unsupported -->
 
-隨機選一個 element 執行。`select` 區塊至少需要兩個分支。如果其中一個分支是陣列，陣列的每個 element 都是候選，而且這個分支的權重會套用到每個 element (LRM 3.1 §11.4.4)。
+隨機選一個 element，只執行這一個。`select` 區塊至少需要兩個分支。如果其中一個分支是陣列，陣列的每個 element 都是候選，而且這個分支的權重會套用到每個 element (LRM 3.1 §11.4.4)。
 ```sv linenums="1"
 action other { }
 
@@ -93,7 +93,7 @@ action top {
 ## `sequence` {#traversal_sequence}
 <!-- md:pssgen-unsupported -->
 
-所有 element 從 `0` 到 `N-1` 依序執行。`activity` 沒有外層區塊時，效果也一樣。
+從 index `0` 開始，一個接一個執行。`activity` 沒有外層區塊時，效果也一樣。
 ```sv linenums="1"
 action top {
     sub sub_arr[2];
@@ -112,27 +112,21 @@ action top {
 
 action handle 陣列可以有多個維度。可以執行一個 element、一個子陣列，或整個陣列：
 ```sv linenums="1"
-action A { }
-
-action entry {
-    rand int in [0..2] traverse_mode;
-    A a_arr[3][2];
+action top {
+    sub grid_a[2][3];
+    sub grid_b[2][3];
+    sub grid_c[2][3];
 
     activity {
-        match (traverse_mode) {
-            [0]: {
-                a_arr[2][0];    //  one element
-                a_arr[1][1];
-            }
-            [1]: a_arr[1];      //  sub-array: { a_arr[1][0]; a_arr[1][1]; }
-            [2]: a_arr;         //  whole array: a_arr[0][0], a_arr[0][1], ..., a_arr[2][1]
-        }
+        grid_a[1][2];   //  one element
+        grid_b[0];      //  sub-array: grid_b[0][0], grid_b[0][1], grid_b[0][2]
+        grid_c;         //  whole array: grid_c[0][0], ..., grid_c[1][2]
     }
 }
 ```
 
-- `sequence`：依序處理外層維度，每個外層 element 會先處理完它的所有內層維度。以 `a[2][2]` 為例，順序是 `a[0][0]`、`a[0][1]`、`a[1][0]`、`a[1][1]`。
-- `select`：選一個最內層的 element（一個 action handle）執行。
+- `sequence`：最後一個 index 變化最快。`grid_c` 會先執行完第 `0` 列，從 `grid_c[0][0]` 到 `grid_c[0][2]`，再執行第 `1` 列。
+- `select`：只執行一個 action handle，例如 `grid_c[1][0]`，不是一整列。
 - 執行子陣列時，同樣不能使用屬性初始化或行內 constraint。
 
 ## PSSGen 的替代寫法 {#traversal_pssgen}
