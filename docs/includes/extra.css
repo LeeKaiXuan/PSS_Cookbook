@@ -16,7 +16,9 @@
   color: #ef5350;
 }
 
-/* Support badges rendered by hooks/badges.py (layout follows Material's own badges). */
+/* Support badges rendered by extensions/pss_badges.py. The .mdx-badge rules are adapted from
+   Material for MkDocs, Copyright (c) 2016-2025 Martin Donath, MIT License.
+   See THIRD_PARTY_NOTICES.md in the repository. */
 .md-typeset .mdx-badge {
   font-size: .85em;
   white-space: nowrap;
@@ -103,6 +105,11 @@
 /* Cheat sheet: many short rows */
 .md-typeset .cheat-sheet table:not([class]) :is(th, td) {
   padding: .3em .8em;
+}
+
+/* Table of the operators: keep each expression, e.g., `a + b`, on one line */
+.md-typeset .operators td code {
+  white-space: nowrap;
 }
 
 /* Language switch in the header (overrides/partials/alternate.html) */

@@ -108,4 +108,5 @@ See [CONTRIBUTING.md](CONTRIBUTING.md). By taking part, you agree to follow the
 
 ## License
 
-[Apache License 2.0](LICENSE)
+[Apache License 2.0](LICENSE). A few parts come from another project, see
+[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
