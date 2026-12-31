@@ -31,20 +31,19 @@ action top {
 ## Traversal Context
 When the whole array is traversed, the enclosing block decides how its elements are scheduled:
 
-| Context                                   | Semantics                                                                     |
-| :---------------------------------------- | :---------------------------------------------------------------------------- |
-| [`parallel`](#traversal_parallel) | All array elements are scheduled for traversal in parallel.                   |
-| [`schedule`](#traversal_schedule) | All array elements are scheduled for traversal independently.                 |
-| [`select`](#traversal_select)     | One array element is randomly selected and traversed.                         |
-| [`sequence`](#traversal_sequence) | All array elements are scheduled for traversal in sequence from `0` to `N-1`. |
+| Enclosing block                   | What runs                                          |
+| :-------------------------------- | :------------------------------------------------- |
+| [`parallel`](#traversal_parallel) | Every element; all of them start together          |
+| [`schedule`](#traversal_schedule) | Every element, in any order, possibly overlapping  |
+| [`select`](#traversal_select)     | One element, chosen at random                      |
+| [`sequence`](#traversal_sequence) | Every element, one after another, from index `0`   |
 
 The examples below use the action `sub` declared above.
 
 ## `parallel` {#traversal_parallel}
 <!-- md:pssgen-unsupported -->
 
-All array elements are scheduled for traversal in parallel: they start together, and none of them
-waits for another to complete.
+The elements start together, and none of them waits for another to complete.
 ```sv linenums="1"
 action top {
     sub sub_arr[2];
@@ -60,8 +59,8 @@ action top {
 ## `schedule` {#traversal_schedule}
 <!-- md:pssgen-unsupported -->
 
-All array elements are scheduled for traversal independently: every element is traversed, in any
-order that their other scheduling requirements allow, and they may also overlap.
+Every element runs, in any order that its other scheduling requirements allow. The elements may
+also overlap.
 ```sv linenums="1"
 action top {
     sub sub_arr[2];
@@ -77,7 +76,7 @@ action top {
 ## `select` {#traversal_select}
 <!-- md:pssgen-unsupported -->
 
-One array element is randomly selected and traversed. A `select` block needs at least two branches.
+One element is chosen at random, and only that one runs. A `select` block needs at least two branches.
 When one of them is an array, every element of the array is a candidate, and a weight on that branch
 applies to each element (LRM 3.1 §11.4.4).
 ```sv linenums="1"
@@ -98,8 +97,8 @@ action top {
 ## `sequence` {#traversal_sequence}
 <!-- md:pssgen-unsupported -->
 
-All array elements are scheduled for traversal in sequence from `0` to `N-1`. An `activity` without
-an enclosing block behaves the same way.
+The elements run one after another, starting at index `0`. An `activity` without an enclosing block
+behaves the same way.
 ```sv linenums="1"
 action top {
     sub sub_arr[2];
@@ -119,30 +118,23 @@ action top {
 An action handle array may have more than one dimension. A traversal can name one element,
 one sub-array, or the whole array:
 ```sv linenums="1"
-action A { }
-
-action entry {
-    rand int in [0..2] traverse_mode;
-    A a_arr[3][2];
+action top {
+    sub grid_a[2][3];
+    sub grid_b[2][3];
+    sub grid_c[2][3];
 
     activity {
-        match (traverse_mode) {
-            [0]: {
-                a_arr[2][0];    //  one element
-                a_arr[1][1];
-            }
-            [1]: a_arr[1];      //  sub-array: { a_arr[1][0]; a_arr[1][1]; }
-            [2]: a_arr;         //  whole array: a_arr[0][0], a_arr[0][1], ..., a_arr[2][1]
-        }
+        grid_a[1][2];   //  one element
+        grid_b[0];      //  sub-array: grid_b[0][0], grid_b[0][1], grid_b[0][2]
+        grid_c;         //  whole array: grid_c[0][0], ..., grid_c[1][2]
     }
 }
 ```
 
-- `sequence`: the outer dimension is traversed in order, each element with all of its
-  sub-dimensions, e.g., `a[0][0]`, `a[0][1]`, `a[1][0]`, `a[1][1]` for `a[2][2]`.
-- `select`: one leaf element (one action handle) is selected and traversed.
-- An attribute initialization list or an inline constraint cannot be applied when a
-  sub-array is traversed either.
+- `sequence`: the last index changes fastest. `grid_c` runs row `0` completely, from `grid_c[0][0]`
+  to `grid_c[0][2]`, and then row `1`.
+- `select`: only one action handle runs, e.g., `grid_c[1][0]`, not a whole row.
+- A sub-array cannot have an attribute initialization list or an inline constraint either.
 
 ## PSSGen Workaround {#traversal_pssgen}
 !!! info "PSSGen"

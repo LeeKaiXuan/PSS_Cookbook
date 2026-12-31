@@ -1,7 +1,7 @@
 ---
 title: 程序式敘述
 description: LRM 3.1 §20.7 Procedural constructs
-source: 3a7e1c0face4
+source: c0a5958c3d66
 ---
 
 # 程序式敘述

@@ -6,25 +6,31 @@ description: LRM 3.1 §8 Operators and expressions
 # Operators and Expressions
 
 ## Expression operators and data types {#expression-operators-and-data-types}
-| Operator token                                                                            | Operator name                         | Operand data types                    | Result data type              | PSSGen |
-| :---------------------------------------------------------------------------------------- | :------------------------------------ | :-----------------------------------: | :---------------------------: | :--- |
-| `?:`                                                                                      | Conditional operator                  | Any plain-data type or reference type (condition is Boolean) | Same as operands              | <!-- md:pssgen 3.1.0 --> |
-| `-`                                                                                       | Unary arithmetic negation operator    | Numeric                               | Same as operand               | <!-- md:pssgen 1.0.0 --> |
-| `~`                                                                                       | Unary bitwise negation operator       | Integer                               | Same as operand               | <!-- md:pssgen 2.4.0 --> |
-| `!`                                                                                       | Unary Boolean negation operator       | Boolean                               | Boolean                       | <!-- md:pssgen 1.0.0 --> |
-| `& | ^`                                                                                   | Unary bitwise reduction operators     | Integer                               | Bit                           | <!-- md:pssgen-unsupported --> |
-| `+ - * / **`                                                                              | Binary arithmetic operators           | Numeric                               | Numeric                       | <!-- md:pssgen 2.0.0 --><br>`**`: <!-- md:pssgen-unsupported --> |
-| `%`                                                                                       | Binary modulus operator               | Integer                               | Integer                       | <!-- md:pssgen 1.0.0 --> |
-| [`& | ^`](bitwise-operators.md#operator_binarybitwise_binary_bitwise_operators "AND OR XOR")  | Binary bitwise operators              | Integer                               | Integer                       | <!-- md:pssgen 2.1.0 --> |
-| `>> <<`                                                                                   | Binary shift operators                | Integer                               | Integer                       | <!-- md:pssgen 1.0.0 --> |
-| `&& ||`                                                                                   | Binary Boolean logical operators      | Boolean                               | Boolean                       | <!-- md:pssgen 2.0.0 --> |
-| `< <= > >=`                                                                               | Binary relational operators           | Numeric                               | Boolean                       | <!-- md:pssgen 2.0.0 --> |
-| `== !=`                                                                                   | Binary logical equality operators     | Any plain-data type or reference type | Boolean                       | <!-- md:pssgen 2.0.0 --> |
-| `cast`, written as `(type) expression`                                                    | Data type conversion operator         | Numeric, Boolean, enum                | Casting type                  | <!-- md:pssgen 2.4.0 --> |
-| `in`                                                                                      | Binary set membership operator        | Any plain-data type                   | Boolean                       | <!-- md:pssgen 1.0.0 --> |
-| `[expression]`                                                                            | Index operator                        | Array, list, map                      | Same as element of collection | <!-- md:pssgen 2.2.0 --> |
-| `[expression]`                                                                            | Bit-select operators                  | Integer                               | Integer                       | <!-- md:pssgen 2.2.0 --> |
-| `[expression:expression]`                                                                 | Part-select operator                  | Integer                               | Integer                       | <!-- md:pssgen 2.4.0 --> |
+What each operator does, and the types it works on (LRM 3.1 §8.4):
+
+<div class="operators" markdown>
+
+| Write | To | Operands | Result | PSSGen |
+| :--- | :--- | :--- | :--- | :--- |
+| `a + b` `a - b`<br>`a * b` `a / b`<br>`a ** b` | Calculate | Numbers | A number | <!-- md:pssgen 2.0.0 --><br>`**`: <!-- md:pssgen-unsupported --> |
+| `a % b` | Remainder | Integers | An integer | <!-- md:pssgen 1.0.0 --> |
+| `-a` | Change the sign | A number | Same type as `a` | <!-- md:pssgen 1.0.0 --> |
+| `a < b` `a <= b`<br>`a > b` `a >= b` | Compare the size | Numbers | Boolean | <!-- md:pssgen 2.0.0 --> |
+| `a == b` `a != b` | Compare for equality | Any plain-data or reference type | Boolean | <!-- md:pssgen 2.0.0 --> |
+| `a in [1..5]` | Check if a set has the value | Any plain-data type | Boolean | <!-- md:pssgen 1.0.0 --> |
+| `a && b` `a || b` | Logical AND, OR | Booleans | Boolean | <!-- md:pssgen 2.0.0 --> |
+| `!a` | Logical NOT | Boolean | Boolean | <!-- md:pssgen 1.0.0 --> |
+| `c ? a : b` | Choose `a` if `c` is true, else `b` | `c`: Boolean<br>`a`, `b`: any plain-data or reference type | Same type as `a` and `b` | <!-- md:pssgen 3.1.0 --> |
+| [`a & b` `a | b`<br>`a ^ b`](bitwise-operators.md#operator_binarybitwise_binary_bitwise_operators "AND OR XOR") | AND, OR, XOR of each bit | Integers | An integer | <!-- md:pssgen 2.1.0 --> |
+| `~a` | Invert each bit | An integer | Same type as `a` | <!-- md:pssgen 2.4.0 --> |
+| `&a` `|a` `^a` | Reduce all the bits to one | An integer | One bit | <!-- md:pssgen-unsupported --> |
+| `a << n` `a >> n` | Shift left, right | Integers | An integer | <!-- md:pssgen 1.0.0 --> |
+| `a[i]` | Select one bit | Integers | An integer | <!-- md:pssgen 2.2.0 --> |
+| `a[7:4]` | Select a range of bits | Integers | An integer | <!-- md:pssgen 2.4.0 --> |
+| `a[i]` | Select an element | `a`: array, list or map | The *element* type of `a` | <!-- md:pssgen 2.2.0 --> |
+| `(int) a` | Convert the type (`cast`) | Number, Boolean or enum | The type in `()` | <!-- md:pssgen 2.4.0 --> |
+
+</div>
 
 !!! info "Result width"
     The data types above say *what kind* of value an operator returns. Its bit size and
@@ -43,20 +49,24 @@ description: LRM 3.1 §8 Operators and expressions
           `(0xFFFFFFFF + 1) == 0` is false in PSSGen but true by the LRM.
 
 ## Operator precedence and associativity {#operator-precedence-and-associativity}
-| Operator                          | Associativity | Precedence    |
-| :-------------------------------- | :-----------: | :-----------: |
-| `()` `[]`                         | Left          | 1 (Highest)   |
-| `cast`                            | Right         | 2             |
-| `-` `!` `~` `&` `|` `^` (unary)   |               | 2             |
-| `**`                              | Left          | 3             |
-| `*` `/` `%`                       | Left          | 4             |
-| `+` `-` (binary)                  | Left          | 5             |
-| `<<` `>>`                         | Left          | 6             |
-| `<` `<=` `>` `>=` `in`            | Left          | 7             |
-| `==` `!=`                         | Left          | 8             |
-| `&` (binary)                      | Left          | 9             |
-| `^` (binary)                      | Left          | 10            |
-| `|` (binary)                      | Left          | 11            |
-| `&&`                              | Left          | 12            |
-| `||`                              | Left          | 13            |
-| `?:` (conditional operator)       | Right         | 14 (Lowest)   |
+Without parentheses, the operator with the lower level number is evaluated first (LRM 3.1 §8.4.1):
+
+| Level | Operators |
+| :---: | :--- |
+| 1 | `()` `[]` |
+| 2 | `cast`, unary `-` `!` `~` `&` `|` `^` |
+| 3 | `**` |
+| 4 | `*` `/` `%` |
+| 5 | binary `+` `-` |
+| 6 | `<<` `>>` |
+| 7 | `<` `<=` `>` `>=` `in` |
+| 8 | `==` `!=` |
+| 9 | binary `&` |
+| 10 | binary `^` |
+| 11 | binary `|` |
+| 12 | `&&` |
+| 13 | `||` |
+| 14 | `?:` |
+
+On the same level, evaluation goes from left to right: `a - b + c` is `(a - b) + c`. Only `cast` and `?:`
+go from right to left: `a ? b : c ? d : e` is `a ? b : (c ? d : e)`.

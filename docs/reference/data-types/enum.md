@@ -65,18 +65,18 @@ right of an assignment or in `==`, the item name alone is enough. Casts convert 
 `int`, `bit`, `bool` or another enum (LRM 3.1 §7.12).
 
 ```sv linenums="1"
-enum config_modes_e { UNKNOWN, MODE_A = 10, MODE_B = 20 };
+enum speed_e { OFF, SLOW = 5, NORMAL = 15 };
 
-config_modes_e m;
-config_modes_e n = config_modes_e::MODE_B;   //  n: MODE_B
-m = MODE_A;                                  //  m: UNKNOWN -> MODE_A
-int  v  = (int) m;                           //  v: 10
-m = (config_modes_e) 20;                     //  m: MODE_A -> MODE_B
-bool nz = (bool) config_modes_e::UNKNOWN;    //  nz: false
+speed_e s;
+speed_e t = speed_e::NORMAL;      //  t: NORMAL
+s = SLOW;                         //  s: OFF -> SLOW
+int  v  = (int) s;                //  v: 5
+s = (speed_e) 15;                 //  s: SLOW -> NORMAL
+bool on = (bool) speed_e::OFF;    //  on: false
 ```
 
 !!! Failure "<!-- md:pssgen-unsupported -->"
-    A value to an enum or to `bool`, e.g., `(config_modes_e) 20`, `(bool) config_modes_e::UNKNOWN`
+    A value to an enum or to `bool`, e.g., `(speed_e) 15`, `(bool) speed_e::OFF`
 
 ## Random {#enum-random}
 <!-- md:pssgen 3.0.0 -->
@@ -84,10 +84,10 @@ bool nz = (bool) config_modes_e::UNKNOWN;    //  nz: false
 A `rand` enum takes only its items, and a constraint narrows them further.
 
 ```sv linenums="1"
-enum config_modes_e { UNKNOWN, MODE_A = 10, MODE_B = 20, MODE_C = 35, MODE_D = 40 };
+enum speed_e { OFF, SLOW = 5, NORMAL = 15, FAST = 30, TURBO = 60 };
 
-rand config_modes_e mode;
-constraint mode != UNKNOWN;    //  MODE_A, MODE_B, MODE_C or MODE_D
+rand speed_e speed;
+constraint speed != OFF;    //  SLOW, NORMAL, FAST or TURBO
 ```
 
 !!! info "PSSGen"
@@ -100,10 +100,10 @@ constraint mode != UNKNOWN;    //  MODE_A, MODE_B, MODE_C or MODE_D
 as a constraint. An uninitialized variable is the first declared item inside the domain.
 
 ```sv linenums="1"
-rand config_modes_e in [MODE_A..MODE_C] modeAC;   //  MODE_A, MODE_B or MODE_C
-rand config_modes_e in [..MODE_B]       modeUB;   //  UNKNOWN, MODE_A or MODE_B
-rand config_modes_e in [MODE_B..]       modeBD;   //  MODE_B, MODE_C or MODE_D
-     config_modes_e in [MODE_C, MODE_A] modeCA;   //  modeCA: MODE_A
+rand speed_e in [SLOW..FAST] moving;    //  SLOW, NORMAL or FAST
+rand speed_e in [..NORMAL]   quiet;     //  OFF, SLOW or NORMAL
+rand speed_e in [NORMAL..]   busy;      //  NORMAL, FAST or TURBO
+     speed_e in [FAST, SLOW] start;     //  start: SLOW
 ```
 
 !!! info "Default value"

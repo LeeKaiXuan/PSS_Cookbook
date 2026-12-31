@@ -1,7 +1,7 @@
 ---
 title: Enum
 description: LRM 3.1 §7.5 Enumeration types
-source: 89e0495def98
+source: 202eb533335a
 ---
 
 # Enum {#enum}
@@ -63,18 +63,18 @@ enum level_e  : int [4] { NEG = -8, ZERO = 0, POS = 7 };
 item 的寫法是 `<type>::<item>`。如果那個位置本來就預期是這個 enum 型別，例如在指定敘述的右邊或 `==` 裡，只寫 item 的名字就可以。enum 可以和 `int`、`bit`、`bool` 或其他 enum 互相轉型 (LRM 3.1 §7.12)。
 
 ```sv linenums="1"
-enum config_modes_e { UNKNOWN, MODE_A = 10, MODE_B = 20 };
+enum speed_e { OFF, SLOW = 5, NORMAL = 15 };
 
-config_modes_e m;
-config_modes_e n = config_modes_e::MODE_B;   //  n: MODE_B
-m = MODE_A;                                  //  m: UNKNOWN -> MODE_A
-int  v  = (int) m;                           //  v: 10
-m = (config_modes_e) 20;                     //  m: MODE_A -> MODE_B
-bool nz = (bool) config_modes_e::UNKNOWN;    //  nz: false
+speed_e s;
+speed_e t = speed_e::NORMAL;      //  t: NORMAL
+s = SLOW;                         //  s: OFF -> SLOW
+int  v  = (int) s;                //  v: 5
+s = (speed_e) 15;                 //  s: SLOW -> NORMAL
+bool on = (bool) speed_e::OFF;    //  on: false
 ```
 
 !!! Failure "<!-- md:pssgen-unsupported -->"
-    把值轉成 enum 或 `bool`，例如 `(config_modes_e) 20`、`(bool) config_modes_e::UNKNOWN`
+    把值轉成 enum 或 `bool`，例如 `(speed_e) 15`、`(bool) speed_e::OFF`
 
 ## 隨機 {#enum-random}
 <!-- md:pssgen 3.0.0 -->
@@ -82,10 +82,10 @@ bool nz = (bool) config_modes_e::UNKNOWN;    //  nz: false
 `rand` enum 只會是它的 item 之一，constraint 可以再縮小範圍。
 
 ```sv linenums="1"
-enum config_modes_e { UNKNOWN, MODE_A = 10, MODE_B = 20, MODE_C = 35, MODE_D = 40 };
+enum speed_e { OFF, SLOW = 5, NORMAL = 15, FAST = 30, TURBO = 60 };
 
-rand config_modes_e mode;
-constraint mode != UNKNOWN;    //  MODE_A, MODE_B, MODE_C or MODE_D
+rand speed_e speed;
+constraint speed != OFF;    //  SLOW, NORMAL, FAST or TURBO
 ```
 
 !!! info "PSSGen"
@@ -97,10 +97,10 @@ constraint mode != UNKNOWN;    //  MODE_A, MODE_B, MODE_C or MODE_D
 型別名字後面的 `in [...]` 會限制變數只能是某些 item。隨機化時，值域的作用和 constraint 一樣。沒有初始化的變數，是值域裡第一個宣告的 item。
 
 ```sv linenums="1"
-rand config_modes_e in [MODE_A..MODE_C] modeAC;   //  MODE_A, MODE_B or MODE_C
-rand config_modes_e in [..MODE_B]       modeUB;   //  UNKNOWN, MODE_A or MODE_B
-rand config_modes_e in [MODE_B..]       modeBD;   //  MODE_B, MODE_C or MODE_D
-     config_modes_e in [MODE_C, MODE_A] modeCA;   //  modeCA: MODE_A
+rand speed_e in [SLOW..FAST] moving;    //  SLOW, NORMAL or FAST
+rand speed_e in [..NORMAL]   quiet;     //  OFF, SLOW or NORMAL
+rand speed_e in [NORMAL..]   busy;      //  NORMAL, FAST or TURBO
+     speed_e in [FAST, SLOW] start;     //  start: SLOW
 ```
 
 !!! info "預設值"
