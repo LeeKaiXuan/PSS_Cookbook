@@ -104,3 +104,10 @@
 .md-typeset .cheat-sheet table:not([class]) :is(th, td) {
   padding: .3em .8em;
 }
+
+/* Language switch in the header (overrides/partials/alternate.html) */
+.lang-switch {
+  font-size: .7rem;
+  font-weight: 700;
+  line-height: 1.2rem;
+}

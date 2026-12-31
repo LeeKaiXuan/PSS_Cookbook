@@ -1,0 +1,42 @@
+name: Bug report
+description: A page is wrong, an example does not work, or the site is broken.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        For security problems, use **Report a vulnerability** in the Security tab instead of this form.
+  - type: input
+    id: page
+    attributes:
+      label: Page
+      description: The address of the page, with the section if there is one.
+      placeholder: https://leekaixuan.github.io/PSS_Cookbook/reference/data-types/collections/lists/
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What is wrong
+      description: Quote the text or the example. For a display problem, name your browser.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What it should be
+      description: Name the LRM edition and section that says so, for example LRM 3.1 §7.9.3.
+    validations:
+      required: true
+  - type: input
+    id: pssgen
+    attributes:
+      label: PSSGen version
+      description: Only if the problem is about what PSSGen does.
+      placeholder: 3.1.0
+  - type: textarea
+    id: logs
+    attributes:
+      label: Output
+      description: The output of PSSGen or of the build. Remove passwords, tokens and internal data first.
+      render: text

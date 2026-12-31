@@ -1,0 +1,126 @@
+name: Branch policy
+
+on:
+  pull_request:
+    # "edited" reruns the check when someone changes the target branch or the description.
+    types: [opened, synchronize, reopened, edited]
+
+permissions: {}
+
+jobs:
+  branch-policy:
+    name: branch-policy
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      issues: read # to check the issues that hot-fix commits name
+      pull-requests: read # to read the current description, also when the check is run again
+    steps:
+      - name: Check the source and target branches
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BASE: ${{ github.base_ref }}
+          HEAD: ${{ github.head_ref }}
+          HEAD_REPO: ${{ github.event.pull_request.head.repo.full_name }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          PR: ${{ github.event.pull_request.number }}
+        run: |
+          fail() {
+            echo "::error::$1"
+            exit 1
+          }
+
+          if [[ "$BASE" == hot-fix ]]; then
+            fail "Nothing is merged into hot-fix. Change the target branch to develop."
+          fi
+          if [[ "$BASE" != main ]]; then
+            exit 0
+          fi
+          if [[ "$HEAD_REPO" != "$GITHUB_REPOSITORY" || ( "$HEAD" != develop && "$HEAD" != hot-fix ) ]]; then
+            fail "Only develop and hot-fix may merge into main. Change the target branch to develop."
+          fi
+
+          if [[ "$HEAD" != hot-fix ]]; then
+            exit 0
+          fi
+
+          # Print "<commit> <first parent> <other parents>" for each commit that is not in main.
+          new_commits() {
+            gh api --paginate "repos/$GITHUB_REPOSITORY/compare/main...$1?per_page=100" \
+              --jq '.commits[] | [.sha, .parents[].sha] | join(" ")'
+          }
+
+          develop_sha="$(gh api "repos/$GITHUB_REPOSITORY/commits/heads/develop" --jq .sha)"
+          develop="$(new_commits "$develop_sha")"
+          hot_fix="$(new_commits "$HEAD_SHA")"
+
+          # Follow the first parents of develop to find the commits made on it.
+          # Commits that reached develop by a merge, such as fixes from hot-fix, are not among them.
+          declare -A first_parent on_develop
+          while read -r commit parent _; do
+            if [[ -n "$commit" ]]; then first_parent[$commit]="$parent"; fi
+          done <<< "$develop"
+          commit="$develop_sha"
+          while [[ -n "${first_parent[$commit]:-}" ]]; do
+            on_develop[$commit]=1
+            commit="${first_parent[$commit]}"
+          done
+
+          while read -r commit _ other; do
+            if [[ -z "$commit" ]]; then continue; fi
+            if [[ -n "$other" ]]; then
+              fail "hot-fix contains the merge commit $commit. Nothing may be merged into hot-fix."
+            fi
+            if [[ -n "${on_develop[$commit]:-}" ]]; then
+              fail "hot-fix and develop share the unreleased commit $commit. Either develop was merged into hot-fix, or hot-fix was merged into develop without --no-ff. Release develop instead."
+            fi
+          done <<< "$hot_fix"
+
+          # Each commit title must name a bug report, or a security advisory instead.
+          # A line "<commit> #<issue>" in the pull request description replaces what the title names.
+          titles="$(gh api --paginate "repos/$GITHUB_REPOSITORY/compare/main...$HEAD_SHA?per_page=100" \
+            --jq '.commits[] | .sha + " " + (.commit.message | split("\n")[0])')"
+          description="$(gh api "repos/$GITHUB_REPOSITORY/pulls/$PR" --jq '.body // ""')"
+          correction='^[[:space:]]*([-*][[:space:]]+)?`?([0-9a-f]{7,40})`?:?[[:space:]]+(#[1-9][0-9]*([[:space:],]+#[1-9][0-9]*)*)[[:space:]]*$'
+          declare -A corrected
+          while IFS= read -r line; do
+            if [[ ! "$line" =~ $correction ]]; then continue; fi
+            prefix="${BASH_REMATCH[2]}"
+            named="${BASH_REMATCH[3]}"
+            commit="$(grep -o "^$prefix[0-9a-f]*" <<< "$titles" || true)"
+            if [[ -z "$commit" ]]; then
+              fail "The description names commit $prefix, which is not one of the new commits in this pull request."
+            fi
+            if [[ "$commit" == *$'\n'* ]]; then
+              fail "The description names commit $prefix, which matches more than one commit. Use more digits."
+            fi
+            echo "::notice::The description says that commit $commit fixes $named."
+            corrected[$commit]+=" $named"
+          done <<< "$description"
+
+          advisory='GHSA(-[23456789cfghjmpqrvwx]{4}){3}'
+          while read -r commit title; do
+            if [[ -z "$commit" ]]; then continue; fi
+            hint="To name another issue, add the line \"${commit:0:12} #<issue>\" to the pull request description."
+            # LC_ALL=C lets "#12" follow a character that is not ASCII. "owner/repo#12" does not count.
+            issues="$(LC_ALL=C grep -oP '(?<![\w/.-])#\K[1-9][0-9]*(?!\w)' <<< "${corrected[$commit]:-$title}" || true)"
+            if [[ -z "$issues" ]]; then
+              if [[ "$title" =~ $advisory ]]; then
+                echo "::warning::hot-fix commit $commit names ${BASH_REMATCH[0]} instead of an issue. This check cannot read draft advisories, so confirm that this one exists."
+                continue
+              fi
+              fail "The title of hot-fix commit $commit names no issue. It must name a bug report, for example \"Fix the crash on empty input (#12)\". $hint"
+            fi
+            for issue in $issues; do
+              if ! kind="$(gh api "repos/$GITHUB_REPOSITORY/issues/$issue" \
+                --jq 'if .pull_request then "pull request" elif any(.labels[]; .name == "bug") then "bug" else "other" end')"; then
+                fail "Cannot read issue #$issue, which hot-fix commit $commit names. The line above has the reason. HTTP 404 means that it does not exist. $hint"
+              fi
+              case "$kind" in
+                bug) ;;
+                "pull request") fail "hot-fix commit $commit names #$issue, which is a pull request. It must name the bug report instead. $hint" ;;
+                *) fail "hot-fix commit $commit names issue #$issue, which does not have the bug label. If it is a bug, add the label and run this check again. If it is not, release it from develop. $hint" ;;
+              esac
+            done
+          done <<< "$titles"

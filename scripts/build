@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+# Build the whole site into site/, as it is published: English first, because --clean empties site/.
+set -euo pipefail
+cd "$(dirname "${BASH_SOURCE[0]}")/.."
+PATH="$PWD/.venv/bin:$PATH"
+
+zensical build --clean --strict
+python tools/build_zh.py

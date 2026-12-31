@@ -1,0 +1,7 @@
+{#- Replaces the language menu of the theme: one link to the other language, e.g., "ZH".
+    docs/includes/lang.js keeps the page and the section. -#}
+{% for alt in config.extra.alternate if alt.lang != config.theme.language %}
+  <a href="{{ alt.link | url }}" hreflang="{{ alt.lang }}" title="{{ alt.name }}" class="md-header__button lang-switch">
+    {{- alt.lang[:2] | upper -}}
+  </a>
+{% endfor %}

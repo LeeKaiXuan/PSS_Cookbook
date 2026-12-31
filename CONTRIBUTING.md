@@ -1,5 +1,37 @@
 # Contributing
 
+Thank you for helping. This page explains how to report a problem, suggest a change, write a page and
+send a pull request.
+
+## Report a bug
+
+Search the existing issues first. If yours is new, open an issue with the bug report form. Include the
+address of the page, what is wrong, and the LRM section that shows what it should be.
+
+For security problems, follow [SECURITY.md](SECURITY.md) instead.
+
+## Suggest a page or a feature
+
+Open an issue with the feature request form **before** you write a new page or change how the site
+works, so we agree on the idea first. A pull request for a page that nobody has discussed may be closed.
+
+Small fixes, such as typos and clear mistakes, can go straight to a pull request.
+
+## Send a pull request
+
+1. Create a branch from `develop`, and open the pull request against `develop`. The maintainer decides
+   whether a fix also goes out early through `hot-fix`, where each commit names the bug report.
+2. Keep the pull request to one topic.
+3. Follow the rules for pages below, and run the scripts in [Before committing](#before-committing).
+4. Describe what changed and why, and link the issue.
+
+Pull requests are merged with a merge commit. See [RELEASING.md](RELEASING.md) for the branches and for
+how the site is published.
+
+You may use AI tools. You must understand the change and be able to explain it in your own words.
+
+## Kinds of pages
+
 The cookbook has three kinds of pages:
 
 - **Learn** (`docs/learn/`): a tutorial for beginners, read in order. Every example is a complete file
@@ -154,14 +186,16 @@ python tools/build_zh.py --update learn/random.md
 ## Before committing
 
 ```bash
-zensical build --clean --strict
-python tools/build_zh.py
+./scripts/setup   # once, and again after a change of pyproject.toml
+./scripts/lint    # check the Chinese pages against the English ones
+./scripts/test    # check the English site
+./scripts/build   # build both languages into site/
 ```
 
-The first build must report "No issues found". CI deploys with the same commands: a broken link
+The builds must report "No issues found". CI runs the same scripts: a broken link
 or missing anchor (strict validation) or a badge error (unknown shortcode, badge under a
-heading without an anchor) stops the deployment. `--clean` also regenerates the support
-matrix and the badges of the cheat sheet, which incremental builds leave stale.
+heading without an anchor) stops the deployment. The scripts build with `--clean`, which also
+regenerates the support matrix and the badges of the cheat sheet; incremental builds leave them stale.
 
 ## Commit messages
 
@@ -175,3 +209,10 @@ Commit messages are ASCII only, so `/` replaces `§` in the subject.
 
 Changes that are not about one section (build, layout, tooling) use a plain imperative
 subject, for example `Pin build dependencies in pyproject.toml`.
+
+A commit on `hot-fix` ends with the number of the bug report, for example
+`[LRM 3.1/7.9.3 Lists] Correct the result of shuffle() (#12)`.
+
+## License of contributions
+
+Contributions are accepted under the [Apache License 2.0](LICENSE), the same as this project.
